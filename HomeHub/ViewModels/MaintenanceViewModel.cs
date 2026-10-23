@@ -31,7 +31,7 @@ namespace HomeHub.ViewModels
 
             MaintenanceItems.Clear();
 
-            foreach (var item in items)
+            foreach (var item in items.OrderBy(item => item.NextMaintenance.Date))
             {
                 MaintenanceItems.Add(item);
             }
