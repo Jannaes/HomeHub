@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.MainPage">
+             x:Class="HomeHub.MainPage"
+             x:Name="MaintenancePage">
 
     <ScrollView>
         <VerticalStackLayout
@@ -30,7 +31,10 @@
                 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Frame BorderColor="{StaticResource Primary}" CornerRadius="10" Padding="10" Margin="0,5">  <!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"-->
+                        <Frame BorderColor="{StaticResource Primary}" 
+                               CornerRadius="10" 
+                               Padding="10" 
+                               Margin="0,5">  <!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"-->
 
                             <Frame.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/> <!--Klikattava kortti, joka avaa muokkausnäkymän-->
@@ -39,6 +43,7 @@
 
                                 <!-- Vasemman puolen sisältö -->
                                 <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    
                                     <Label Text="{Binding Title}" 
                                            FontSize="20" 
                                            FontAttributes="Bold" />
@@ -61,10 +66,12 @@
                                 Clicked="updateItemBtn_Clicked"
                                 Text="Muokkaa"
                                 WidthRequest="80"/>-->
-                                    <Button x:Name="deleteItemBtn"
-                                    Clicked="deleteItemBtn_Clicked"
-                                    Text="Poista"
-                                    WidthRequest="80"/>
+                                    <Button
+                                        Text="Poista"
+                                        WidthRequest="80"
+                                        Command="{Binding Source={x:Reference MaintenancePage},
+                                                    Path=BindingContext.DeleteMaintenanceCommand}"
+                                        CommandParameter="{Binding .}" />
 
                                 </VerticalStackLayout>
 

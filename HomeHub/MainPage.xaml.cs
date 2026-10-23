@@ -58,7 +58,7 @@ namespace HomeHub
 
 
         // HUOLON YKSITYISKOHTIEN NÄYTTÄMINEN KLIKATTAESSA HUOLTOA (KORTTIA):
-        private async void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e) 
+        private async void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
         {
             var frame = sender as Frame;
             var item = frame.BindingContext as MaintenanceItem;
@@ -69,22 +69,5 @@ namespace HomeHub
             var detailsPage = new DetailsPage(item);
             await Navigation.PushModalAsync(detailsPage);
         }
-
-
-        // NAPPI, JOLLA POISTETAAN OLEMASSA OLEVA HUOLTO:
-        private async void deleteItemBtn_Clicked(object sender, EventArgs e) 
-        {
-            var button = sender as Button;
-            if (button == null)
-                return;
-
-            var itemToDelete = button.BindingContext as MaintenanceItem;
-            if (itemToDelete == null)
-                return;
-
-            await _db.DeleteMaintenanceItemAsync(itemToDelete);
-            await _viewModel.LoadMaintenanceItemsAsync();
-        }
     }
-
 }

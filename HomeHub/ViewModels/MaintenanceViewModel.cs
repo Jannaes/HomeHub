@@ -2,22 +2,27 @@
 using HomeHub.Services;
 using HomeHub.Models;
 using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace HomeHub.ViewModels
 {
     public partial class MaintenanceViewModel : ObservableObject
     {
         private readonly DatabaseService _db;
+        private readonly DialogService _dialogService;
 
         // luokka, joka sisältää ObservableCollection-ominaisuuden MaintenanceItems, joka on tyhjä aluksi
         public ObservableCollection<MaintenanceItem> MaintenanceItems { get; }
             = new();
 
-        // Konstruktorissa otetaan vastaan DatabaseService-olio ja alustetaan _db-kenttä
-        public MaintenanceViewModel(DatabaseService db)
+
+        // Konstruktorissa otetaan vastaan DatabaseService-olio ja DialogService-olio ja alustetaan kentät
+        public MaintenanceViewModel(DatabaseService db, DialogService dialogService)
         {
             _db = db;
+            _dialogService = dialogService;
         }
+
 
         // Metodi, joka lataa huoltokohteet tietokannasta ja lisää ne MaintenanceItems-kokoelmaan
         public async Task LoadMaintenanceItemsAsync()
@@ -30,6 +35,26 @@ namespace HomeHub.ViewModels
             {
                 MaintenanceItems.Add(item);
             }
+        }
+
+        //POISTA-toiminto
+
+        // RelayCommand-metodi, joka poistaa huoltokohteen tietokannasta ja MaintenanceItems-kokoelmasta
+        [RelayCommand]
+        private async Task DeleteMaintenanceAsync(MaintenanceItem? item)
+        {
+            if (item == null)
+                return;
+
+            bool confirmed =
+                await _dialogService.ConfirmDeleteAsync(item.Title);
+            
+            if (!confirmed)
+                return;
+
+            await _db.DeleteMaintenanceItemAsync(item);
+
+            MaintenanceItems.Remove(item);
         }
     }
 }
