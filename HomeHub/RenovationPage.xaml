@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.RenovationPage"
+             Title="Remontit">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <Button Grid.Row="0"
+                Text="+ Lisää remontti"
+                IsEnabled="False" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding RenovationItems}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="10">
+
+                    <Label Text="Ei vielä tallennettuja remontteja."
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Voit lisätä ensimmäisen remontin myöhemmin."
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="#F2F2F2"
+                            Stroke="#DDDDDD"
+                            Padding="15"
+                            Margin="0,0,0,10"
+                            StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding Description}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding CompletionDate,
+                                                  StringFormat='Valmistunut: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding Cost,
+                                                  StringFormat='Kustannukset: {0:F2} €'}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -60,6 +60,10 @@
                         Padding="15"
                         StrokeShape="RoundRectangle 12">
 
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OpenRenovations_Tapped" />
+                    </Border.GestureRecognizers>
+
                     <VerticalStackLayout Spacing="12">
 
                         <Label Text="🔨"

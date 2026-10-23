@@ -18,31 +18,61 @@ namespace HomeHub.Services
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "app.dbKoti"); // Määritellään tietokantatiedoston polku sovelluksen data-kansioon
             _db = new SQLiteAsyncConnection(dbPath); // Luodaan SQLite-yhteys tietokantatiedostoon
 
-            _db.CreateTableAsync<MaintenanceItem>().Wait(); // Luodaan taulu MaintenanceItem, jos sitä ei vielä ole olemassa. Wait() varmistaa, että taulu on luotu ennen kuin sovellus jatkaa.
+            // Luodaan huoltojen taulu
+            _db.CreateTableAsync<MaintenanceItem>().Wait(); 
+
+            // Luodaan remonttien taulu
+            _db.CreateTableAsync<RenovationItem>().Wait(); 
         }
 
-        // METODIT TIETOKANNAN KÄSITTELYYN:
+        // HUOLTOJEN TIETOKANTAMETODIT:
 
-        // Hae
+        // Hae kaikki huoltokohteet
         public Task<List<MaintenanceItem>> GetMaintenanceItemsAsync() // Metodi hakee kaikki MaintenanceItem-objektit tietokannasta ja palauttaa ne listana.
         {
             return _db.Table<MaintenanceItem>().ToListAsync();
         }
 
-        // Lisää
+        // Lisää uusi huoltokohde
         public Task<int> AddMaintenanceItemAsync(MaintenanceItem maintenanceItem) // Metodi lisää uuden MaintenanceItem-objektin tietokantaan ja palauttaa suoritettujen rivien määrän.
         {
             return _db.InsertAsync(maintenanceItem); // InsertAsync-metodi lisää uuden rivin tietokantaan, joka vastaa maintenanceItem-objektia.
         }
 
-        // Poista
+        // Poista huoltokohde
         public Task<int> DeleteMaintenanceItemAsync(MaintenanceItem item) // Metodi poistaa tietokannasta MaintenanceItem-objektin, joka vastaa annettua item-objektia, ja palauttaa suoritettujen rivien määrän.
         {
             return _db.DeleteAsync(item);
         }
 
-        // Päivitä
+        // Päivitä huoltokohde
         public Task<int> UpdateMaintenanceItemAsync(MaintenanceItem item) // Metodi päivittää tietokannassa MaintenanceItem-objektin, joka vastaa annettua item-objektia, ja palauttaa suoritettujen rivien määrän.
+        {
+            return _db.UpdateAsync(item);
+        }
+
+        // REMONTTIEN TIETOKANTAMETODIT
+
+        // Hae kaikki remontit
+        public Task<List<RenovationItem>> GetRenovationItemsAsync()
+        {
+            return _db.Table<RenovationItem>().ToListAsync();
+        }
+
+        // Lisää uusi remontti
+        public Task<int> AddRenovationItemAsync(RenovationItem item)
+        {
+            return _db.InsertAsync(item);
+        }
+
+        // Poista remontti
+        public Task<int> DeleteRenovationItemAsync(RenovationItem item)
+        {
+            return _db.DeleteAsync(item);
+        }
+
+        // Päivitä remontti
+        public Task<int> UpdateRenovationItemAsync(RenovationItem item)
         {
             return _db.UpdateAsync(item);
         }

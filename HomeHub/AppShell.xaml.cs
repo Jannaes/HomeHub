@@ -10,22 +10,21 @@ public partial class AppShell : Shell
 
         FlyoutBehavior = FlyoutBehavior.Disabled;
 
-        var tabs = new TabBar();
-
-        tabs.Items.Add(new ShellContent
+        // Etusivu on sovelluksen ainoa pääsivu
+        Items.Add(new ShellContent
         {
-            Title = "Etusivu",
+            Title = "Kodin kansio",
             Route = "MainPage",
             Content = services.GetRequiredService<MainPage1>()
         });
 
-        tabs.Items.Add(new ShellContent
-        {
-            Title = "Huollot",
-            Route = "MaintenancePage",
-            Content = services.GetRequiredService<MaintenancePage>()
-        });
+        // Muut sivut avataan etusivun korteista
+        Routing.RegisterRoute(
+            nameof(MaintenancePage),
+            typeof(MaintenancePage));
 
-        Items.Add(tabs);
+        Routing.RegisterRoute(
+            nameof(RenovationPage),
+            typeof(RenovationPage));
     }
 }

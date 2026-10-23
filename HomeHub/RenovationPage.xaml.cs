@@ -1,0 +1,34 @@
+using HomeHub.ViewModels;
+
+namespace HomeHub;
+
+public partial class RenovationPage : ContentPage
+{
+    private readonly RenovationViewModel _viewModel;
+
+    public RenovationPage(RenovationViewModel viewModel)
+    {
+        InitializeComponent();
+
+        _viewModel = viewModel;
+        BindingContext = _viewModel;
+    }
+
+    // Ladataan remontit, kun sivu tulee näkyviin
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        try
+        {
+            await _viewModel.LoadRenovationItemsAsync();
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Remonttien lataaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+}

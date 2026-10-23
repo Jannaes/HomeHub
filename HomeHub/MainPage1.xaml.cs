@@ -15,6 +15,13 @@ public partial class MainPage1 : ContentPage
         object sender,
         TappedEventArgs e)
     {
-        await Shell.Current.GoToAsync("//MaintenancePage");
+        await Shell.Current.GoToAsync(nameof(MaintenancePage));
+    }
+
+    private async void OpenRenovations_Tapped(
+    object sender,
+    TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(RenovationPage));
     }
 }
