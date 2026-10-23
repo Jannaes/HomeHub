@@ -62,22 +62,27 @@ namespace HomeHub.Models
         }
 
         // PALAUTETAAN TEKSTI, JOKA KERTOO KUINKA PALJON AIKAA ON JÄLJELLÄ TAI KUINKA PALJON ON MYÖHÄSSÄ
+        [Ignore] // tietoa ei tallenneta tietokantaan
         public string StatusText
         {
             get
             {
-                var today = DateTime.Now.Date; 
-                var target = NextMaintenance.Date;
+                DateTime today = DateTime.Today;
+                DateTime target = NextMaintenance.Date;
 
-                bool isOverdue = target < today; // Tarkistetaan, onko kohde myöhässä
+                // Huolto on tänään
+                if (target == today)
+                    return "📅 Huolto tänään";
 
-                var (years, months, days) = GetDateDifference(today, target); // Lasketaan ero päivämäärien välillä
+                bool isOverdue = target < today;
+
+                var (years, months, days) =
+                    GetDateDifference(today, target);
 
                 string timeText = "";
 
-                
                 if (years > 0)
-                    timeText += $"{years} {(years == 1 ? "vuosi" : "vuotta")} "; 
+                    timeText += $"{years} {(years == 1 ? "vuosi" : "vuotta")} ";
 
                 if (months > 0)
                     timeText += $"{months} {(months == 1 ? "kuukausi" : "kuukautta")} ";
@@ -85,24 +90,24 @@ namespace HomeHub.Models
                 if (days > 0)
                     timeText += $"{days} päivää";
 
-                if (timeText == "")
-                    timeText = "0 päivää";
+                timeText = timeText.Trim();
 
-                if (isOverdue) 
+                if (isOverdue)
                     return $"🔥 Myöhässä {timeText}";
 
                 if ((target - today).Days <= 30)
-                    return $" ⏳ {timeText} jäljellä";
+                    return $"⏳ {timeText} jäljellä";
 
                 return $"✔ {timeText} jäljellä";
             }
         }
 
+        [Ignore]
         public Color StatusColor
         {
             get
             {
-                var days = (NextMaintenance - DateTime.Now).Days;
+                int days = (NextMaintenance.Date - DateTime.Today).Days;
 
                 if (days < 0)
                     return Colors.Red;
