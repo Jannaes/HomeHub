@@ -1,5 +1,3 @@
-using HomeHub.ViewModels;
-
 namespace HomeHub;
 
 public partial class MainPage1 : ContentPage
@@ -13,9 +11,9 @@ public partial class MainPage1 : ContentPage
 
 
     // Siirryt‰‰n huoltoihin
-    private async void OpenMaintenance_Clicked(
+    private async void OpenMaintenance_Tapped(
         object sender,
-        EventArgs e)
+        TappedEventArgs e)
     {
         await Shell.Current.GoToAsync("//MaintenancePage");
     }
