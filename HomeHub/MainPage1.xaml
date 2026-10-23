@@ -1,24 +1,105 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.MainPage1"
-             Title="Kodin kansio">
+             x:Class="HomeHub.MainPage1">
 
-    <VerticalStackLayout Padding="25" Spacing="20">
 
-        <Label Text="Kodin kansio"
-               FontSize="32"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
 
-        <Label Text="Tervetuloa Kotiin!"
-               FontSize="18"
-               HorizontalOptions="Center" />
+            <!-- Etusivun otsikko -->
+            <Label Text="Kodin kansio"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
 
-        <Button Text="🔧 Kodin huollot"
-                FontSize="20"
-                Clicked="OpenMaintenance_Clicked" />
+            <Label Text="Tervetuloa Kotiin!"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
 
-    </VerticalStackLayout>
+            <!-- Huoltotilastojen otsikko -->
+            <Label Text="Huoltojen yhteenveto"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   Margin="0,20,0,0" />
+
+            <!-- Tilastokortit -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10">
+
+                <!-- Kaikki huollot -->
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        BackgroundColor="#E8F0FE"
+                        Stroke="#B8CFF5"
+                        StrokeThickness="1"
+                        Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Huoltoja yhteensä"
+                               TextColor="Black"
+                               FontSize="14" />
+
+                        <Label Text="{Binding TotalMaintenanceCount}"
+                               TextColor="Black"
+                               FontSize="32"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Myöhässä olevat huollot -->
+                <Border Grid.Row="0"
+                        Grid.Column="1"
+                        BackgroundColor="#FDE8E8"
+                        Stroke="#F5B8B8"
+                        StrokeThickness="1"
+                        Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Myöhässä"
+                               TextColor="Black"
+                               FontSize="14" />
+
+                        <Label Text="{Binding OverdueCount}"
+                               TextColor="DarkRed"
+                               FontSize="32"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Seuraavan 30 päivän huollot -->
+                <Border Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#FFF3D6"
+                        Stroke="#F2D58A"
+                        StrokeThickness="1"
+                        Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Huollot seuraavan 30 päivän aikana"
+                               TextColor="Black"
+                               FontSize="14" />
+
+                        <Label Text="{Binding UpcomingCount}"
+                               TextColor="#8A5700"
+                               FontSize="32"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Siirtyminen huoltoihin -->
+            <Button Text="🔧 Huollot"
+                    FontSize="20"
+                    Margin="0,20,0,0"
+                    Clicked="OpenMaintenance_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>
