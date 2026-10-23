@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeMaintenanceApp.DetailsPage"
+             Title="Huollon tiedot">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Frame Grid.Row="0" 
+               BackgroundColor="Black" 
+               Padding="20" 
+               BorderColor="Black" 
+               CornerRadius="0">
+            <Label Text="Huoltokohteen tiedot" 
+                   HorizontalTextAlignment="Center"
+                   FontSize="24"
+                   TextColor="{AppThemeBinding Light={StaticResource White}}"/>
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="10">
+
+            <Label Text="Huoltokohde" 
+                   TextColor="Black" 
+                   FontAttributes="Bold" 
+                   Margin="20,10,20,0"/>
+            <Entry x:Name="TitleEntry" 
+                   Placeholder="Kohde" 
+                   Margin="20,0,20,5"/>
+
+            <Label Text="Edellinen huolto" 
+                   TextColor="Black" 
+                   FontAttributes="Bold" 
+                   Margin="20,10,20,0" />
+            <DatePicker x:Name="LastMaintenancePicker" 
+                        Format="dd.MM.yyyy" 
+                        Margin="20,0,20,5"
+                        DateSelected="LastMaintenancePickerChanged"/>
+
+            <Label Text="Huoltoväli" 
+                   FontAttributes="Bold" 
+                   Margin="20,10,20,0"/>
+
+            <Picker x:Name="IntervalPicker"
+                        Margin="20,0,20,5"
+                        SelectedIndexChanged="IntervalChanged">
+
+                <Picker.Items>
+                    <x:String>3 kk</x:String>
+                    <x:String>6 kk</x:String>
+                    <x:String>12 kk</x:String>
+                    <x:String>2 v</x:String>
+                    <x:String>3 v</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Seuraava huolto" 
+                   TextColor="Black" 
+                   FontAttributes="Bold"
+                   Margin="20,10,20,0"/>
+            <DatePicker x:Name="NextMaintenancePicker" 
+                        Format="dd.MM.yyyy" 
+                        Margin="20,0,20,5"/>
+
+            <Label Text="Muistiinpanot" 
+                   TextColor="Black" 
+                   FontAttributes="Bold" 
+                   Margin="20,10,20,0"/>
+            <Editor x:Name="NotesEditor" 
+                    Placeholder="Kirjoita tähän" 
+                    Margin="20,0,20,5"/>
+
+            <Button Text="Tallenna"
+                    Clicked="Save_Clicked"/>
+
+            <Button Text="Peruuta"
+                    Clicked="Cancel_Clicked" />
+
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
