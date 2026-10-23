@@ -6,13 +6,13 @@ namespace HomeHub;
 public partial class AddingPage : ContentPage
 {
     // Alustus
-    private MainPage _mainPage;
+    private MaintenancePage _maintenancePage;
 
-    public AddingPage(MainPage mainPage)
+    public AddingPage(MaintenancePage maintenancePage)
 	{
 		InitializeComponent();
 
-		_mainPage = mainPage;
+		_maintenancePage = maintenancePage;
 	}
 
     // Tapahtumakäsittelijät
@@ -38,7 +38,7 @@ public partial class AddingPage : ContentPage
                 MaintenanceIntervalMonths = months
             };
 
-            await _mainPage.AddItem(newItem);
+            await _maintenancePage.AddItem(newItem);
             await Navigation.PopModalAsync();
         }
     }

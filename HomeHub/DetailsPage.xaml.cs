@@ -7,7 +7,7 @@ public partial class DetailsPage : ContentPage
 {
 
     // Alustus
-    private MainPage _mainPage;
+    private MaintenancePage _maintenancePage;
     private MaintenanceItem _item;
     private DatabaseService _db;
 

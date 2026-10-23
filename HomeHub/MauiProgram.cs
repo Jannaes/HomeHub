@@ -28,7 +28,8 @@ namespace HomeHub
             builder.Services.AddTransient<MaintenanceViewModel>();
 
             // Sivut
-            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<MainPage1>();
+            builder.Services.AddTransient<MaintenancePage>();
             builder.Services.AddTransient<AddingPage>();
             builder.Services.AddSingleton<AppShell>();
 

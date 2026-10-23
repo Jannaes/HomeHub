@@ -1,29 +1,31 @@
-﻿using Microsoft.Maui.Controls;
-using System;
+﻿using Microsoft.Extensions.DependencyInjection;
 
+namespace HomeHub;
 
-namespace HomeHub
-
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell(IServiceProvider services)
     {
-        public AppShell(IServiceProvider services)
+        InitializeComponent();
+
+        FlyoutBehavior = FlyoutBehavior.Disabled;
+
+        var tabs = new TabBar();
+
+        tabs.Items.Add(new ShellContent
         {
-            InitializeComponent();
+            Title = "Etusivu",
+            Route = "MainPage",
+            Content = services.GetRequiredService<MainPage1>()
+        });
 
-            // Luodaan MainPage DI:n kautta
-            var mainPage = services.GetRequiredService(typeof(MainPage)) as MainPage;
+        tabs.Items.Add(new ShellContent
+        {
+            Title = "Huollot",
+            Route = "MaintenancePage",
+            Content = services.GetRequiredService<MaintenancePage>()
+        });
 
-
-            Items.Add(new ShellContent
-            {
-                Title = "Kodin huollot",
-                Content = mainPage,
-                Route = "MainPage"
-            });
-
-            // Myöhemmin voi lisätä lisää välilehtiä:
-            // Items.Add(new ShellContent { Title = "Budjetti", Content = budgetPage }); (esimerkiksi)
-        }
+        Items.Add(tabs);
     }
 }

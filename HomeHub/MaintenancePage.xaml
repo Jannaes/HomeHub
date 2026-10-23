@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.MainPage"
-             x:Name="MaintenancePage">
+             x:Class="HomeHub.MaintenancePage"
+             x:Name="MaintenanceRoot">
 
     <ScrollView>
         <VerticalStackLayout
@@ -22,28 +22,30 @@
                     Text="Lisää huolto" 
                     Padding="20" FontSize="26" Margin="40,10,40,10" />
 
-            <!-- BindingContext on asetettu MainPage.xaml.cs:ssä -->
+            <!-- BindingContext on asetettu MaintenancePage.xaml.cs:ssä -->
             <CollectionView x:Name="maintenanceList"
                             ItemsSource="{Binding MaintenanceItems}"  
                             SelectionMode="Single"
                             Margin="0,10,0,10"
                             IsVisible="True">
-                
+
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame BorderColor="{StaticResource Primary}" 
                                CornerRadius="10" 
                                Padding="10" 
-                               Margin="0,5">  <!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"-->
+                               Margin="0,5">
+                            <!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"-->
 
                             <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/> <!--Klikattava kortti, joka avaa muokkausnäkymän-->
+                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                                <!--Klikattava kortti, joka avaa muokkausnäkymän-->
                             </Frame.GestureRecognizers>
                             <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto">
 
                                 <!-- Vasemman puolen sisältö -->
                                 <VerticalStackLayout Grid.Column="0" Spacing="2">
-                                    
+
                                     <Label Text="{Binding Title}" 
                                            FontSize="20" 
                                            FontAttributes="Bold" />
@@ -69,7 +71,7 @@
                                     <Button
                                         Text="Poista"
                                         WidthRequest="80"
-                                        Command="{Binding Source={x:Reference MaintenancePage},
+                                        Command="{Binding Source={x:Reference MaintenanceRoot},
                                                     Path=BindingContext.DeleteMaintenanceCommand}"
                                         CommandParameter="{Binding .}" />
 
@@ -86,30 +88,3 @@
     </ScrollView>
 
 </ContentPage>
-
-
-<!--<CollectionView x:Name="maintenanceList" SelectionMode="Single" Margin="0,10,0,10">
-                <CollectionView.ItemTemplate>-->
-<!--<DataTemplate>
-                        <Frame BorderColor="{StaticResource Primary}" CornerRadius="10" Padding="10" Margin="0,5">
-                            <HorizontalStackLayout HorizontalOptions="Start">
-                                -->
-<!--sisältö vasemmalla -->
-<!--
-                                <VerticalStackLayout>
-                                    <Label Text="{Binding Title}" FontSize="20" FontAttributes="Bold" />
-                                    <Label Text="{Binding Notes}" FontSize="16" />
-
-                                </VerticalStackLayout>
-                                -->
-<!--napit oikealla -->
-<!--
-                                <VerticalStackLayout HorizontalOptions="End" Spacing="5">
-                                    <Button x:Name="updateItemBtn" Clicked="updateItemBtn_Clicked"  Text="Muokkaa" />
-                                    <Button x:Name="deleteItemBtn" Clicked="deleteItemBtn_Clicked"  Text="Poista" />
-                                </VerticalStackLayout>
-                            </HorizontalStackLayout>
-                        </Frame>
-                    </DataTemplate>-->
-<!--</CollectionView.ItemTemplate>
-            </CollectionView>-->

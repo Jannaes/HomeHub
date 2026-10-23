@@ -5,7 +5,7 @@ using HomeHub.ViewModels;
 
 namespace HomeHub
 {
-    public partial class MainPage : ContentPage
+    public partial class MaintenancePage : ContentPage
     {
         private readonly MaintenanceViewModel _viewModel;
 
@@ -13,7 +13,7 @@ namespace HomeHub
 
 
         // Konstruktorissa otetaan vastaan DatabaseService-olio ja MaintenanceViewModel-olio, jotka alustetaan _db- ja _viewModel-kenttiin. BindingContext asetetaan _viewModel:iin, jotta XAML-sidonnat toimivat.
-        public MainPage(DatabaseService db, MaintenanceViewModel viewModel)
+        public MaintenancePage(DatabaseService db, MaintenanceViewModel viewModel)
         {
             InitializeComponent();
 
