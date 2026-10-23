@@ -21,6 +21,8 @@ namespace HomeHub.Models
 
         public DateTime NextMaintenance { get; set; }
 
+        public int MaintenanceIntervalMonths { get; set; }
+
 
 
         // TÄMÄ METODI LASKEE EROA KAHDEN PVM:N VÄLILLÄ VUOSINA, KUUKAUSINA JA PÄIVINÄ

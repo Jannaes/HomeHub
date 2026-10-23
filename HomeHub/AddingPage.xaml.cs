@@ -27,12 +27,15 @@ public partial class AddingPage : ContentPage
         }
         else
         {
+            int months = GetMaintenanceIntervalMonths();
+
             MaintenanceItem newItem = new MaintenanceItem
             {
                 Title = Kohde.Text,
                 LastMaintenance = Edellinen.Date,
                 NextMaintenance = Seuraava.Date,
-                Notes = Muistiinpano.Text ?? ""
+                Notes = Muistiinpano.Text ?? "",
+                MaintenanceIntervalMonths = months
             };
 
             await _mainPage.AddItem(newItem);
@@ -46,35 +49,30 @@ public partial class AddingPage : ContentPage
         await Navigation.PopModalAsync();
     }
 
+    private int GetMaintenanceIntervalMonths()
+    {
+        return IntervalPicker.SelectedIndex switch
+        {
+            0 => 3,
+            1 => 6,
+            2 => 12,
+            3 => 24,
+            4 => 36,
+            5 => 48,
+            _ => 0
+        };
+    }
+
     // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ MUUTTAA HUOLTOVÄLIÄ
     private void IntervalChanged(object sender, EventArgs e)
     {
-        if (Edellinen == null || IntervalPicker.SelectedIndex == -1)
+        if (Edellinen == null)
             return;
 
-        int months = 0;
+        int months = GetMaintenanceIntervalMonths();
 
-        switch (IntervalPicker.SelectedIndex)
-        {
-            case 0:
-                months = 3;
-                break;
-            case 1:
-                months = 6;
-                break;
-            case 2:
-                months = 12;
-                break;
-            case 3:
-                months = 24;
-                break;
-            case 4:
-                months = 36;
-                break;
-            case 5:
-                months = 48;
-                break;
-        }
+        if (months == 0)
+            return;
 
         Seuraava.Date = Edellinen.Date.AddMonths(months);
     }
