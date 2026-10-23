@@ -2,6 +2,7 @@
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 using HomeHub.Services;
+using HomeHub.ViewModels;
 
 
 namespace HomeHub
@@ -21,6 +22,9 @@ namespace HomeHub
 
             // Palvelut
             builder.Services.AddSingleton<DatabaseService>();
+
+            // ViewModelit
+            builder.Services.AddTransient<MaintenanceViewModel>();
 
             // Sivut
             builder.Services.AddTransient<MainPage>();

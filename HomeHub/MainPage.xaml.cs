@@ -1,79 +1,60 @@
 ﻿using HomeHub.Services;
 using HomeHub.Models;
 using System.Threading.Tasks;
+using HomeHub.ViewModels;
 
 namespace HomeHub
 {
     public partial class MainPage : ContentPage
     {
+        private readonly MaintenanceViewModel _viewModel;
+
         private readonly DatabaseService _db;
 
 
-        //// Parametriton konstruktorin XAML:lle
-        //public MainPage()
-        //{
-        //    InitializeComponent();
-        //    _db = new DatabaseService(); // Luo palvelu täällä, jos DI ei käytössä
-        //}
-
-        public MainPage(DatabaseService db)
+        // Konstruktorissa otetaan vastaan DatabaseService-olio ja MaintenanceViewModel-olio, jotka alustetaan _db- ja _viewModel-kenttiin. BindingContext asetetaan _viewModel:iin, jotta XAML-sidonnat toimivat.
+        public MainPage(DatabaseService db, MaintenanceViewModel viewModel)
         {
             InitializeComponent();
+
             _db = db;
-            
+            _viewModel = viewModel;
+
+            BindingContext = _viewModel;
         }
 
         // TÄMÄ METODI KUTSUTAAN, KUN SIVU AVAUTUU
-        protected override async void OnAppearing() 
+        protected override async void OnAppearing()
         {
             base.OnAppearing();
 
             try
             {
-                var items = await _db.GetMaintenanceItemsAsync(); // Hakee kaikki MaintenanceItem-objektit tietokannasta asynkronisesti ja tallentaa ne items-muuttujaan.
-                maintenanceList.ItemsSource = items; 
+                await _viewModel.LoadMaintenanceItemsAsync(); // ViewModel hakee huoltokohteet tietokannasta
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Virhe", $"Tietojen haku epäonnistui: {ex.Message}", "OK");
+                await DisplayAlert(
+                    "Virhe",
+                    $"Tietojen haku epäonnistui: {ex.Message}",
+                    "OK");
             }
         }
 
 
-         // NAPPI, JOLLA SIIRRYTÄÄN UUDEN HUOLLON LISÄÄMISSIVULLE:
+        // NAPPI, JOLLA SIIRRYTÄÄN UUDEN HUOLLON LISÄÄMISSIVULLE:
         private async void addItemBtn_Clicked(object sender, EventArgs e)
         {
             var addingPage = new AddingPage(this); // luodaan uusi AddingPage-olio, joka on uusi sivu, jolle siirrytään
             await Navigation.PushModalAsync(addingPage);// siirrytään AddingPage-sivulle modaalisena (eli se avautuu nykyisen sivun päälle)
         }
 
-        public async Task AddItem(MaintenanceItem item) // Tämä metodi on julkinen, jotta AddingPage voi kutsua sitä, kun uusi huolto on luotu
+        public async Task AddItem(MaintenanceItem item)
         {
             await _db.AddMaintenanceItemAsync(item);
-            maintenanceList.ItemsSource = await _db.GetMaintenanceItemsAsync();
+            await _viewModel.LoadMaintenanceItemsAsync();
         }
 
-
-        //// NAPPI, JOLLA MUOKATAAN OLEMASSA OLEVAA HUOLTOA:
-        //private async void updateItemBtn_Clicked(object sender, EventArgs e)
-        //{
-        //    var button = sender as Button;
-        //    if (button == null)
-        //        return;
-
-        //    var itemToEdit = button.BindingContext as MaintenanceItem;
-        //    if (itemToEdit == null)
-        //        return;
-
-        //    // Esimerkki: Päivitetään vain Title-kenttä
-        //    itemToEdit.Title += " (Muokattu)";
-        //    await _db.UpdateMaintenanceItemAsync(itemToEdit); 
-
-        //    // Päivitä CollectionView
-        //    var items = await _db.GetMaintenanceItemsAsync();
-        //    maintenanceList.ItemsSource = items;
-
-        //}
 
 
         // HUOLON YKSITYISKOHTIEN NÄYTTÄMINEN KLIKATTAESSA HUOLTOA (KORTTIA):
@@ -102,7 +83,7 @@ namespace HomeHub
                 return;
 
             await _db.DeleteMaintenanceItemAsync(itemToDelete);
-            maintenanceList.ItemsSource = await _db.GetMaintenanceItemsAsync();
+            await _viewModel.LoadMaintenanceItemsAsync();
         }
     }
 

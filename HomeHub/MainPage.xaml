@@ -21,7 +21,13 @@
                     Text="Lisää huolto" 
                     Padding="20" FontSize="26" Margin="40,10,40,10" />
 
-            <CollectionView x:Name="maintenanceList" SelectionMode="Single" Margin="0,10,0,10" IsVisible="True">
+            <!-- BindingContext on asetettu MainPage.xaml.cs:ssä -->
+            <CollectionView x:Name="maintenanceList"
+                            ItemsSource="{Binding MaintenanceItems}"  
+                            SelectionMode="Single"
+                            Margin="0,10,0,10"
+                            IsVisible="True">
+                
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame BorderColor="{StaticResource Primary}" CornerRadius="10" Padding="10" Margin="0,5">  <!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"-->
