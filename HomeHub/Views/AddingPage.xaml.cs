@@ -26,6 +26,7 @@ public partial class AddingPage : ContentPage
 
         int months = GetMaintenanceIntervalMonths();
 
+
         MaintenanceItem newItem = new MaintenanceItem
         {
             Title = Kohde.Text.Trim(),
@@ -37,7 +38,7 @@ public partial class AddingPage : ContentPage
 
         try
         {
-            await _db.AddMaintenanceItemAsync(newItem);
+            await _db.AddMaintenanceItemAsync(newItem); //Tallennus
 
             // Palataan huoltolistaan
             await Shell.Current.GoToAsync("..");

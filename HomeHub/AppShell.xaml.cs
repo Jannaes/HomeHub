@@ -13,7 +13,7 @@ public partial class AppShell : Shell
         // Etusivu on sovelluksen ainoa pääsivu
         Items.Add(new ShellContent
         {
-            Title = "Kodin kansio",
+            //Title = "Kodin kansio",
             Route = "MainPage",
             Content = services.GetRequiredService<MainPage1>()
         });
@@ -53,5 +53,19 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             nameof(RenovationDetailsPage),
             typeof(RenovationDetailsPage));
+
+        //LAITTEET
+        Routing.RegisterRoute(
+            nameof(DevicePage),
+            typeof(DevicePage));
+
+        Routing.RegisterRoute(
+            nameof(AddingDevicePage),
+            typeof(AddingDevicePage));
+
+        Routing.RegisterRoute(
+            nameof(DeviceDetailsPage),
+            typeof(DeviceDetailsPage));
+
     }
 }

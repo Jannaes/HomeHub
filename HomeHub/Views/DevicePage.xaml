@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.DevicePage">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <Button Grid.Row="0"
+                Text="+ Lisää laite" 
+                Clicked="AddDevice_Clicked"/>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding DeviceItems}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="10">
+
+                    <Label Text="Ei vielä tallennettuja laitteita."
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="#F2F2F2"
+                            Stroke="#DDDDDD"
+                            Padding="15"
+                            Margin="0,0,0,10"
+                            StrokeShape="RoundRectangle 12">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Device_Tapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Name}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding Brand}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding Model}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding PurchaseDate,
+                                                  StringFormat='Ostettu: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding WarrantyEndDate,
+                                                  StringFormat='Takuu päättyy: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

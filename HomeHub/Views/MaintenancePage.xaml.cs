@@ -51,10 +51,10 @@ namespace HomeHub
             object sender,
             TappedEventArgs e)
         {
-            if (sender is not Frame frame)
+            if (sender is not Border border)
                 return;
 
-            if (frame.BindingContext is not MaintenanceItem item)
+            if (border.BindingContext is not MaintenanceItem item)
                 return;
 
             await Shell.Current.GoToAsync(

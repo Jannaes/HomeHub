@@ -27,6 +27,7 @@ namespace HomeHub
             // VIEWMODELIT:
             builder.Services.AddTransient<MaintenanceViewModel>();
             builder.Services.AddTransient<RenovationViewModel>();
+            builder.Services.AddTransient<DeviceViewModel>();
 
             // SIVUT/VIEWS:
             //Etusivu
@@ -41,6 +42,11 @@ namespace HomeHub
             builder.Services.AddTransient<RenovationPage>();
             builder.Services.AddTransient<AddingRenovationPage>();
             builder.Services.AddTransient<RenovationDetailsPage>();
+
+            //Laitesivut
+            builder.Services.AddTransient<DevicePage>();
+            builder.Services.AddTransient<AddingDevicePage>();
+            builder.Services.AddTransient<DeviceDetailsPage>();
 
             // AppShell (sisältää navigointirakenteen)
             builder.Services.AddSingleton<AppShell>();

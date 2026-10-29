@@ -25,10 +25,6 @@
                            HorizontalOptions="Center"
                            HorizontalTextAlignment="Center" />
 
-                    <Label Text="Voit lisätä ensimmäisen remontin myöhemmin."
-                           TextColor="Gray"
-                           HorizontalOptions="Center"
-                           HorizontalTextAlignment="Center" />
 
                 </VerticalStackLayout>
             </CollectionView.EmptyView>

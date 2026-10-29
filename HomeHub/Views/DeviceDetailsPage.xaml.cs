@@ -1,0 +1,229 @@
+
+using HomeHub.Models;
+using HomeHub.Services;
+
+namespace HomeHub;
+
+[QueryProperty(nameof(ItemId), "itemId")]
+public partial class DeviceDetailsPage : ContentPage
+{
+    private readonly DatabaseService _db;
+    private DeviceItem? _item;
+
+    // Shell asettaa tämän navigoinnin yhteydessä
+    public string ItemId { get; set; } = "";
+
+    public DeviceDetailsPage(DatabaseService db)
+    {
+        InitializeComponent();
+        _db = db;
+    }
+
+    // Ladataan laitteen tiedot sivun avautuessa
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (!int.TryParse(ItemId, out int id))
+        {
+            await DisplayAlert(
+                "Virhe",
+                "Laitteen tunniste puuttuu.",
+                "OK");
+
+            await Shell.Current.GoToAsync("..");
+            return;
+        }
+
+        try
+        {
+            _item = await _db.GetDeviceItemAsync(id);
+
+            if (_item == null)
+            {
+                await DisplayAlert(
+                    "Virhe",
+                    "Laitetta ei löytynyt.",
+                    "OK");
+
+                await Shell.Current.GoToAsync("..");
+                return;
+            }
+
+            // Täytetään lomake tallennetuilla tiedoilla
+            _isLoading = true;
+
+            try
+            {
+                NameEntry.Text = _item.Name;
+                BrandEntry.Text = _item.Brand;
+                ModelEntry.Text = _item.Model;
+
+                PurchaseDatePicker.Date = _item.PurchaseDate;
+                WarrantyEndDatePicker.Date = _item.WarrantyEndDate;
+
+                WarrantyIntervalPicker.SelectedIndex =
+                    _item.WarrantyIntervalMonths switch
+                    {
+                        6 => 0,
+                        12 => 1,
+                        24 => 2,
+                        36 => 3,
+                        60 => 4,
+                        120 => 5,
+                        _ => -1
+                    };
+
+                NotesEditor.Text = _item.Notes;
+            }
+            finally
+            {
+                _isLoading = false;
+            }
+
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Laitteen lataaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+    // Tallennetaan muutokset
+    private async void Save_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        if (string.IsNullOrWhiteSpace(NameEntry.Text))
+        {
+            await DisplayAlert(
+                "Tieto puuttuu",
+                "Anna laitteen nimi.",
+                "OK");
+            return;
+        }
+
+        _item.Name = NameEntry.Text.Trim();
+        _item.Brand = BrandEntry.Text?.Trim() ?? "";
+        _item.Model = ModelEntry.Text?.Trim() ?? "";
+        _item.PurchaseDate = PurchaseDatePicker.Date;
+        _item.WarrantyEndDate = WarrantyEndDatePicker.Date;
+        _item.WarrantyIntervalMonths = GetWarrantyMonths();
+        _item.Notes = NotesEditor.Text?.Trim() ?? "";
+
+        try
+        {
+            await _db.UpdateDeviceItemAsync(_item);
+
+            // Palataan laitelistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Laitteen tallennus epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+    // Palataan tallentamatta
+    private async void Cancel_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+
+    // Poistetaan laite vahvistuksen jälkeen
+    private async void Delete_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        bool confirm = await DisplayAlert(
+            "Poista laite",
+            $"Haluatko varmasti poistaa laitteen '{_item.Name}'?",
+            "Poista",
+            "Peruuta");
+
+        if (!confirm)
+            return;
+
+        try
+        {
+            await _db.DeleteDeviceItemAsync(_item);
+
+            // Palataan laitelistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Laitteen poistaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+
+    private bool _isLoading;
+    private bool _isCalculatingWarranty;
+
+    private int GetWarrantyMonths()
+    {
+        return WarrantyIntervalPicker.SelectedIndex switch
+        {
+            0 => 6,
+            1 => 12,
+            2 => 24,
+            3 => 36,
+            4 => 60,
+            5 => 120,
+            _ => 0
+        };
+    }
+
+
+    private void WarrantyIntervalChanged(object sender, EventArgs e)
+    {
+        if (_isLoading)
+            return;
+
+        int months = GetWarrantyMonths();
+
+        if (months == 0)
+            return;
+
+        _isCalculatingWarranty = true;
+
+        try
+        {
+            WarrantyEndDatePicker.Date =
+                PurchaseDatePicker.Date.AddMonths(months);
+        }
+        finally
+        {
+            _isCalculatingWarranty = false;
+        }
+    }
+
+    private void WarrantyEndDateChanged(object sender, DateChangedEventArgs e)
+    {
+        if (_isLoading || _isCalculatingWarranty)
+            return;
+
+        WarrantyIntervalPicker.SelectedIndex = -1;
+    }
+
+
+    private void PurchaseDateChanged(object sender, DateChangedEventArgs e)
+    {
+        if (_isLoading)
+            return;
+
+        WarrantyIntervalChanged(sender, EventArgs.Empty);
+    }
+
+}

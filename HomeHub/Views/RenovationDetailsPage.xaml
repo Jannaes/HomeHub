@@ -12,23 +12,29 @@
                    FontSize="26"
                    FontAttributes="Bold" />
 
-            <Label Text="Remontin nimi" />
+            <Label Text="Remontin nimi" 
+                   FontAttributes="Bold" />
 
             <Entry x:Name="TitleEntry"
                    Placeholder="Esim. Keittiöremontti" />
 
-            <Label Text="Kuvaus" />
+            <Label Text="Kuvaus" 
+                   FontAttributes="Bold" />
+            
 
             <Editor x:Name="DescriptionEditor"
                     Placeholder="Mitä remontoitiin?"
                     AutoSize="TextChanges"
                     HeightRequest="120" />
 
-            <Label Text="Valmistumispäivä" />
+            <Label Text="Valmistumispäivä" 
+                   FontAttributes="Bold" />
 
-            <DatePicker x:Name="CompletionDatePicker" />
+            <DatePicker x:Name="CompletionDatePicker" 
+                        Format="dd.MM.yyyy" />
 
-            <Label Text="Kustannukset (€)" />
+            <Label Text="Kustannukset (€)" 
+                   FontAttributes="Bold" />
 
             <Entry x:Name="CostEntry"
                    Placeholder="Esim. 1500,50"
@@ -41,7 +47,7 @@
             <Button Text="Peruuta"
                     Clicked="Cancel_Clicked" />
 
-            <Button Text="Poista remontti"
+            <Button Text="🗑️ Poista remontti"
                     BackgroundColor="DarkRed"
                     TextColor="White"
                     Clicked="Delete_Clicked"

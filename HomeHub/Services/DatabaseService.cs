@@ -13,7 +13,7 @@ namespace HomeHub.Services
         private readonly SQLiteAsyncConnection _db;
 
 
-        public DatabaseService()  // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, jos sitä ei vielä ole olemassa.
+        public DatabaseService()  // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, RenovationItem yms. jos sitä ei vielä ole olemassa.
         {
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "app.dbKoti"); // Määritellään tietokantatiedoston polku sovelluksen data-kansioon
             _db = new SQLiteAsyncConnection(dbPath); // Luodaan SQLite-yhteys tietokantatiedostoon
@@ -22,7 +22,10 @@ namespace HomeHub.Services
             _db.CreateTableAsync<MaintenanceItem>().Wait(); 
 
             // Luodaan remonttien taulu
-            _db.CreateTableAsync<RenovationItem>().Wait(); 
+            _db.CreateTableAsync<RenovationItem>().Wait();
+
+            //Luodaan laitteiden taulu
+            _db.CreateTableAsync<DeviceItem>().Wait();
         }
 
         // HUOLTOJEN TIETOKANTAMETODIT:
@@ -60,6 +63,7 @@ namespace HomeHub.Services
         }
 
 
+
         // REMONTTIEN TIETOKANTAMETODIT
 
         // Hae kaikki remontit
@@ -94,6 +98,41 @@ namespace HomeHub.Services
             return _db.UpdateAsync(item);
         }
 
-    }
 
+
+        // LAITTEIDEN TIETOKANTAMETODIT
+
+        // Hae kaikki laitteet
+        public Task<List<DeviceItem>> GetDeviceItemsAsync()
+        {
+            return _db.Table<DeviceItem>().ToListAsync();
+        }
+
+        // Hae yksi laite (id)
+        public Task<DeviceItem> GetDeviceItemAsync(int id)
+        {
+            return _db.Table<DeviceItem>()
+                      .Where(item => item.Id == id)
+                      .FirstOrDefaultAsync();
+        }
+
+        // Lisää uusi laite
+        public Task<int> AddDeviceItemAsync(DeviceItem item)
+        {
+            return _db.InsertAsync(item);
+        }
+
+        // Poista laite
+        public Task<int> DeleteDeviceItemAsync(DeviceItem item)
+        {
+            return _db.DeleteAsync(item);
+        }
+
+        // Päivitä laite
+        public Task<int> UpdateDeviceItemAsync(DeviceItem item)
+        {
+            return _db.UpdateAsync(item);
+        }
+
+    }
 }

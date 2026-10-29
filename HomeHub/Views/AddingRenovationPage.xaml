@@ -25,9 +25,8 @@
 
             <Label Text="Valmistumispäivä" />
 
-            <DatePicker x:Name="CompletionDatePicker">
-                
-            </DatePicker>
+            <DatePicker x:Name="CompletionDatePicker"
+                        Format="dd.MM.yyyy" />
 
 
             <Label Text="Kustannukset (€)" />

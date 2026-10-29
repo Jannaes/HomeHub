@@ -1,55 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.DetailsPage"
-             Title="Huollon tiedot">
+             x:Class="HomeHub.DetailsPage">
 
-    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+            <Label Text="Huollon tiedot"
+                   FontSize="26"
+                   FontAttributes="Bold" />
 
-        <Frame Grid.Row="0" 
-               BackgroundColor="Black" 
-               Padding="20" 
-               BorderColor="Black" 
-               CornerRadius="0">
-            <Label Text="Huoltokohteen tiedot" 
-                   HorizontalTextAlignment="Center"
-                   FontSize="24"
-                   TextColor="{AppThemeBinding Light={StaticResource White}}"/>
-        </Frame>
+            <Label Text="Huoltokohde"
+                   FontAttributes="Bold" />
 
-        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="10">
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Esim. Ilmanvaihtokone" />
 
-            <Label Text="Huoltokohde" 
-                   TextColor="Black" 
-                   FontAttributes="Bold" 
-                   Margin="20,10,20,0"/>
-            <Entry x:Name="TitleEntry" 
-                   Placeholder="Kohde" 
-                   Margin="20,0,20,5"/>
+            <Label Text="Edellinen huolto"
+                   FontAttributes="Bold" />
 
-            <Label Text="Edellinen huolto" 
-                   TextColor="Black" 
-                   FontAttributes="Bold" 
-                   Margin="20,10,20,0" />
-            <DatePicker x:Name="LastMaintenancePicker" 
-                        Format="dd.MM.yyyy" 
-                        Margin="20,0,20,5"
-                        DateSelected="LastMaintenancePickerChanged"/>
+            <DatePicker x:Name="LastMaintenancePicker"
+                        Format="dd.MM.yyyy"
+                        DateSelected="LastMaintenancePickerChanged" />
 
-            <Label Text="Huoltoväli" 
-                   FontAttributes="Bold" 
-                   Margin="20,10,20,0"/>
+            <Label Text="Huoltoväli"
+                   FontAttributes="Bold" />
 
             <Picker x:Name="IntervalPicker"
-                        Title="Valitse huoltoväli (valinnainen)"
-                        Margin="20,0,20,5"
-                        SelectedIndexChanged="IntervalChanged">
+                    Title="Valitse huoltoväli (valinnainen)"
+                    SelectedIndexChanged="IntervalChanged">
 
                 <Picker.Items>
                     <x:String>3 kk</x:String>
@@ -57,36 +38,33 @@
                     <x:String>12 kk</x:String>
                     <x:String>2 v</x:String>
                     <x:String>3 v</x:String>
-                    <x:String>4v</x:String>
+                    <x:String>4 v</x:String>
                 </Picker.Items>
 
             </Picker>
 
-            <Label Text="Seuraava huolto" 
-                   TextColor="Black" 
-                   FontAttributes="Bold"
-                   Margin="20,10,20,0"/>
-            <DatePicker x:Name="NextMaintenancePicker" 
-                        Format="dd.MM.yyyy" 
-                        Margin="20,0,20,5"/>
+            <Label Text="Seuraava huolto"
+                   FontAttributes="Bold" />
 
-            <Label Text="Muistiinpanot" 
-                   TextColor="Black" 
-                   FontAttributes="Bold" 
-                   Margin="20,10,20,0"/>
-            <Editor x:Name="NotesEditor" 
-                    Placeholder="Kirjoita tähän" 
-                    Margin="20,0,20,5"/>
+            <DatePicker x:Name="NextMaintenancePicker"
+                        Format="dd.MM.yyyy" />
 
-            <Button Text="Tallenna"
-                    Clicked="Save_Clicked"/>
+            <Label Text="Muistiinpanot"
+                   FontAttributes="Bold" />
+
+            <Editor x:Name="NotesEditor"
+                    Placeholder="Lisätietoja huollosta"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+
+            <Button Text="Tallenna muutokset"
+                    Clicked="Save_Clicked"
+                    Margin="0,20,0,0" />
 
             <Button Text="Peruuta"
                     Clicked="Cancel_Clicked" />
 
-
         </VerticalStackLayout>
-
-    </Grid>
+    </ScrollView>
 
 </ContentPage>

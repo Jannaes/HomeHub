@@ -1,4 +1,74 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.AddingPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <Label Text="Uusi huolto"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="Huoltokohde" />
+
+            <Entry x:Name="Kohde"
+                   Placeholder="Esim. Ilmanvaihtokone" />
+
+            <Label Text="Edellinen huolto" />
+
+            <DatePicker x:Name="Edellinen"
+                        Format="dd.MM.yyyy"
+                        DateSelected="EdellinenChanged" />
+
+            <Label Text="Huoltoväli" />
+
+            <Picker x:Name="IntervalPicker"
+                    Title="Valitse huoltoväli (valinnainen)"
+                    SelectedIndexChanged="IntervalChanged">
+
+                <Picker.Items>
+                    <x:String>3 kk</x:String>
+                    <x:String>6 kk</x:String>
+                    <x:String>12 kk</x:String>
+                    <x:String>2 v</x:String>
+                    <x:String>3 v</x:String>
+                    <x:String>4 v</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Seuraava huolto" />
+
+            <DatePicker x:Name="Seuraava"
+                        Format="dd.MM.yyyy" />
+
+            <Label Text="Muistiinpanot" />
+
+            <Editor x:Name="Muistiinpano"
+                    Placeholder="Lisätietoja huollosta"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+
+            <Button x:Name="AddBtn"
+                    Text="Tallenna huolto"
+                    Clicked="AddBtn_Clicked"
+                    Margin="0,20,0,0" />
+
+            <Button x:Name="BackBtn"
+                    Text="Peruuta"
+                    Clicked="BackBtn_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.AddingPage">
@@ -81,9 +151,9 @@
             
             <Button  x:Name="AddBtn" 
                      Clicked="AddBtn_Clicked" 
-                     FontSize="26" Margin="20,50,20,20"
+                     FontSize="20" Margin="40,10,40,10"
                      Text="Tallenna" 
-                     Padding="40" />
+                     Padding="20" />
             
             <Button  x:Name="BackBtn" 
                      Clicked="BackBtn_Clicked"  
@@ -95,4 +165,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage>-->

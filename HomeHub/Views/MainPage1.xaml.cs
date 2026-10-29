@@ -25,4 +25,12 @@ public partial class MainPage1 : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(RenovationPage));
     }
+
+    // Siirryt‰‰n laitteisiin
+    private async void OpenDevices_Tapped(
+        object sender,
+        TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(DevicePage));
+    }
 }
