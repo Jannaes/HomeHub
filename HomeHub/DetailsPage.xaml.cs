@@ -1,40 +1,78 @@
+
 using HomeHub.Models;
 using HomeHub.Services;
 
 namespace HomeHub;
 
+[QueryProperty(nameof(ItemId), "itemId")]
 public partial class DetailsPage : ContentPage
 {
+    private readonly DatabaseService _db;
+    private MaintenanceItem? _item;
 
-    // Alustus
-    private MaintenancePage _maintenancePage;
-    private MaintenanceItem _item;
-    private DatabaseService _db;
-
-    // Estää päivämäärän muuttumisen sivun alustuksen aikana
+    // Estää päivämäärien muuttumisen tietoja ladattaessa
     private bool _isInitializing = true;
 
+    // Shell asettaa tämän navigoinnin yhteydessä
+    public string ItemId { get; set; } = "";
 
-    // TÄMÄ KUTSUTAAN, KUN SIVU AVAUTUU
-    public DetailsPage(MaintenanceItem item)
+    public DetailsPage(DatabaseService db)
     {
         InitializeComponent();
+        _db = db;
+    }
 
-        _item = item;
-        _db = new DatabaseService();
+    // TÄMÄ KUTSUTAAN, KUN SIVU AVAUTUU
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
 
-        TitleEntry.Text = item.Title;
-        LastMaintenancePicker.Date = item.LastMaintenance;
-        NextMaintenancePicker.Date = item.NextMaintenance;
-        NotesEditor.Text = item.Notes;
+        if (!int.TryParse(ItemId, out int id))
+        {
+            await DisplayAlert(
+                "Virhe",
+                "Huollon tunniste puuttuu.",
+                "OK");
+            await Shell.Current.GoToAsync("..");
+            return;
+        }
 
-        // Näytetään tallennettu huoltoväli.
-        // Jos huoltoväli on 0, mitään ei valita.
-        IntervalPicker.SelectedIndex =
-            GetIntervalSelectedIndex(item.MaintenanceIntervalMonths);
+        try
+        {
+            _item = await _db.GetMaintenanceItemAsync(id);
 
-        _isInitializing = false;
+            if (_item == null)
+            {
+                await DisplayAlert(
+                    "Virhe",
+                    "Huoltoa ei löytynyt.",
+                    "OK");
+                await Shell.Current.GoToAsync("..");
+                return;
+            }
 
+            _isInitializing = true;
+
+            TitleEntry.Text = _item.Title;
+            LastMaintenancePicker.Date = _item.LastMaintenance;
+            NextMaintenancePicker.Date = _item.NextMaintenance;
+            NotesEditor.Text = _item.Notes;
+
+            IntervalPicker.SelectedIndex =
+                GetIntervalSelectedIndex(
+                    _item.MaintenanceIntervalMonths);
+
+            _isInitializing = false;
+        }
+        catch (Exception ex)
+        {
+            _isInitializing = false;
+
+            await DisplayAlert(
+                "Virhe",
+                $"Huollon lataaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
 
     // Muuntaa Pickerin valinnan kuukausiksi
@@ -67,7 +105,6 @@ public partial class DetailsPage : ContentPage
         };
     }
 
-
     // Kun käyttäjä muuttaa huoltoväliä
     private void IntervalChanged(object sender, EventArgs e)
     {
@@ -91,17 +128,18 @@ public partial class DetailsPage : ContentPage
         IntervalChanged(sender, EventArgs.Empty);
     }
 
-
     // Tallennuspainike
     private async void Save_Clicked(object sender, EventArgs e)
     {
+        if (_item == null)
+            return;
+
         if (string.IsNullOrWhiteSpace(TitleEntry.Text))
         {
             await DisplayAlert(
                 "Tieto puuttuu",
                 "Anna huoltokohteen nimi.",
                 "OK");
-
             return;
         }
 
@@ -109,20 +147,28 @@ public partial class DetailsPage : ContentPage
         _item.LastMaintenance = LastMaintenancePicker.Date;
         _item.NextMaintenance = NextMaintenancePicker.Date;
         _item.Notes = NotesEditor.Text ?? "";
-
-        // Tallennetaan huoltoväli (0, jos mitään ei valittu)
         _item.MaintenanceIntervalMonths =
             GetMaintenanceIntervalMonths();
 
-        await _db.UpdateMaintenanceItemAsync(_item);
+        try
+        {
+            await _db.UpdateMaintenanceItemAsync(_item);
 
-        await Navigation.PopModalAsync();
+            // Palataan huoltolistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Tallennus epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
 
     // Peruuta-painike
     private async void Cancel_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PopModalAsync();
+        await Shell.Current.GoToAsync("..");
     }
 }
-

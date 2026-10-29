@@ -10,8 +10,8 @@
           RowSpacing="15">
 
         <Button Grid.Row="0"
-                Text="+ Lisää remontti"
-                IsEnabled="False" />
+        Text="+ Lisää remontti"
+        Clicked="AddRenovation_Clicked" />
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding RenovationItems}"

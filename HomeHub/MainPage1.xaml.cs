@@ -18,6 +18,7 @@ public partial class MainPage1 : ContentPage
         await Shell.Current.GoToAsync(nameof(MaintenancePage));
     }
 
+    // Siirryt‰‰n remontteihin
     private async void OpenRenovations_Tapped(
     object sender,
     TappedEventArgs e)

@@ -33,6 +33,14 @@ namespace HomeHub.Services
             return _db.Table<MaintenanceItem>().ToListAsync();
         }
 
+        // Hae yksi huolto (id)
+        public Task<MaintenanceItem> GetMaintenanceItemAsync(int id)
+        {
+            return _db.Table<MaintenanceItem>()
+                      .Where(item => item.Id == id)
+                      .FirstOrDefaultAsync();
+        }
+
         // Lisää uusi huoltokohde
         public Task<int> AddMaintenanceItemAsync(MaintenanceItem maintenanceItem) // Metodi lisää uuden MaintenanceItem-objektin tietokantaan ja palauttaa suoritettujen rivien määrän.
         {
@@ -50,6 +58,7 @@ namespace HomeHub.Services
         {
             return _db.UpdateAsync(item);
         }
+
 
         // REMONTTIEN TIETOKANTAMETODIT
 

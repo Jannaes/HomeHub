@@ -1,6 +1,4 @@
-﻿using HomeHub.Services;
-using HomeHub.Models;
-using System.Threading.Tasks;
+﻿using HomeHub.Models;
 using HomeHub.ViewModels;
 
 namespace HomeHub
@@ -9,19 +7,17 @@ namespace HomeHub
     {
         private readonly MaintenanceViewModel _viewModel;
 
-        private readonly DatabaseService _db;
 
 
-        // Konstruktorissa otetaan vastaan DatabaseService-olio ja MaintenanceViewModel-olio, jotka alustetaan _db- ja _viewModel-kenttiin. BindingContext asetetaan _viewModel:iin, jotta XAML-sidonnat toimivat.
-        public MaintenancePage(DatabaseService db, MaintenanceViewModel viewModel)
+        // Konstruktorissa otetaan vastaan MaintenanceViewModel-olio ja alustetaan BindingContext
+        public MaintenancePage(MaintenanceViewModel viewModel)
         {
             InitializeComponent();
 
-            _db = db;
             _viewModel = viewModel;
-
             BindingContext = _viewModel;
         }
+
 
         // TÄMÄ METODI KUTSUTAAN, KUN SIVU AVAUTUU
         protected override async void OnAppearing()
@@ -45,29 +41,24 @@ namespace HomeHub
         // NAPPI, JOLLA SIIRRYTÄÄN UUDEN HUOLLON LISÄÄMISSIVULLE:
         private async void addItemBtn_Clicked(object sender, EventArgs e)
         {
-            var addingPage = new AddingPage(this); // luodaan uusi AddingPage-olio, joka on uusi sivu, jolle siirrytään
-            await Navigation.PushModalAsync(addingPage);// siirrytään AddingPage-sivulle modaalisena (eli se avautuu nykyisen sivun päälle)
-        }
-
-        public async Task AddItem(MaintenanceItem item)
-        {
-            await _db.AddMaintenanceItemAsync(item);
-            await _viewModel.LoadMaintenanceItemsAsync();
+            await Shell.Current.GoToAsync(nameof(AddingPage)); // Navigoi AddingPage-sivulle, jossa käyttäjä voi lisätä uuden huoltokohteen
         }
 
 
 
         // HUOLON YKSITYISKOHTIEN NÄYTTÄMINEN KLIKATTAESSA HUOLTOA (KORTTIA):
-        private async void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
+        private async void TapGestureRecognizer_Tapped(
+            object sender,
+            TappedEventArgs e)
         {
-            var frame = sender as Frame;
-            var item = frame.BindingContext as MaintenanceItem;
-
-            if (item == null)
+            if (sender is not Frame frame)
                 return;
 
-            var detailsPage = new DetailsPage(item);
-            await Navigation.PushModalAsync(detailsPage);
+            if (frame.BindingContext is not MaintenanceItem item)
+                return;
+
+            await Shell.Current.GoToAsync(
+                $"{nameof(DetailsPage)}?itemId={item.Id}");
         }
     }
 }

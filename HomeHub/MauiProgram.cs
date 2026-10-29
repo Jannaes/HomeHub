@@ -30,9 +30,14 @@ namespace HomeHub
 
             // Sivut
             builder.Services.AddTransient<MainPage1>();
+
             builder.Services.AddTransient<MaintenancePage>();
-            builder.Services.AddTransient<RenovationPage>();
             builder.Services.AddTransient<AddingPage>();
+            builder.Services.AddTransient<DetailsPage>();
+
+            builder.Services.AddTransient<RenovationPage>();
+            builder.Services.AddTransient<AddingRenovationPage>();
+
             builder.Services.AddSingleton<AppShell>();
 
             // Jos myöhemmin tulee lisää sivuja:

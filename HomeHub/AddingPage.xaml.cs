@@ -1,3 +1,4 @@
+
 using HomeHub.Models;
 using HomeHub.Services;
 
@@ -5,48 +6,55 @@ namespace HomeHub;
 
 public partial class AddingPage : ContentPage
 {
+    private readonly DatabaseService _db;
+
     // Alustus
-    private MaintenancePage _maintenancePage;
-
-    public AddingPage(MaintenancePage maintenancePage)
-	{
-		InitializeComponent();
-
-		_maintenancePage = maintenancePage;
-	}
-
-    // Tapahtumakäsittelijät
+    public AddingPage(DatabaseService db)
+    {
+        InitializeComponent();
+        _db = db;
+    }
 
     // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ PAINAA "LISÄÄ HUOLTO" -NAPPIA
     private async void AddBtn_Clicked(object sender, EventArgs e)
     {
-        if (string.IsNullOrEmpty(Kohde.Text))
+        if (string.IsNullOrWhiteSpace(Kohde.Text))
         {
             await DisplayAlert("Tieto puuttuu", "Lisää kohde", "Ok");
             return;
         }
-        else
+
+        int months = GetMaintenanceIntervalMonths();
+
+        MaintenanceItem newItem = new MaintenanceItem
         {
-            int months = GetMaintenanceIntervalMonths();
+            Title = Kohde.Text.Trim(),
+            LastMaintenance = Edellinen.Date,
+            NextMaintenance = Seuraava.Date,
+            Notes = Muistiinpano.Text ?? "",
+            MaintenanceIntervalMonths = months
+        };
 
-            MaintenanceItem newItem = new MaintenanceItem
-            {
-                Title = Kohde.Text,
-                LastMaintenance = Edellinen.Date,
-                NextMaintenance = Seuraava.Date,
-                Notes = Muistiinpano.Text ?? "",
-                MaintenanceIntervalMonths = months
-            };
+        try
+        {
+            await _db.AddMaintenanceItemAsync(newItem);
 
-            await _maintenancePage.AddItem(newItem);
-            await Navigation.PopModalAsync();
+            // Palataan huoltolistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Huollon tallennus epäonnistui: {ex.Message}",
+                "OK");
         }
     }
 
     // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ PAINAA "PERUUTA" -NAPPIA
     private async void BackBtn_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PopModalAsync();
+        await Shell.Current.GoToAsync("..");
     }
 
     private int GetMaintenanceIntervalMonths()

@@ -18,11 +18,32 @@ public partial class AppShell : Shell
             Content = services.GetRequiredService<MainPage1>()
         });
 
+
         // Muut sivut avataan etusivun korteista
+
+        // Rekisteröidään reitit sivuille, jotta voidaan navigoida niihin Shellin kautta
+
+        //Huollot
         Routing.RegisterRoute(
             nameof(MaintenancePage),
             typeof(MaintenancePage));
 
+        // Huollon lisääminen
+        Routing.RegisterRoute(
+            nameof(AddingPage),
+            typeof(AddingPage));
+
+        // Huollon tiedot (id)
+        Routing.RegisterRoute(
+            nameof(DetailsPage),
+            typeof(DetailsPage));
+
+        //Remontit
+        Routing.RegisterRoute(
+            nameof(RenovationPage),
+            typeof(RenovationPage));
+
+        //Remontin lisääminen
         Routing.RegisterRoute(
             nameof(RenovationPage),
             typeof(RenovationPage));

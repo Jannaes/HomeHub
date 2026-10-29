@@ -31,4 +31,11 @@ public partial class RenovationPage : ContentPage
                 "OK");
         }
     }
+
+    private async void AddRenovation_Clicked(
+    object sender,
+    EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AddingRenovationPage));
+    }
 }
