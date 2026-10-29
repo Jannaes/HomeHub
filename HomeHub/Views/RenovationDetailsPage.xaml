@@ -41,6 +41,14 @@
             <Button Text="Peruuta"
                     Clicked="Cancel_Clicked" />
 
+            <Button Text="Poista remontti"
+                    BackgroundColor="DarkRed"
+                    TextColor="White"
+                    Clicked="Delete_Clicked"
+                    Margin="0,20,0,0" />
+
+
+
         </VerticalStackLayout>
     </ScrollView>
 

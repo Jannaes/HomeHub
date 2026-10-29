@@ -127,4 +127,37 @@ public partial class RenovationDetailsPage : ContentPage
     {
         await Shell.Current.GoToAsync("..");
     }
+
+
+    // Poistetaan remontti
+    private async void Delete_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        bool confirm = await DisplayAlert(
+            "Poista remontti",
+            $"Haluatko varmasti poistaa remontin '{_item.Title}'?",
+            "Poista",
+            "Peruuta");
+
+        if (!confirm)
+            return;
+
+        try
+        {
+            await _db.DeleteRenovationItemAsync(_item);
+
+            // Palataan remonttilistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Remontin poistaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
 }
