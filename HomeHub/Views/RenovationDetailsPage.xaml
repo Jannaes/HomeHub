@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.RenovationDetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <Label Text="Remontin tiedot"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="Remontin nimi" />
+
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Esim. Keittiöremontti" />
+
+            <Label Text="Kuvaus" />
+
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Mitä remontoitiin?"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+
+            <Label Text="Valmistumispäivä" />
+
+            <DatePicker x:Name="CompletionDatePicker" />
+
+            <Label Text="Kustannukset (€)" />
+
+            <Entry x:Name="CostEntry"
+                   Placeholder="Esim. 1500,50"
+                   Keyboard="Numeric" />
+
+            <Button Text="Tallenna muutokset"
+                    Clicked="Save_Clicked"
+                    Margin="0,20,0,0" />
+
+            <Button Text="Peruuta"
+                    Clicked="Cancel_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

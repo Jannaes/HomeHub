@@ -1,0 +1,130 @@
+using System.Globalization;
+using HomeHub.Models;
+using HomeHub.Services;
+
+namespace HomeHub;
+
+[QueryProperty(nameof(ItemId), "itemId")]
+public partial class RenovationDetailsPage : ContentPage
+{
+    private readonly DatabaseService _db;
+    private RenovationItem? _item;
+
+    // Shell asettaa tämän navigoinnin yhteydessä
+    public string ItemId { get; set; } = "";
+
+    public RenovationDetailsPage(DatabaseService db)
+    {
+        InitializeComponent();
+        _db = db;
+    }
+
+    // Ladataan valitun remontin tiedot sivun avautuessa
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (!int.TryParse(ItemId, out int id))
+        {
+            await DisplayAlert(
+                "Virhe",
+                "Remontin tunniste puuttuu.",
+                "OK");
+
+            await Shell.Current.GoToAsync("..");
+            return;
+        }
+
+        try
+        {
+            _item = await _db.GetRenovationItemAsync(id);
+
+            if (_item == null)
+            {
+                await DisplayAlert(
+                    "Virhe",
+                    "Remonttia ei löytynyt.",
+                    "OK");
+
+                await Shell.Current.GoToAsync("..");
+                return;
+            }
+
+            TitleEntry.Text = _item.Title;
+            DescriptionEditor.Text = _item.Description;
+            CompletionDatePicker.Date = _item.CompletionDate;
+
+            CostEntry.Text = _item.Cost.ToString(
+                "F2",
+                CultureInfo.CurrentCulture);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Remontin lataaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+    // Tallennetaan remontin muutokset
+    private async void Save_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        string title = TitleEntry.Text?.Trim() ?? "";
+
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            await DisplayAlert(
+                "Tieto puuttuu",
+                "Anna remontille nimi.",
+                "OK");
+            return;
+        }
+
+        decimal cost = 0;
+        string costText = CostEntry.Text?.Trim() ?? "";
+
+        if (!string.IsNullOrEmpty(costText) &&
+            !decimal.TryParse(
+                costText,
+                NumberStyles.Number,
+                CultureInfo.CurrentCulture,
+                out cost))
+        {
+            await DisplayAlert(
+                "Virheellinen kustannus",
+                "Anna kustannus numerona, esimerkiksi 1500,50.",
+                "OK");
+            return;
+        }
+
+        _item.Title = title;
+        _item.Description = DescriptionEditor.Text?.Trim() ?? "";
+        _item.CompletionDate = CompletionDatePicker.Date;
+        _item.Cost = cost;
+
+        try
+        {
+            await _db.UpdateRenovationItemAsync(_item);
+
+            // Palataan remonttilistaan
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Remontin tallennus epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+    // Palataan tallentamatta muutoksia
+    private async void Cancel_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+}

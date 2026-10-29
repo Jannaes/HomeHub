@@ -1,4 +1,5 @@
 using HomeHub.ViewModels;
+using HomeHub.Models;
 
 namespace HomeHub;
 
@@ -6,6 +7,8 @@ public partial class RenovationPage : ContentPage
 {
     private readonly RenovationViewModel _viewModel;
 
+
+    // Konstruktorissa otetaan vastaan RenovationViewModel ja asetetaan BindingContext
     public RenovationPage(RenovationViewModel viewModel)
     {
         InitializeComponent();
@@ -32,10 +35,27 @@ public partial class RenovationPage : ContentPage
         }
     }
 
+    // Nappi, joka vie uuden remontin lis‰‰miseen
     private async void AddRenovation_Clicked(
     object sender,
     EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(AddingRenovationPage));
+    }
+
+
+    // Remontin valinta vie remontin yksityiskohtiin korttia klikkaamalla
+    private async void Renovation_Tapped(
+    object sender,
+    TappedEventArgs e)
+    {
+        if (sender is not Border border)
+            return;
+
+        if (border.BindingContext is not RenovationItem item)
+            return;
+
+        await Shell.Current.GoToAsync(
+            $"{nameof(RenovationDetailsPage)}?itemId={item.Id}");
     }
 }

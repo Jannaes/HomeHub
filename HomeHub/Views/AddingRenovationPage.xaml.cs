@@ -1,6 +1,8 @@
 using System.Globalization;
 using HomeHub.Models;
 using HomeHub.Services;
+using Microsoft.Maui;
+using Microsoft.Maui.Platform;
 
 namespace HomeHub;
 
@@ -29,6 +31,7 @@ public partial class AddingRenovationPage : ContentPage
                 "OK");
             return;
         }
+
 
         // Muutetaan kustannus tekstistä numeroksi
         decimal cost = 0;
@@ -73,5 +76,6 @@ public partial class AddingRenovationPage : ContentPage
                 $"Remontin tallennus epäonnistui: {ex.Message}",
                 "OK");
         }
+
     }
 }

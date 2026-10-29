@@ -68,6 +68,14 @@ namespace HomeHub.Services
             return _db.Table<RenovationItem>().ToListAsync();
         }
 
+        // Hae yksi remontti (id)
+        public Task<RenovationItem> GetRenovationItemAsync(int id)
+        {
+            return _db.Table<RenovationItem>()
+                      .Where(item => item.Id == id)
+                      .FirstOrDefaultAsync();
+        }
+
         // Lisää uusi remontti
         public Task<int> AddRenovationItemAsync(RenovationItem item)
         {

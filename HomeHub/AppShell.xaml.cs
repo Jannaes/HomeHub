@@ -21,9 +21,9 @@ public partial class AppShell : Shell
 
         // Muut sivut avataan etusivun korteista
 
-        // Rekisteröidään reitit sivuille, jotta voidaan navigoida niihin Shellin kautta
+        // Reitit sivuille, jotta voidaan navigoida niihin Shellin kautta:
 
-        //Huollot
+        //HUOLLOT
         Routing.RegisterRoute(
             nameof(MaintenancePage),
             typeof(MaintenancePage));
@@ -38,14 +38,20 @@ public partial class AppShell : Shell
             nameof(DetailsPage),
             typeof(DetailsPage));
 
-        //Remontit
+
+        //REMONTIT
         Routing.RegisterRoute(
             nameof(RenovationPage),
             typeof(RenovationPage));
 
         //Remontin lisääminen
         Routing.RegisterRoute(
-            nameof(RenovationPage),
-            typeof(RenovationPage));
+            nameof(AddingRenovationPage),
+            typeof(AddingRenovationPage));
+
+        //Remontin tiedot (id)
+        Routing.RegisterRoute(
+            nameof(RenovationDetailsPage),
+            typeof(RenovationDetailsPage));
     }
 }

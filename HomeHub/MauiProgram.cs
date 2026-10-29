@@ -20,28 +20,31 @@ namespace HomeHub
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // Palvelut
+            // PALVELUT/SERVICES:
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<DialogService>();
 
-            // ViewModelit
+            // VIEWMODELIT:
             builder.Services.AddTransient<MaintenanceViewModel>();
             builder.Services.AddTransient<RenovationViewModel>();
 
-            // Sivut
+            // SIVUT/VIEWS:
+            //Etusivu
             builder.Services.AddTransient<MainPage1>();
 
+            //Huoltosivut
             builder.Services.AddTransient<MaintenancePage>();
             builder.Services.AddTransient<AddingPage>();
             builder.Services.AddTransient<DetailsPage>();
 
+            //Remonttisivut
             builder.Services.AddTransient<RenovationPage>();
             builder.Services.AddTransient<AddingRenovationPage>();
+            builder.Services.AddTransient<RenovationDetailsPage>();
 
+            // AppShell (sisältää navigointirakenteen)
             builder.Services.AddSingleton<AppShell>();
 
-            // Jos myöhemmin tulee lisää sivuja:
-            // builder.Services.AddTransient<BudgetPage>(); (esimerkiksi)
 
 
 
