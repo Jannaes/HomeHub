@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.AddingDocumentPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <Label Text="Uusi asiakirja"
+                   FontSize="26"
+                   FontAttributes="Bold" />
+
+            <Label Text="Asiakirjan nimi"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Esim. Pesukoneen käyttöohje" />
+
+            <Label Text="Kuvaus"
+                   FontAttributes="Bold" />
+
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Lisätietoja asiakirjasta"
+                    AutoSize="TextChanges"
+                    HeightRequest="100" />
+
+            <Label Text="Tiedosto"
+                   FontAttributes="Bold" />
+
+            <Button Text="Valitse tiedosto (PDF, JPG tai PNG)"
+                    Clicked="SelectFile_Clicked" />
+
+            <Label x:Name="SelectedFileLabel"
+                   Text="Ei valittua tiedostoa"
+                   FontSize="13"
+                   TextColor="Gray" />
+
+            <Button Text="Tallenna asiakirja"
+                    Clicked="Save_Clicked"
+                    Margin="0,20,0,0" />
+
+            <Button Text="Peruuta"
+                    Clicked="Cancel_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

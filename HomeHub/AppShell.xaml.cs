@@ -59,13 +59,30 @@ public partial class AppShell : Shell
             nameof(DevicePage),
             typeof(DevicePage));
 
+        // Laitteen lisääminen
         Routing.RegisterRoute(
             nameof(AddingDevicePage),
             typeof(AddingDevicePage));
 
+        // Laitteen tiedot (id)
         Routing.RegisterRoute(
             nameof(DeviceDetailsPage),
             typeof(DeviceDetailsPage));
+
+        //ASIAKIRJAT
+        Routing.RegisterRoute(
+            nameof(DocumentPage),
+            typeof(DocumentPage));
+
+        // Asiakirjan lisääminen
+        Routing.RegisterRoute(
+            nameof(AddingDocumentPage),
+            typeof(AddingDocumentPage));
+
+        // Asiakirjan tiedot (id)
+        Routing.RegisterRoute(
+            nameof(DocumentDetailsPage),
+            typeof(DocumentDetailsPage));
 
     }
 }

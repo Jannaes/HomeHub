@@ -167,10 +167,12 @@ public partial class DeviceDetailsPage : ContentPage
         }
     }
 
-
+    // Muuttujat, jotka est‰v‰t tapahtumien ketjuttumisen
     private bool _isLoading;
     private bool _isCalculatingWarranty;
 
+
+    // Apumetodi, joka palauttaa valitun takuuajan kuukausina
     private int GetWarrantyMonths()
     {
         return WarrantyIntervalPicker.SelectedIndex switch
@@ -185,7 +187,7 @@ public partial class DeviceDetailsPage : ContentPage
         };
     }
 
-
+    // P‰ivitet‰‰n takuun p‰‰ttymisp‰iv‰, kun takuuajan valinta muuttuu
     private void WarrantyIntervalChanged(object sender, EventArgs e)
     {
         if (_isLoading)
@@ -209,6 +211,7 @@ public partial class DeviceDetailsPage : ContentPage
         }
     }
 
+    // Jos k‰ytt‰j‰ muuttaa takuun p‰‰ttymisp‰iv‰‰, tyhjennet‰‰n takuuajan valinta
     private void WarrantyEndDateChanged(object sender, DateChangedEventArgs e)
     {
         if (_isLoading || _isCalculatingWarranty)
@@ -217,7 +220,7 @@ public partial class DeviceDetailsPage : ContentPage
         WarrantyIntervalPicker.SelectedIndex = -1;
     }
 
-
+    // Jos k‰ytt‰j‰ muuttaa ostop‰iv‰‰, p‰ivitet‰‰n takuun p‰‰ttymisp‰iv‰
     private void PurchaseDateChanged(object sender, DateChangedEventArgs e)
     {
         if (_isLoading)

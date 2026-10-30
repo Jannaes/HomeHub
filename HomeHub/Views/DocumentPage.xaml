@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.DocumentPage">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <Button Grid.Row="0"
+                Text="+ Lisää asiakirja" 
+                Clicked="AddDocument_Clicked"/>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding DocumentItems}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="10"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Ei vielä tallennettuja asiakirjoja."
+                           HorizontalTextAlignment="Center"
+                           TextColor="Gray" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="#F2F2F2"
+                            Stroke="#DDDDDD"
+                            Padding="15"
+                            Margin="0,0,0,10"
+                            StrokeShape="RoundRectangle 12">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Document_Tapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding Description}"
+                                   FontSize="14"
+                                   TextColor="Gray" />
+
+                            <Label Text="{Binding FileName}"
+                                   FontSize="13"
+                                   TextColor="Gray" />
+
+                            <Label Text="{Binding AddedDate,
+                                                  StringFormat='Lisätty: {0:dd.MM.yyyy}'}"
+                                   FontSize="13"
+                                   TextColor="Gray" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

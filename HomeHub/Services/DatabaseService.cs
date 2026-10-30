@@ -13,7 +13,7 @@ namespace HomeHub.Services
         private readonly SQLiteAsyncConnection _db;
 
 
-        public DatabaseService()  // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, RenovationItem yms. jos sitä ei vielä ole olemassa.
+        public DatabaseService()  // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, RenovationItem jne. jos sitä ei vielä ole olemassa.
         {
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "app.dbKoti"); // Määritellään tietokantatiedoston polku sovelluksen data-kansioon
             _db = new SQLiteAsyncConnection(dbPath); // Luodaan SQLite-yhteys tietokantatiedostoon
@@ -24,9 +24,14 @@ namespace HomeHub.Services
             // Luodaan remonttien taulu
             _db.CreateTableAsync<RenovationItem>().Wait();
 
-            //Luodaan laitteiden taulu
+            // Luodaan laitteiden taulu
             _db.CreateTableAsync<DeviceItem>().Wait();
+
+            // Luodaan dokumenttien taulu
+            _db.CreateTableAsync<DocumentItem>().Wait();
         }
+
+
 
         // HUOLTOJEN TIETOKANTAMETODIT:
 
@@ -132,6 +137,52 @@ namespace HomeHub.Services
         public Task<int> UpdateDeviceItemAsync(DeviceItem item)
         {
             return _db.UpdateAsync(item);
+        }
+
+
+
+        // ASIAKIRJOJEN TIETOKANTAMETODIT
+
+        // Hae kaikki asiakirjat
+        public Task<List<DocumentItem>> GetDocumentItemsAsync()
+        {
+            return _db.Table<DocumentItem>().ToListAsync();
+        }
+
+        // Hae yksi asiakirja (id)
+        public Task<DocumentItem> GetDocumentItemAsync(int id)
+        {
+            return _db.Table<DocumentItem>()
+                      .Where(item => item.Id == id)
+                      .FirstOrDefaultAsync();
+        }
+
+        // Lisää asiakirja
+        public Task<int> AddDocumentItemAsync(DocumentItem item)
+        {
+            return _db.InsertAsync(item);
+        }
+
+        // Poista asiakirja
+        public Task<int> DeleteDocumentItemAsync(DocumentItem item)
+        {
+            return _db.DeleteAsync(item);
+        }
+
+        // Päivitä asiakirja
+        public Task<int> UpdateDocumentItemAsync(DocumentItem item)
+        {
+            return _db.UpdateAsync(item);
+        }
+
+        // Haetaan tiettyyn laitteeseen, remonttiin tai huoltoon liitetyt asiakirjat
+        public Task<List<DocumentItem>> GetDocumentsForItemAsync(string relatedItemType, int relatedItemId)
+        {
+            return _db.Table<DocumentItem>()
+                      .Where(item =>
+                          item.RelatedItemType == relatedItemType &&
+                          item.RelatedItemId == relatedItemId)
+                      .ToListAsync();
         }
 
     }

@@ -33,4 +33,12 @@ public partial class MainPage1 : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(DevicePage));
     }
+
+    // Siirryt‰‰n asiakirjoihin
+    private async void OpenDocuments_Tapped(
+        object sender,
+        TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(DocumentPage));
+    }
 }

@@ -116,6 +116,10 @@
                         Padding="15"
                         StrokeShape="RoundRectangle 12">
 
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OpenDocuments_Tapped" />
+                    </Border.GestureRecognizers>
+
                     <VerticalStackLayout Spacing="12">
 
                         <Label Text="📄"
@@ -126,11 +130,6 @@
                                TextColor="Black"
                                FontSize="20"
                                FontAttributes="Bold"
-                               HorizontalOptions="Center" />
-
-                        <Label Text="Tulossa myöhemmin"
-                               TextColor="Gray"
-                               FontSize="12"
                                HorizontalOptions="Center" />
 
                     </VerticalStackLayout>
