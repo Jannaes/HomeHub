@@ -54,9 +54,7 @@ public partial class RenovationDetailsPage : ContentPage
             DescriptionEditor.Text = _item.Description;
             CompletionDatePicker.Date = _item.CompletionDate;
 
-            CostEntry.Text = _item.Cost.ToString(
-                "F2",
-                CultureInfo.CurrentCulture);
+            CostEntry.Text = _item.Cost.ToString("F2", CultureInfo.CurrentCulture);
         }
         catch (Exception ex)
         {
@@ -64,6 +62,24 @@ public partial class RenovationDetailsPage : ContentPage
                 "Virhe",
                 $"Remontin lataaminen epäonnistui: {ex.Message}",
                 "OK");
+        }
+
+        // Ladataan remonttiin liittyvät asiakirjat
+        var documents = await _db.GetDocumentsForItemAsync("Renovation", _item.Id);
+
+        DocumentsCollectionView.ItemsSource = documents
+            .OrderByDescending(d => d.AddedDate)
+            .ToList();
+    }
+
+    // Valitaan asiakirja
+    private async void Document_Tapped(object sender, TappedEventArgs e)
+    {
+        if (sender is Border border &&
+            border.BindingContext is DocumentItem document)
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
         }
     }
 

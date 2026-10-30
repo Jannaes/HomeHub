@@ -14,7 +14,81 @@ public partial class AddingDocumentPage : ContentPage
         _db = db;
     }
 
+    // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ valitsee kohteen tyypin (Laite, Remontti, Huolto)
+    private async void RelatedTypePicker_SelectedIndexChanged(
+        object sender,
+        EventArgs e)
+    {
+        // Tyhjennet‰‰n edellinen valinta
+        RelatedItemPicker.SelectedIndex = -1;
+        RelatedItemPicker.ItemsSource = null;
 
+        // Haetaan valittu kohteen tyyppi
+        int selectedType = RelatedTypePicker.SelectedIndex;
+
+        // Ei valintaa tai "Ei liitetty‰ kohdetta"
+        if (selectedType <= 0)
+        {
+            RelatedItemPicker.IsVisible = false;
+            return;
+        }
+
+        // N‰ytet‰‰n kohteen valintalista
+        RelatedItemPicker.IsVisible = true;
+
+        try
+        {
+            if (selectedType == 1) // Laite
+            {
+                var devices = await _db.GetDeviceItemsAsync();
+
+                RelatedItemPicker.ItemsSource = devices
+                    .OrderBy(d => d.Name)
+                    .Select(d => new RelatedItemOption
+                    {
+                        Id = d.Id,
+                        Name = d.Name
+                    })
+                    .ToList();
+            }
+            else if (selectedType == 2) // Remontti
+            {
+                var renovations = await _db.GetRenovationItemsAsync();
+
+                RelatedItemPicker.ItemsSource = renovations
+                    .OrderBy(r => r.Title)
+                    .Select(r => new RelatedItemOption
+                    {
+                        Id = r.Id,
+                        Name = r.Title
+                    })
+                    .ToList();
+            }
+            else if (selectedType == 3) // Huolto
+            {
+                var maintenances = await _db.GetMaintenanceItemsAsync();
+
+                RelatedItemPicker.ItemsSource = maintenances
+                    .OrderBy(m => m.Title)
+                    .Select(m => new RelatedItemOption
+                    {
+                        Id = m.Id,
+                        Name = m.Title
+                    })
+                    .ToList();
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Kohteiden lataaminen ep‰onnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+
+    // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ valitsee tiedoston asiakirjalle
     private async void SelectFile_Clicked(object sender, EventArgs e)
     {
         try
@@ -60,7 +134,7 @@ public partial class AddingDocumentPage : ContentPage
     }
 
 
-
+    // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ painaa "Tallenna" -nappia
     private async void Save_Clicked(object sender, EventArgs e)
     {
         // Tarkistetaan asiakirjan nimi
@@ -98,6 +172,33 @@ public partial class AddingDocumentPage : ContentPage
                 "Valitse PDF-, JPG- tai PNG-tiedosto.",
                 "OK");
             return;
+        }
+
+        string relatedItemType = "";
+        int relatedItemId = 0;
+
+        int selectedType = RelatedTypePicker.SelectedIndex;
+
+        if (selectedType > 0)
+        {
+            if (RelatedItemPicker.SelectedItem is not RelatedItemOption selectedItem)
+            {
+                await DisplayAlert(
+                    "Puuttuva kohde",
+                    "Valitse kohde tai valitse 'Ei liitetty‰ kohdetta'.",
+                    "OK");
+                return;
+            }
+
+            relatedItemType = selectedType switch
+            {
+                1 => "Device",
+                2 => "Renovation",
+                3 => "Maintenance",
+                _ => ""
+            };
+
+            relatedItemId = selectedItem.Id;
         }
 
         string? savedFilePath = null;
@@ -138,7 +239,11 @@ public partial class AddingDocumentPage : ContentPage
                     ".png" => "image/png",
                     _ => ""
                 },
-                AddedDate = DateTime.Now
+                AddedDate = DateTime.Now,
+
+                // Liitet‰‰n valittu kohde, jos sellainen on valittu
+                RelatedItemType = relatedItemType,
+                RelatedItemId = relatedItemId
             };
 
             // Tallennetaan tiedot SQLiteen

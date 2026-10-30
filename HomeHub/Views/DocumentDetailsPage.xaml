@@ -23,13 +23,35 @@
 
             <Editor x:Name="DescriptionEditor"
                     AutoSize="TextChanges"
-                    HeightRequest="100" />
+                    HeightRequest="50" />
+
+            <Label Text="Liitetty kohteeseen"
+                   FontAttributes="Bold" />
+
+            <Picker x:Name="RelatedTypePicker"
+                    Title="Valitse kohteen tyyppi"
+                    SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged">
+
+                <Picker.Items>
+                    <x:String>Ei liitettyä kohdetta</x:String>
+                    <x:String>Laite</x:String>
+                    <x:String>Remontti</x:String>
+                    <x:String>Huolto</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Picker x:Name="RelatedItemPicker"
+        Title="Valitse kohde"
+        ItemDisplayBinding="{Binding Name}"
+        IsVisible="False" />
 
             <Label Text="Tiedoston nimi"
                    FontAttributes="Bold" />
 
             <Label x:Name="FileNameLabel"
                    TextColor="Gray" />
+
 
             <Button Text="Avaa tiedosto"
                     Clicked="OpenFile_Clicked" />

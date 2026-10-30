@@ -8,6 +8,7 @@ public partial class DocumentDetailsPage : ContentPage
 {
     private readonly DatabaseService _db;
     private DocumentItem? _document;
+    private bool _isLoadingRelatedSelection;
 
     public string ItemId { get; set; } = "";
 
@@ -33,7 +34,117 @@ public partial class DocumentDetailsPage : ContentPage
         TitleEntry.Text = _document.Title;
         DescriptionEditor.Text = _document.Description;
         FileNameLabel.Text = _document.FileName;
+
+        _isLoadingRelatedSelection = true;
+
+        try
+        {
+            RelatedTypePicker.SelectedIndex = _document.RelatedItemType switch
+            {
+                "Device" => 1,
+                "Renovation" => 2,
+                "Maintenance" => 3,
+                _ => 0
+            };
+        }
+
+        finally
+        {
+            _isLoadingRelatedSelection = false;
+        }
+
+
+        // Odotetaan, ett‰ valitun tyypin kohteet latautuvat
+        await LoadRelatedItemsAsync();
+
+        // Etsit‰‰n aiemmin valittu kohde ID:n perusteella
+        if (RelatedItemPicker.ItemsSource is List<RelatedItemOption> items)
+        {
+            RelatedItemPicker.SelectedItem = items
+                .FirstOrDefault(item => item.Id == _document.RelatedItemId);
+        }
     }
+
+    // Kohteen tyypin valinnan muutos
+    private async void RelatedTypePicker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (_isLoadingRelatedSelection)
+            return;
+
+        await LoadRelatedItemsAsync();
+    }
+
+    // Kohteen valinnan muutos
+    private async Task LoadRelatedItemsAsync()
+    {
+        RelatedItemPicker.SelectedIndex = -1;
+        RelatedItemPicker.ItemsSource = null;
+
+        int selectedType = RelatedTypePicker.SelectedIndex;
+
+        if (selectedType <= 0)
+        {
+            RelatedItemPicker.IsVisible = false;
+            return;
+        }
+
+        RelatedItemPicker.IsVisible = true;
+
+        try
+        {
+            List<RelatedItemOption> items;
+
+            if (selectedType == 1) // Laite
+            {
+                var devices = await _db.GetDeviceItemsAsync();
+
+                items = devices
+                    .OrderBy(d => d.Name)
+                    .Select(d => new RelatedItemOption
+                    {
+                        Id = d.Id,
+                        Name = d.Name
+                    })
+                    .ToList();
+            }
+            else if (selectedType == 2) // Remontti
+            {
+                var renovations = await _db.GetRenovationItemsAsync();
+
+                items = renovations
+                    .OrderBy(r => r.Title)
+                    .Select(r => new RelatedItemOption
+                    {
+                        Id = r.Id,
+                        Name = r.Title
+                    })
+                    .ToList();
+            }
+            else // Huolto
+            {
+                var maintenances = await _db.GetMaintenanceItemsAsync();
+
+                items = maintenances
+                    .OrderBy(m => m.Title)
+                    .Select(m => new RelatedItemOption
+                    {
+                        Id = m.Id,
+                        Name = m.Title
+                    })
+                    .ToList();
+            }
+
+            RelatedItemPicker.ItemsSource = items;
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Virhe",
+                $"Kohteiden lataaminen ep‰onnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
 
     // Asiakirjan avaaminen
     private async void OpenFile_Clicked(object sender, EventArgs e)
@@ -87,10 +198,41 @@ public partial class DocumentDetailsPage : ContentPage
             return;
         }
 
+
+        string relatedItemType = "";
+        int relatedItemId = 0;
+
+        int selectedType = RelatedTypePicker.SelectedIndex;
+
+        if (selectedType > 0)
+        {
+            if (RelatedItemPicker.SelectedItem is not RelatedItemOption selectedItem)
+            {
+                await DisplayAlert(
+                    "Puuttuva kohde",
+                    "Valitse kohde tai valitse 'Ei liitetty‰ kohdetta'.",
+                    "OK");
+                return;
+            }
+
+            relatedItemType = selectedType switch
+            {
+                1 => "Device",
+                2 => "Renovation",
+                3 => "Maintenance",
+                _ => ""
+            };
+
+            relatedItemId = selectedItem.Id;
+        }
+
         try
         {
             _document.Title = title;
             _document.Description = DescriptionEditor.Text?.Trim() ?? "";
+
+            _document.RelatedItemType = relatedItemType;
+            _document.RelatedItemId = relatedItemId;
 
             await _db.UpdateDocumentItemAsync(_document);
 

@@ -24,7 +24,28 @@
             <Editor x:Name="DescriptionEditor"
                     Placeholder="Lisätietoja asiakirjasta"
                     AutoSize="TextChanges"
-                    HeightRequest="100" />
+                    HeightRequest="50" />
+
+            <Label Text="Liitä kohteeseen (valinnainen)"
+                   FontAttributes="Bold" />
+
+            <Picker x:Name="RelatedTypePicker"
+                    Title="Valitse kohteen tyyppi"
+                    SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged">
+
+                <Picker.Items>
+                    <x:String>Ei liitettyä kohdetta</x:String>
+                    <x:String>Laite</x:String>
+                    <x:String>Remontti</x:String>
+                    <x:String>Huolto</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Picker x:Name="RelatedItemPicker"
+                    Title="Valitse kohde"
+                    ItemDisplayBinding="{Binding Name}"
+                    IsVisible="False" />
 
             <Label Text="Tiedosto"
                    FontAttributes="Bold" />
