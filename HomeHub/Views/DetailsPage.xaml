@@ -47,7 +47,8 @@
                    FontAttributes="Bold" />
 
             <DatePicker x:Name="NextMaintenancePicker"
-                        Format="dd.MM.yyyy" />
+                        Format="dd.MM.yyyy" 
+                        DateSelected="NextMaintenancePickerChanged"/>
 
             <Label Text="Muistiinpanot"
                    FontAttributes="Bold" />

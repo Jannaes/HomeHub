@@ -75,6 +75,10 @@ public partial class DetailsPage : ContentPage
         }
     }
 
+    // Muuttujat, jotka est‰v‰t tapahtumien ketjuttumisen
+    private bool _isLoading;  // lis‰tty, onko tarpeen??
+    private bool _isCalculating; // lis‰tty, onko tarpeen??
+
     // Muuntaa Pickerin valinnan kuukausiksi
     private int GetMaintenanceIntervalMonths()
     {
@@ -116,17 +120,34 @@ public partial class DetailsPage : ContentPage
         if (months == 0)
             return;
 
-        NextMaintenancePicker.Date =
-            LastMaintenancePicker.Date.AddMonths(months);
+        _isCalculating = true;
+
+        try
+        {
+            NextMaintenancePicker.Date = LastMaintenancePicker.Date.AddMonths(months);
+        }
+        finally
+        {
+            _isCalculating = false;
+        }
     }
 
-    // Kun k‰ytt‰j‰ muuttaa edellisen huollon p‰iv‰m‰‰r‰‰
-    private void LastMaintenancePickerChanged(
-        object sender,
-        DateChangedEventArgs e)
+    // Kun k‰ytt‰j‰ muuttaa edellisen huollon p‰iv‰m‰‰r‰‰, p‰ivitet‰‰n seuraavan huollon p‰iv‰m‰‰r‰
+    private void LastMaintenancePickerChanged(object sender, DateChangedEventArgs e)
     {
         IntervalChanged(sender, EventArgs.Empty);
+
     }
+
+    // Jos k‰ytt‰j‰ muuttaa seuraavan huollon p‰‰ttymisp‰iv‰‰, tyhjennet‰‰n huoltov‰lin valinta
+    private void NextMaintenancePickerChanged(object sender, DateChangedEventArgs e)
+    {
+        if (_isLoading || _isCalculating)
+            return;
+
+        IntervalPicker.SelectedIndex = -1;
+    }
+
 
     // Tallennuspainike
     private async void Save_Clicked(object sender, EventArgs e)
