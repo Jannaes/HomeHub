@@ -64,7 +64,7 @@ public partial class RenovationDetailsPage : ContentPage
                 "OK");
         }
 
-        // Ladataan remonttiin liittyvät asiakirjat
+        // Ladataan remonttiin liittyvät asiakirjat (jos niitä on)
         var documents = await _db.GetDocumentsForItemAsync("Renovation", _item.Id);
 
         DocumentsCollectionView.ItemsSource = documents
@@ -72,7 +72,7 @@ public partial class RenovationDetailsPage : ContentPage
             .ToList();
     }
 
-    // Valitaan asiakirja
+    // Valitaan/avataan asiakirja
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
         if (sender is Border border &&
@@ -82,6 +82,18 @@ public partial class RenovationDetailsPage : ContentPage
                 $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
         }
     }
+
+    // Asiakirjan lisäys-toiminto
+    private async void AddDocument_Clicked(object sender, EventArgs e)
+
+    {
+        if (_item == null)
+            return;
+
+        await Shell.Current.GoToAsync($"{nameof(AddingDocumentPage)}?relatedType=Renovation&relatedId={_item.Id}");
+    }
+
+
 
     // Tallennetaan remontin muutokset
     private async void Save_Clicked(object sender, EventArgs e)
@@ -175,5 +187,4 @@ public partial class RenovationDetailsPage : ContentPage
                 "OK");
         }
     }
-
 }

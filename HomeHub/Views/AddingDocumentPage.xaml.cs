@@ -3,8 +3,17 @@ using HomeHub.Services;
 
 namespace HomeHub;
 
+[QueryProperty(nameof(RelatedType), "relatedType")]
+[QueryProperty(nameof(RelatedId), "relatedId")]
+
 public partial class AddingDocumentPage : ContentPage
 {
+
+    public string RelatedType { get; set; } = "";
+    public string RelatedId { get; set; } = "";
+
+    private bool _isSettingRelatedItem;
+
     private readonly DatabaseService _db;
     private FileResult? _selectedFile; // sis‰lt‰‰ valitun tiedoston tietoja, voi olla null
 
@@ -14,19 +23,70 @@ public partial class AddingDocumentPage : ContentPage
         _db = db;
     }
 
-    // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ valitsee kohteen tyypin (Laite, Remontti, Huolto)
-    private async void RelatedTypePicker_SelectedIndexChanged(
-        object sender,
-        EventArgs e)
+    // Kutsutaan, kun sivu avautuu ja tarkistetaan, onko k‰ytt‰j‰ tullut sivulle tietyn kohteen kautta (remontti, laite, huolto)
+    protected override async void OnAppearing()
     {
-        // Tyhjennet‰‰n edellinen valinta
+        base.OnAppearing();
+
+        if (!int.TryParse(RelatedId, out int relatedId))
+            return;
+
+        int typeIndex = RelatedType switch
+        {
+            "Device" => 1,
+            "Renovation" => 2,
+            "Maintenance" => 3,
+            _ => 0
+        };
+
+        if (typeIndex == 0)
+            return;
+
+        _isSettingRelatedItem = true;
+
+        try
+        {
+            
+            RelatedTypePicker.SelectedIndex = typeIndex;
+        }
+        finally
+        {
+            _isSettingRelatedItem = false;
+        }
+
+        // Odotetaan remonttilistan latautumista
+        await LoadRelatedItemsAsync();
+
+        // Valitaan juuri se remontti, josta lis‰ys aloitettiin
+        if (RelatedItemPicker.ItemsSource is List<RelatedItemOption> items)
+        {
+            RelatedItemPicker.SelectedItem = items
+                .FirstOrDefault(item => item.Id == relatedId);
+        }
+    }
+
+
+
+    // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ valitsee kohteen tyypin (Laite, Remontti, Huolto)
+    private async void RelatedTypePicker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+        if (_isSettingRelatedItem)
+            return;
+
+        await LoadRelatedItemsAsync();
+
+    }
+
+    private async Task LoadRelatedItemsAsync()
+    {
+
+        // Tyhjennet‰‰n kohteen valintalista, jos k‰ytt‰j‰ vaihtaa kohteen tyyppi‰
         RelatedItemPicker.SelectedIndex = -1;
         RelatedItemPicker.ItemsSource = null;
 
-        // Haetaan valittu kohteen tyyppi
         int selectedType = RelatedTypePicker.SelectedIndex;
 
-        // Ei valintaa tai "Ei liitetty‰ kohdetta"
         if (selectedType <= 0)
         {
             RelatedItemPicker.IsVisible = false;
@@ -48,8 +108,7 @@ public partial class AddingDocumentPage : ContentPage
                     {
                         Id = d.Id,
                         Name = d.Name
-                    })
-                    .ToList();
+                    }).ToList();
             }
             else if (selectedType == 2) // Remontti
             {
@@ -80,9 +139,10 @@ public partial class AddingDocumentPage : ContentPage
         }
         catch (Exception ex)
         {
+
             await DisplayAlert(
                 "Virhe",
-                $"Kohteiden lataaminen ep‰onnistui: {ex.Message}",
+                $"Kohteiden lataus ep‰onnistui: {ex.Message}",
                 "OK");
         }
     }
@@ -96,15 +156,15 @@ public partial class AddingDocumentPage : ContentPage
             var fileTypes = new FilePickerFileType(
                 new Dictionary<DevicePlatform, IEnumerable<string>>
                 {
-                {
-                    DevicePlatform.Android,
-                    new[]
                     {
-                        "application/pdf",
-                        "image/jpeg",
-                        "image/png"
+                      DevicePlatform.Android,
+                        new[]
+                        {
+                            "application/pdf",
+                            "image/jpeg",
+                            "image/png"
+                        }
                     }
-                }
                 });
 
             var options = new PickOptions
@@ -123,16 +183,16 @@ public partial class AddingDocumentPage : ContentPage
 
             // N‰ytet‰‰n valitun tiedoston nimi lomakkeessa
             SelectedFileLabel.Text = result.FileName;
+                }
+                catch (Exception ex)
+                {
+                    await DisplayAlert(
+                        "Virhe",
+                        $"Tiedoston valinta ep‰onnistui: {ex.Message}",
+                        "OK");
+                }
         }
-        catch (Exception ex)
-        {
-            await DisplayAlert(
-                "Virhe",
-                $"Tiedoston valinta ep‰onnistui: {ex.Message}",
-                "OK");
-        }
-    }
-
+    
 
     // T‰m‰ metodi kutsutaan, kun k‰ytt‰j‰ painaa "Tallenna" -nappia
     private async void Save_Clicked(object sender, EventArgs e)

@@ -73,6 +73,12 @@ public partial class DetailsPage : ContentPage
                 $"Huollon lataaminen epäonnistui: {ex.Message}",
                 "OK");
         }
+
+        var documents = await _db.GetDocumentsForItemAsync("Maintenance", _item.Id);
+
+        DocumentsCollectionView.ItemsSource = documents
+            .OrderByDescending(d => d.AddedDate)
+            .ToList();
     }
 
     // Muuttujat, jotka estävät tapahtumien ketjuttumisen

@@ -16,7 +16,7 @@
                    FontAttributes="Bold" />
 
             <Entry x:Name="TitleEntry"
-                   Placeholder="Esim. Pesukoneen käyttöohje" />
+                   Placeholder="Esim. Käyttöohje" />
 
             <Label Text="Kuvaus"
                    FontAttributes="Bold" />

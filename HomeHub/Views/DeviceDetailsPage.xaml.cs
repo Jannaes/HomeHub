@@ -50,6 +50,13 @@ public partial class DeviceDetailsPage : ContentPage
                 return;
             }
 
+            // Ladataan laitteeseen liittyv‰t asiakirjat
+            var documents = await _db.GetDocumentsForItemAsync("Device",_item.Id);
+
+            DocumentsCollectionView.ItemsSource = documents
+                .OrderByDescending(d => d.AddedDate).ToList();
+
+
             // T‰ytet‰‰n lomake tallennetuilla tiedoilla
             _isLoading = true;
 
@@ -229,4 +236,23 @@ public partial class DeviceDetailsPage : ContentPage
         WarrantyIntervalChanged(sender, EventArgs.Empty);
     }
 
+    // 
+    private async void Document_Tapped(object sender, TappedEventArgs e)
+    {
+        if (sender is Border border &&
+            border.BindingContext is DocumentItem document)
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
+        }
+    }
+
+    private async void AddDocument_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        await Shell.Current.GoToAsync(
+            $"{nameof(AddingDocumentPage)}?relatedType=Device&relatedId={_item.Id}");
+    }
 }
