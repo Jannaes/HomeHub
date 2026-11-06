@@ -160,6 +160,10 @@ public partial class DeviceDetailsPage : ContentPage
 
         try
         {
+            // Poistetaan laitteeseen liittyvien asiakirjojen yhteys
+            await _db.UnlinkDocumentsFromItemAsync("Device", _item.Id);
+
+            // Poistetaan laite tietokannasta
             await _db.DeleteDeviceItemAsync(_item);
 
             // Palataan laitelistaan
@@ -236,7 +240,7 @@ public partial class DeviceDetailsPage : ContentPage
         WarrantyIntervalChanged(sender, EventArgs.Empty);
     }
 
-    // 
+    // Kun k‰ytt‰j‰ klikkaa asiakirjaa, avataan sen tietosivu
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
         if (sender is Border border &&
@@ -247,6 +251,7 @@ public partial class DeviceDetailsPage : ContentPage
         }
     }
 
+    // Kun k‰ytt‰j‰ klikkaa "Lis‰‰ asiakirja" -painiketta, avataan asiakirjan lis‰yssivu
     private async void AddDocument_Clicked(object sender, EventArgs e)
     {
         if (_item == null)

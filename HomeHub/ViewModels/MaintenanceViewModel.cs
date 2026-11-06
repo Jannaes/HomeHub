@@ -52,9 +52,24 @@ namespace HomeHub.ViewModels
             if (!confirmed)
                 return;
 
-            await _db.DeleteMaintenanceItemAsync(item);
+            try
+            {
+                // Katkaistaan huoltoon liitettyjen asiakirjojen yhteys
+                await _db.UnlinkDocumentsFromItemAsync("Maintenance", item.Id);
 
-            MaintenanceItems.Remove(item);
+                // Poistetaan huoltokohde tietokannasta
+                await _db.DeleteMaintenanceItemAsync(item);
+
+                // Poistetaan huoltokohde MaintenanceItems-kokoelmasta/käyttöliittymän listalta
+                MaintenanceItems.Remove(item);
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert(
+                    "Virhe", 
+                    $"Huollon poistaminen epäonnistui: {ex.Message}", 
+                    "OK");
+            }
         }
     }
 }

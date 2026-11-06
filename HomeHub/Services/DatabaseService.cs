@@ -175,6 +175,7 @@ namespace HomeHub.Services
             return _db.UpdateAsync(item);
         }
 
+
         // Haetaan tiettyyn laitteeseen, remonttiin tai huoltoon liitetyt asiakirjat
         public Task<List<DocumentItem>> GetDocumentsForItemAsync(string relatedItemType, int relatedItemId)
         {
@@ -184,6 +185,24 @@ namespace HomeHub.Services
                           item.RelatedItemId == relatedItemId)
                       .ToListAsync();
         }
+
+        // Poistetaan tiettyyn laitteeseen, remonttiin tai huoltoon liitetyt asiakirjat, jos käyttäjä poistaa esim. huollon, mutta ei itse asiakirjoja, vaan vain kohdeyhteys tyhjennetään
+        public async Task UnlinkDocumentsFromItemAsync(string relatedItemType, int relatedItemId)
+        {
+            // Haetaan poistettavaan kohteeseen liitetyt asiakirjat
+            var documents = await GetDocumentsForItemAsync(relatedItemType, relatedItemId);
+
+            // Poistetaan jokaisesta asiakirjasta kohdeyhteys
+            foreach (var document in documents)
+            {
+                document.RelatedItemType = "";
+                document.RelatedItemId = 0;
+
+                // Tallennetaan muutos tietokantaan
+                await UpdateDocumentItemAsync(document);
+            }
+        }
+
 
     }
 }

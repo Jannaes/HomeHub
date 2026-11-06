@@ -174,6 +174,10 @@ public partial class RenovationDetailsPage : ContentPage
 
         try
         {
+            // Poistetaan remonttiin liitettyjen asiakirjojen yhteys
+            await _db.UnlinkDocumentsFromItemAsync("Renovation", _item.Id);
+
+            // Poistetaan remontti tietokannasta
             await _db.DeleteRenovationItemAsync(_item);
 
             // Palataan remonttilistaan

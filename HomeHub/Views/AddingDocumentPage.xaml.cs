@@ -66,7 +66,6 @@ public partial class AddingDocumentPage : ContentPage
     }
 
 
-
     // Tämä metodi kutsutaan, kun käyttäjä valitsee kohteen tyypin (Laite, Remontti, Huolto)
     private async void RelatedTypePicker_SelectedIndexChanged(object sender, EventArgs e)
     {
@@ -78,6 +77,7 @@ public partial class AddingDocumentPage : ContentPage
 
     }
 
+    // Ladataan valitun kohteen tyypin mukaiset kohteet (esim. remontit, laitteet, huollot) RelatedItemPickeriin
     private async Task LoadRelatedItemsAsync()
     {
 
@@ -162,7 +162,9 @@ public partial class AddingDocumentPage : ContentPage
                         {
                             "application/pdf",
                             "image/jpeg",
-                            "image/png"
+                            "image/png",
+                            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            "application/msword"
                         }
                     }
                 });
@@ -225,20 +227,25 @@ public partial class AddingDocumentPage : ContentPage
         if (extension != ".pdf" &&
             extension != ".jpg" &&
             extension != ".jpeg" &&
-            extension != ".png")
+            extension != ".png" &&
+            extension != ".docx" &&
+            extension != ".doc")
         {
             await DisplayAlert(
                 "Virheellinen tiedosto",
-                "Valitse PDF-, JPG- tai PNG-tiedosto.",
+                "Valitse PDF-, JPG- PNG- tai WORD-tiedosto.",
                 "OK");
             return;
         }
 
+        // Tarkistetaan, onko käyttäjä valinnut kohteen, johon asiakirja liitetään
         string relatedItemType = "";
         int relatedItemId = 0;
 
+        // Haetaan valitun kohteen tyyppi ja ID
         int selectedType = RelatedTypePicker.SelectedIndex;
 
+        // Jos käyttäjä on valinnut kohteen tyypin, tarkistetaan, että myös kohde on valittu
         if (selectedType > 0)
         {
             if (RelatedItemPicker.SelectedItem is not RelatedItemOption selectedItem)
@@ -249,7 +256,8 @@ public partial class AddingDocumentPage : ContentPage
                     "OK");
                 return;
             }
-
+            
+            // Määritetään valitun kohteen tyyppi
             relatedItemType = selectedType switch
             {
                 1 => "Device",
@@ -258,8 +266,11 @@ public partial class AddingDocumentPage : ContentPage
                 _ => ""
             };
 
+            // Määritetään valitun kohteen ID
             relatedItemId = selectedItem.Id;
         }
+
+        // TIEDOSTON TALLENNUS SOVELLUKSEN KANSIOON JA TIETOKANTAAN:
 
         string? savedFilePath = null;
 
@@ -270,17 +281,16 @@ public partial class AddingDocumentPage : ContentPage
 
             Directory.CreateDirectory(documentsFolder);
 
-            // Annetaan tiedostolle yksilöllinen nimi
+            // Annetaan tiedostolle yksilöllinen nimi 
             string uniqueFileName =
                 $"{Guid.NewGuid()}{extension}";
 
+            // Määritetään polku, johon tiedosto tallennetaan
             savedFilePath = Path.Combine(documentsFolder, uniqueFileName);
 
-            // Kopioidaan valittu tiedosto sovelluksen kansioon
-            using (var sourceStream =
-                await _selectedFile.OpenReadAsync())
-            using (var destinationStream =
-                File.Create(savedFilePath))
+            // Kopioidaan valittu tiedosto sovelluksen kansioon, jotta se säilyy myös sovelluksen sulkemisen jälkeen
+            using (var sourceStream = await _selectedFile.OpenReadAsync())
+            using (var destinationStream = File.Create(savedFilePath))
             {
                 await sourceStream.CopyToAsync(destinationStream);
             }
@@ -335,7 +345,7 @@ public partial class AddingDocumentPage : ContentPage
         }
     }
 
-
+    // Tämä metodi kutsutaan, kun käyttäjä painaa "Peruuta" -nappia
     private async void Cancel_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");

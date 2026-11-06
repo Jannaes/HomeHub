@@ -82,8 +82,8 @@ public partial class DetailsPage : ContentPage
     }
 
     // Muuttujat, jotka est‰v‰t tapahtumien ketjuttumisen
-    private bool _isLoading;  // lis‰tty, onko tarpeen??
-    private bool _isCalculating; // lis‰tty, onko tarpeen??
+    private bool _isLoading;  
+    private bool _isCalculating; 
 
     // Muuntaa Pickerin valinnan kuukausiksi
     private int GetMaintenanceIntervalMonths()
@@ -191,6 +191,27 @@ public partial class DetailsPage : ContentPage
                 $"Tallennus ep‰onnistui: {ex.Message}",
                 "OK");
         }
+    }
+
+    // Asiakirjan avaaminen, kun k‰ytt‰j‰ napauttaa sit‰
+    private async void Document_Tapped(object sender, TappedEventArgs e)
+    {
+        if (sender is Border border &&
+            border.BindingContext is DocumentItem document)
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
+        }
+    }
+
+    // Kun k‰ytt‰j‰ klikkaa "Lis‰‰ asiakirja" -painiketta, avataan asiakirjan lis‰yssivu
+    private async void AddDocument_Clicked(object sender, EventArgs e)
+    {
+        if (_item == null)
+            return;
+
+        await Shell.Current.GoToAsync(
+            $"{nameof(AddingDocumentPage)}?relatedType=Maintenance&relatedId={_item.Id}");
     }
 
     // Peruuta-painike
