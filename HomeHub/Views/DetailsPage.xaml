@@ -50,13 +50,26 @@
                         Format="dd.MM.yyyy" 
                         DateSelected="NextMaintenancePickerChanged"/>
 
+            <HorizontalStackLayout Spacing="10"
+                       VerticalOptions="Center">
+
+                <CheckBox x:Name="ShowReminderCheckBox"
+                          VerticalOptions="Center" />
+
+                <Label Text="Näytä muistutus etusivulla"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       VerticalTextAlignment="Center" />    
+
+            </HorizontalStackLayout>
+
             <Label Text="Muistiinpanot"
                    FontAttributes="Bold" />
 
             <Editor x:Name="NotesEditor"
                     Placeholder="Lisätietoja huollosta"
                     AutoSize="TextChanges"
-                    HeightRequest="120" />
+                    HeightRequest="80" />
 
             <Label Text="Huollon asiakirjat"
                    FontSize="20"

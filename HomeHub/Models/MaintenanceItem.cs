@@ -23,6 +23,9 @@ namespace HomeHub.Models
 
         public int MaintenanceIntervalMonths { get; set; }
 
+        // Näytetäänkö muistutus vai ei
+        public bool ShowReminder { get; set; } = false;
+
 
 
         // TÄMÄ METODI LASKEE EROA KAHDEN PVM:N VÄLILLÄ VUOSINA, KUUKAUSINA JA PÄIVINÄ

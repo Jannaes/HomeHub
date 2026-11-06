@@ -54,6 +54,12 @@ namespace HomeHub
             builder.Services.AddTransient<AddingDocumentPage>();
             builder.Services.AddTransient<DocumentDetailsPage>();
 
+            //Kodin tiedot
+            builder.Services.AddTransient<HomeDetailsPage>();
+
+            // Muistutussivu
+            builder.Services.AddTransient<RemindersPage>();
+
 
 
             // AppShell (sisältää navigointirakenteen)

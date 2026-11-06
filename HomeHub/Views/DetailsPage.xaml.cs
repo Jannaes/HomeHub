@@ -59,6 +59,7 @@ public partial class DetailsPage : ContentPage
             LastMaintenancePicker.Date = _item.LastMaintenance;
             NextMaintenancePicker.Date = _item.NextMaintenance;
             NotesEditor.Text = _item.Notes;
+            ShowReminderCheckBox.IsChecked = _item.ShowReminder;
 
             IntervalPicker.SelectedIndex =
                 GetIntervalSelectedIndex(
@@ -181,6 +182,7 @@ public partial class DetailsPage : ContentPage
         _item.Notes = NotesEditor.Text ?? "";
         _item.MaintenanceIntervalMonths =
             GetMaintenanceIntervalMonths();
+        _item.ShowReminder = ShowReminderCheckBox.IsChecked;
 
         try
         {

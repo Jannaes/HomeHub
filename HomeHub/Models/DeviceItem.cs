@@ -20,5 +20,8 @@ public class DeviceItem
     public int WarrantyIntervalMonths { get; set; }
 
     public string Notes { get; set; } = "";
+
+    // Näytetäänkö muistutus vai ei
+    public bool ShowReminder { get; set; } = false;
 }
 

@@ -84,5 +84,15 @@ public partial class AppShell : Shell
             nameof(DocumentDetailsPage),
             typeof(DocumentDetailsPage));
 
+        // KODIN TIEDOT
+        Routing.RegisterRoute(
+            nameof(HomeDetailsPage),
+            typeof(HomeDetailsPage));
+
+        // MUISTUTUKSET
+        Routing.RegisterRoute(
+            nameof(RemindersPage),
+            typeof(RemindersPage));
+
     }
 }

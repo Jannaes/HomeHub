@@ -14,4 +14,7 @@ public class RenovationItem
     public DateTime CompletionDate { get; set; } = DateTime.Today;
 
     public decimal Cost { get; set; }
+
+    // Näytetäänkö muistutus vai ei
+    public bool ShowReminder { get; set; } = false;
 }

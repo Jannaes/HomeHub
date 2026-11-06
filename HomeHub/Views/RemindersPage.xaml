@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.RemindersPage"
+             Title="Muistutukset">
+
+    <VerticalStackLayout Padding="20"
+                         Spacing="15">
+
+        <Label Text="🔔 Muistutukset"
+               FontSize="26"
+               FontAttributes="Bold" />
+
+        <Label Text="Täällä näkyvät valitsemasi ajankohtaiset muistutukset."
+               FontSize="14"
+               TextColor="Gray" />
+
+        <CollectionView x:Name="RemindersCollectionView"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="Ei ajankohtaisia muistutuksia."
+                       TextColor="Gray"
+                       Margin="0,20,0,0" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#FFF4DD"
+                            Stroke="#E6C77A"
+                            Padding="15"
+                            Margin="0,0,0,10"
+                            StrokeShape="RoundRectangle 12">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Reminder_Tapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="Black" />
+
+                            <Label Text="{Binding NextMaintenance, StringFormat='Seuraava huolto: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

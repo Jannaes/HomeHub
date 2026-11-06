@@ -19,7 +19,7 @@ namespace HomeHub.Services
             _db = new SQLiteAsyncConnection(dbPath); // Luodaan SQLite-yhteys tietokantatiedostoon
 
             // Luodaan huoltojen taulu
-            _db.CreateTableAsync<MaintenanceItem>().Wait(); 
+            _db.CreateTableAsync<MaintenanceItem>().Wait();
 
             // Luodaan remonttien taulu
             _db.CreateTableAsync<RenovationItem>().Wait();
@@ -29,13 +29,16 @@ namespace HomeHub.Services
 
             // Luodaan dokumenttien taulu
             _db.CreateTableAsync<DocumentItem>().Wait();
+
+            // Luodaan koti- taulu
+            _db.CreateTableAsync<HomeItem>().Wait();
         }
 
 
 
         // HUOLTOJEN TIETOKANTAMETODIT:
 
-        // Hae kaikki huoltokohteet
+            // Hae kaikki huoltokohteet
         public Task<List<MaintenanceItem>> GetMaintenanceItemsAsync() // Metodi hakee kaikki MaintenanceItem-objektit tietokannasta ja palauttaa ne listana.
         {
             return _db.Table<MaintenanceItem>().ToListAsync();
@@ -65,6 +68,22 @@ namespace HomeHub.Services
         public Task<int> UpdateMaintenanceItemAsync(MaintenanceItem item) // Metodi päivittää tietokannassa MaintenanceItem-objektin, joka vastaa annettua item-objektia, ja palauttaa suoritettujen rivien määrän.
         {
             return _db.UpdateAsync(item);
+        }
+
+        // Hae huoltokohteet, joissa on muistutus on päällä ja joiden seuraava huolto on 14 päivän sisällä
+        public async Task<List<MaintenanceItem>> GetMaintenanceRemindersAsync()
+        {
+            var today = DateTime.Today;
+            var reminderLimit = today.AddDays(14);
+
+            var maintenanceItems = await _db.Table<MaintenanceItem>()
+                .Where(item => item.ShowReminder)
+                .ToListAsync();
+
+            return maintenanceItems
+                .Where(item => item.NextMaintenance.Date <= reminderLimit)
+                .OrderBy(item => item.NextMaintenance)
+                .ToList();
         }
 
 
@@ -202,6 +221,33 @@ namespace HomeHub.Services
                 await UpdateDocumentItemAsync(document);
             }
         }
+
+        // KODIN TIETOKANTAMETODIT
+
+        // Hae tallennetut kodin tiedot (oletetaan, että on vain yksi koti)
+        public Task<HomeItem> GetHomeItemAsync()
+        {
+            return _db.Table<HomeItem>()
+                      .FirstOrDefaultAsync();
+        }
+
+        // Lisää uusi koti
+        public Task<int> AddHomeItemAsync(HomeItem item)
+        {
+            return _db.InsertAsync(item);
+        }
+
+        // Päivitä olemassa olevan kodin tiedot
+        public Task<int> UpdateHomeItemAsync(HomeItem item)
+        {
+            return _db.UpdateAsync(item);
+        }
+
+        // Poista koti
+        //public Task<int> DeleteHomeItemAsync(HomeItem item)
+        //{
+        //    return _db.DeleteAsync(item);
+        //}
 
 
     }

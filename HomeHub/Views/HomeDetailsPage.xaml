@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HomeHub.HomeDetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="14">
+
+            <Label
+                Text="Kodin perustiedot"
+                FontSize="24"
+                FontAttributes="Bold" />
+
+            <Label Text="Kodin nimi"
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="NameEntry"
+                Placeholder="Esim. Koti"/>
+
+            <Label Text="Katuosoite"
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="StreetAddressEntry"
+                Placeholder="Esim. Kotikatu 12" />
+
+            <Label Text="Postinumero"
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="PostalCodeEntry"
+                Placeholder="Esim. 00100"
+                Keyboard="Numeric"
+                MaxLength="5" />
+
+            <Label Text="Postitoimipaikka"
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="CityEntry"
+                Placeholder="Esim. Helsinki" />
+
+            <Label Text="Rakennusvuosi" 
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="ConstructionYearEntry"
+                Placeholder="Esim. 1998"
+                Keyboard="Numeric"
+                MaxLength="4" />
+
+            <Label Text="Pinta-ala (m²)"
+                   FontAttributes="Bold"/>
+            <Entry
+                x:Name="AreaEntry"
+                Placeholder="Esim. 125,5"
+                Keyboard="Numeric" />
+
+            <Label Text="Asuntotyyppi"
+                   FontAttributes="Bold"/>
+            <Picker
+                x:Name="HousingTypePicker"
+                Title="Valitse asuntotyyppi">
+                <Picker.Items>
+                    <x:String>Omakotitalo</x:String>
+                    <x:String>Paritalo</x:String>
+                    <x:String>Rivitalo</x:String>
+                    <x:String>Kerrostalo</x:String>
+                    <x:String>Erillistalo</x:String>
+                    <x:String>Vapaa-ajan asunto</x:String>
+                    <x:String>Muu</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Lämmitysmuoto"
+                   FontAttributes="Bold"/>
+            <Picker
+                x:Name="HeatingTypePicker"
+                Title="Valitse lämmitysmuoto">
+                <Picker.Items>
+                    <x:String>Kaukolämpö</x:String>
+                    <x:String>Maalämpö</x:String>
+                    <x:String>Ilma-vesilämpöpumppu</x:String>
+                    <x:String>Ilmalämpöpumppu</x:String>
+                    <x:String>Sähkölämmitys</x:String>
+                    <x:String>Öljylämmitys</x:String>
+                    <x:String>Puulämmitys</x:String>
+                    <x:String>Muu</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Lisätiedot"
+                   FontAttributes="Bold"/>
+            <Editor
+                x:Name="NotesEditor"
+                Placeholder="Muita kotiin liittyviä tietoja..."
+                AutoSize="TextChanges"
+                MinimumHeightRequest="100" />
+
+            <Button
+                Text="Tallenna kodin tiedot"
+                Margin="0,15,0,20"
+                Clicked="Save_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

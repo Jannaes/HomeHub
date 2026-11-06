@@ -18,6 +18,42 @@
                    FontSize="16"
                    HorizontalOptions="Center" />
 
+            <!-- Ajankohtaiset muistutukset -->
+            <Border x:Name="RemindersBorder"
+                    IsVisible="False"
+                    BackgroundColor="#FFF4DD"
+                    Stroke="#E6C77A"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 12">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OpenReminders_Tapped" />
+                </Border.GestureRecognizers>
+
+                <HorizontalStackLayout Spacing="12">
+
+                    <Label Text="🔔"
+                           FontSize="28"
+                           VerticalOptions="Center" />
+
+                    <VerticalStackLayout Spacing="4"
+                                         VerticalOptions="Center">
+
+                        <Label Text="Muistutukset"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+
+                        <Label x:Name="RemindersCountLabel"
+                               FontSize="14"
+                               TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </HorizontalStackLayout>
+
+            </Border>
+
             <Grid ColumnDefinitions="*,*"
                   RowDefinitions="Auto,Auto, Auto"
                   ColumnSpacing="12"
@@ -143,6 +179,10 @@
                         Padding="15"
                         StrokeShape="RoundRectangle 12">
 
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OpenHomeDetails_Tapped" />
+                    </Border.GestureRecognizers>
+
                     <VerticalStackLayout Spacing="12">
 
                         <Label Text="🏠"
@@ -153,11 +193,6 @@
                                TextColor="Black"
                                FontSize="20"
                                FontAttributes="Bold"
-                               HorizontalOptions="Center" />
-
-                        <Label Text="Tulossa myöhemmin"
-                               TextColor="Gray"
-                               FontSize="12"
                                HorizontalOptions="Center" />
 
                     </VerticalStackLayout>
@@ -197,36 +232,3 @@
     </ScrollView>
 
 </ContentPage>
-    
-    
-    <!--<?xml version="1.0" encoding="utf-8" ?>
-
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.MainPage1">
-
-
-    <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="20">
-
-            --><!-- Etusivun otsikko --><!--
-            <Label Text="Kodin kansio"
-                   FontSize="32"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
-
-            <Label Text="Tervetuloa Kotiin!"
-                   FontSize="16"
-                   HorizontalOptions="Center" />
-
-
-            --><!-- Siirtyminen huoltoihin --><!--
-            <Button Text="🔧 Huollot"
-                    FontSize="20"
-                    Margin="0,20,0,0"
-                    Clicked="OpenMaintenance_Clicked" />
-
-        </VerticalStackLayout>
-    </ScrollView>
-
-</ContentPage>-->
