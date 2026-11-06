@@ -22,7 +22,7 @@ public partial class AddingDevicePage : ContentPage
         // Laitteen nimi on pakollinen
         if (string.IsNullOrWhiteSpace(NameEntry.Text))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tieto puuttuu",
                 "Anna laitteen nimi.",
                 "OK");
@@ -35,8 +35,8 @@ public partial class AddingDevicePage : ContentPage
             Name = NameEntry.Text.Trim(),
             Brand = BrandEntry.Text?.Trim() ?? "",
             Model = ModelEntry.Text?.Trim() ?? "",
-            PurchaseDate = PurchaseDatePicker.Date,
-            WarrantyEndDate = WarrantyEndDatePicker.Date,
+            PurchaseDate = PurchaseDatePicker.Date ?? DateTime.Today,
+            WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today,
             WarrantyIntervalMonths = GetWarrantyMonths(),
             Notes = NotesEditor.Text?.Trim() ?? ""
         };
@@ -51,7 +51,7 @@ public partial class AddingDevicePage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Laitteen tallennus ep‰onnistui: {ex.Message}",
                 "OK");
@@ -93,8 +93,8 @@ public partial class AddingDevicePage : ContentPage
 
         try
         {
-            WarrantyEndDatePicker.Date =
-                PurchaseDatePicker.Date.AddMonths(months);
+            // Lasketaan takuun p‰‰ttymisp‰iv‰ ostop‰iv‰n perusteella
+            WarrantyEndDatePicker.Date = (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months);
         }
         finally
         {

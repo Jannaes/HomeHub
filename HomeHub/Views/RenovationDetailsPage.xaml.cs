@@ -8,7 +8,7 @@ namespace HomeHub;
 public partial class RenovationDetailsPage : ContentPage
 {
     private readonly DatabaseService _db;
-    private RenovationItem? _item;
+    private RenovationItem? _item; 
 
     // Shell asettaa tämän navigoinnin yhteydessä
     public string ItemId { get; set; } = "";
@@ -26,7 +26,7 @@ public partial class RenovationDetailsPage : ContentPage
 
         if (!int.TryParse(ItemId, out int id))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 "Remontin tunniste puuttuu.",
                 "OK");
@@ -41,7 +41,7 @@ public partial class RenovationDetailsPage : ContentPage
 
             if (_item == null)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Virhe",
                     "Remonttia ei löytynyt.",
                     "OK");
@@ -50,26 +50,29 @@ public partial class RenovationDetailsPage : ContentPage
                 return;
             }
 
+            // Näytetään remontin tiedot
             TitleEntry.Text = _item.Title;
             DescriptionEditor.Text = _item.Description;
             CompletionDatePicker.Date = _item.CompletionDate;
 
             CostEntry.Text = _item.Cost.ToString("F2", CultureInfo.CurrentCulture);
+
+            // Ladataan remonttiin liittyvät asiakirjat, jos niitä on
+            var documents = await _db.GetDocumentsForItemAsync(
+                "Renovation",
+                _item.Id);
+
+            DocumentsCollectionView.ItemsSource = documents
+                .OrderByDescending(d => d.AddedDate)
+                .ToList();
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Remontin lataaminen epäonnistui: {ex.Message}",
                 "OK");
         }
-
-        // Ladataan remonttiin liittyvät asiakirjat (jos niitä on)
-        var documents = await _db.GetDocumentsForItemAsync("Renovation", _item.Id);
-
-        DocumentsCollectionView.ItemsSource = documents
-            .OrderByDescending(d => d.AddedDate)
-            .ToList();
     }
 
     // Valitaan/avataan asiakirja
@@ -105,7 +108,7 @@ public partial class RenovationDetailsPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(title))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tieto puuttuu",
                 "Anna remontille nimi.",
                 "OK");
@@ -122,7 +125,7 @@ public partial class RenovationDetailsPage : ContentPage
                 CultureInfo.CurrentCulture,
                 out cost))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virheellinen kustannus",
                 "Anna kustannus numerona, esimerkiksi 1500,50.",
                 "OK");
@@ -131,7 +134,7 @@ public partial class RenovationDetailsPage : ContentPage
 
         _item.Title = title;
         _item.Description = DescriptionEditor.Text?.Trim() ?? "";
-        _item.CompletionDate = CompletionDatePicker.Date;
+        _item.CompletionDate = CompletionDatePicker.Date ?? DateTime.Today;
         _item.Cost = cost;
 
         try
@@ -143,7 +146,7 @@ public partial class RenovationDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Remontin tallennus epäonnistui: {ex.Message}",
                 "OK");
@@ -163,7 +166,7 @@ public partial class RenovationDetailsPage : ContentPage
         if (_item == null)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Poista remontti",
             $"Haluatko varmasti poistaa remontin '{_item.Title}'?",
             "Poista",
@@ -185,7 +188,7 @@ public partial class RenovationDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Remontin poistaminen epäonnistui: {ex.Message}",
                 "OK");

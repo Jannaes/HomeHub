@@ -138,7 +138,7 @@ public partial class DocumentDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Kohteiden lataaminen epäonnistui: {ex.Message}",
                 "OK");
@@ -154,7 +154,7 @@ public partial class DocumentDetailsPage : ContentPage
 
         if (!File.Exists(_document.FilePath))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tiedostoa ei löydy",
                 "Asiakirjan tiedostoa ei löytynyt laitteen tallennustilasta.",
                 "OK");
@@ -173,7 +173,7 @@ public partial class DocumentDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Asiakirjan avaaminen epäonnistui: {ex.Message}",
                 "OK");
@@ -191,7 +191,7 @@ public partial class DocumentDetailsPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(title))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Puuttuva tieto",
                 "Anna asiakirjalle nimi.",
                 "OK");
@@ -208,7 +208,7 @@ public partial class DocumentDetailsPage : ContentPage
         {
             if (RelatedItemPicker.SelectedItem is not RelatedItemOption selectedItem)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Puuttuva kohde",
                     "Valitse kohde tai valitse 'Ei liitettyä kohdetta'.",
                     "OK");
@@ -240,7 +240,7 @@ public partial class DocumentDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Muutosten tallentaminen epäonnistui: {ex.Message}",
                 "OK");
@@ -254,7 +254,7 @@ public partial class DocumentDetailsPage : ContentPage
             return;
 
         // Kysytään käyttäjältä varmistus 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Poista asiakirja",
             $"Haluatko varmasti poistaa asiakirjan '{_document.Title}'?",
             "Poista",
@@ -282,7 +282,7 @@ public partial class DocumentDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Asiakirjan poistaminen epäonnistui: {ex.Message}",
                 "OK");

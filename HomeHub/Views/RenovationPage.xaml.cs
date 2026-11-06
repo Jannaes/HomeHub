@@ -28,7 +28,7 @@ public partial class RenovationPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Remonttien lataaminen epäonnistui: {ex.Message}",
                 "OK");

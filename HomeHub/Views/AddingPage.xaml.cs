@@ -20,7 +20,7 @@ public partial class AddingPage : ContentPage
     {
         if (string.IsNullOrWhiteSpace(Kohde.Text))
         {
-            await DisplayAlert("Tieto puuttuu", "Lisää kohde", "Ok");
+            await DisplayAlertAsync("Tieto puuttuu", "Lisää kohde", "Ok");
             return;
         }
 
@@ -30,8 +30,8 @@ public partial class AddingPage : ContentPage
         MaintenanceItem newItem = new MaintenanceItem
         {
             Title = Kohde.Text.Trim(),
-            LastMaintenance = Edellinen.Date,
-            NextMaintenance = Seuraava.Date,
+            LastMaintenance = Edellinen.Date ?? DateTime.Today,
+            NextMaintenance = Seuraava.Date ?? DateTime.Today,
             Notes = Muistiinpano.Text ?? "",
             MaintenanceIntervalMonths = months
         };
@@ -45,7 +45,7 @@ public partial class AddingPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Huollon tallennus epäonnistui: {ex.Message}",
                 "OK");
@@ -83,7 +83,7 @@ public partial class AddingPage : ContentPage
         if (months == 0)
             return;
 
-        Seuraava.Date = Edellinen.Date.AddMonths(months);
+        Seuraava.Date = (Edellinen.Date ?? DateTime.Today).AddMonths(months);
     }
 
     // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ MUUTTAA VIIMEISINTÄ HUOLTOPVM:Ä

@@ -26,7 +26,7 @@ public partial class DeviceDetailsPage : ContentPage
 
         if (!int.TryParse(ItemId, out int id))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 "Laitteen tunniste puuttuu.",
                 "OK");
@@ -41,7 +41,7 @@ public partial class DeviceDetailsPage : ContentPage
 
             if (_item == null)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Virhe",
                     "Laitetta ei löytynyt.",
                     "OK");
@@ -91,7 +91,7 @@ public partial class DeviceDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Laitteen lataaminen epäonnistui: {ex.Message}",
                 "OK");
@@ -106,7 +106,7 @@ public partial class DeviceDetailsPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(NameEntry.Text))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tieto puuttuu",
                 "Anna laitteen nimi.",
                 "OK");
@@ -116,8 +116,8 @@ public partial class DeviceDetailsPage : ContentPage
         _item.Name = NameEntry.Text.Trim();
         _item.Brand = BrandEntry.Text?.Trim() ?? "";
         _item.Model = ModelEntry.Text?.Trim() ?? "";
-        _item.PurchaseDate = PurchaseDatePicker.Date;
-        _item.WarrantyEndDate = WarrantyEndDatePicker.Date;
+        _item.PurchaseDate = PurchaseDatePicker.Date ?? DateTime.Today;
+        _item.WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today;
         _item.WarrantyIntervalMonths = GetWarrantyMonths();
         _item.Notes = NotesEditor.Text?.Trim() ?? "";
 
@@ -130,7 +130,7 @@ public partial class DeviceDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Laitteen tallennus epäonnistui: {ex.Message}",
                 "OK");
@@ -149,7 +149,7 @@ public partial class DeviceDetailsPage : ContentPage
         if (_item == null)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Poista laite",
             $"Haluatko varmasti poistaa laitteen '{_item.Name}'?",
             "Poista",
@@ -171,7 +171,7 @@ public partial class DeviceDetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Laitteen poistaminen epäonnistui: {ex.Message}",
                 "OK");
@@ -214,7 +214,7 @@ public partial class DeviceDetailsPage : ContentPage
         try
         {
             WarrantyEndDatePicker.Date =
-                PurchaseDatePicker.Date.AddMonths(months);
+                (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months);
         }
         finally
         {

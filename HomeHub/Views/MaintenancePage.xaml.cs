@@ -30,7 +30,7 @@ namespace HomeHub
             }
             catch (Exception ex)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Virhe",
                     $"Tietojen haku epäonnistui: {ex.Message}",
                     "OK");

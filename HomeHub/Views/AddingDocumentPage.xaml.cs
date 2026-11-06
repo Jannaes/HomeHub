@@ -140,7 +140,7 @@ public partial class AddingDocumentPage : ContentPage
         catch (Exception ex)
         {
 
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Kohteiden lataus epäonnistui: {ex.Message}",
                 "OK");
@@ -188,7 +188,7 @@ public partial class AddingDocumentPage : ContentPage
                 }
                 catch (Exception ex)
                 {
-                    await DisplayAlert(
+                    await DisplayAlertAsync(
                         "Virhe",
                         $"Tiedoston valinta epäonnistui: {ex.Message}",
                         "OK");
@@ -204,7 +204,7 @@ public partial class AddingDocumentPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(title))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Puuttuva tieto",
                 "Anna asiakirjalle nimi.",
                 "OK");
@@ -214,7 +214,7 @@ public partial class AddingDocumentPage : ContentPage
         // Tarkistetaan, että tiedosto on valittu
         if (_selectedFile == null)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Puuttuva tiedosto",
                 "Valitse asiakirjalle tiedosto.",
                 "OK");
@@ -231,7 +231,7 @@ public partial class AddingDocumentPage : ContentPage
             extension != ".docx" &&
             extension != ".doc")
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virheellinen tiedosto",
                 "Valitse PDF-, JPG- PNG- tai WORD-tiedosto.",
                 "OK");
@@ -250,7 +250,7 @@ public partial class AddingDocumentPage : ContentPage
         {
             if (RelatedItemPicker.SelectedItem is not RelatedItemOption selectedItem)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Puuttuva kohde",
                     "Valitse kohde tai valitse 'Ei liitettyä kohdetta'.",
                     "OK");
@@ -338,7 +338,7 @@ public partial class AddingDocumentPage : ContentPage
                 }
             }
 
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tallennus epäonnistui",
                 $"Asiakirjaa ei voitu tallentaa: {ex.Message}",
                 "OK");

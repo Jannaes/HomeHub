@@ -1,17 +1,22 @@
-﻿using HomeHub.Services;
-
-namespace HomeHub
+﻿namespace HomeHub
 
 {
     public partial class App : Application
     {
+        private readonly AppShell _appShell;
+
         public App(AppShell appShell)
         {
             InitializeComponent();
 
-            //MainPage = new MainPage(new DatabaseService()); = vaihtoehto AppShellille, jos halutaan suoraan MainPage auki ilman navigointia AppShellin kautta.
+            // Tallennetaan DI:n kautta saatu AppShell.
+            _appShell = appShell;
+        }
 
-            MainPage = appShell; // Asetetaan MainPage AppShelliksi, joka sisältää navigointirakenteen ja välilehdet. AppShellin kautta päästään MainPageen ja mahdollisiin muihin sivuihin.
+        protected override Window CreateWindow(IActivationState? activationState)
+        {
+            // AppShell sisältää sovelluksen navigoinnin ja välilehdet.
+            return new Window(_appShell);
         }
     }
 }

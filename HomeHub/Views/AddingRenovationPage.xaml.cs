@@ -25,7 +25,7 @@ public partial class AddingRenovationPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(title))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync (
                 "Puuttuva tieto",
                 "Anna remontille nimi.",
                 "OK");
@@ -45,7 +45,7 @@ public partial class AddingRenovationPage : ContentPage
                 CultureInfo.CurrentCulture,
                 out cost))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virheellinen kustannus",
                 "Anna kustannus numerona, esimerkiksi 1500,50.",
                 "OK");
@@ -57,7 +57,7 @@ public partial class AddingRenovationPage : ContentPage
         {
             Title = title,
             Description = DescriptionEditor.Text?.Trim() ?? "",
-            CompletionDate = CompletionDatePicker.Date,
+            CompletionDate = CompletionDatePicker.Date ?? DateTime.Today,
             Cost = cost
         };
 
@@ -71,7 +71,7 @@ public partial class AddingRenovationPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Remontin tallennus epäonnistui: {ex.Message}",
                 "OK");

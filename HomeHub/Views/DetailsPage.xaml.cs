@@ -29,10 +29,11 @@ public partial class DetailsPage : ContentPage
 
         if (!int.TryParse(ItemId, out int id))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 "Huollon tunniste puuttuu.",
                 "OK");
+
             await Shell.Current.GoToAsync("..");
             return;
         }
@@ -43,10 +44,11 @@ public partial class DetailsPage : ContentPage
 
             if (_item == null)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Virhe",
                     "Huoltoa ei lˆytynyt.",
                     "OK");
+
                 await Shell.Current.GoToAsync("..");
                 return;
             }
@@ -62,28 +64,29 @@ public partial class DetailsPage : ContentPage
                 GetIntervalSelectedIndex(
                     _item.MaintenanceIntervalMonths);
 
-            _isInitializing = false;
+            // Ladataan t‰h‰n huoltoon liitetyt asiakirjat.
+            var documents = await _db.GetDocumentsForItemAsync(
+                "Maintenance", _item.Id);
+
+            DocumentsCollectionView.ItemsSource = documents
+                .OrderByDescending(d => d.AddedDate)
+                .ToList();
         }
         catch (Exception ex)
         {
-            _isInitializing = false;
-
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Huollon lataaminen ep‰onnistui: {ex.Message}",
                 "OK");
         }
-
-        var documents = await _db.GetDocumentsForItemAsync("Maintenance", _item.Id);
-
-        DocumentsCollectionView.ItemsSource = documents
-            .OrderByDescending(d => d.AddedDate)
-            .ToList();
+        finally
+        {
+            _isInitializing = false;
+        }
     }
 
-    // Muuttujat, jotka est‰v‰t tapahtumien ketjuttumisen
-    private bool _isLoading;  
-    private bool _isCalculating; 
+    // Est‰‰ automaattisen p‰iv‰m‰‰r‰laskennan tapahtumien ketjuttumisen
+    private bool _isCalculating;
 
     // Muuntaa Pickerin valinnan kuukausiksi
     private int GetMaintenanceIntervalMonths()
@@ -130,7 +133,7 @@ public partial class DetailsPage : ContentPage
 
         try
         {
-            NextMaintenancePicker.Date = LastMaintenancePicker.Date.AddMonths(months);
+            NextMaintenancePicker.Date = (LastMaintenancePicker.Date ?? DateTime.Today).AddMonths(months);
         }
         finally
         {
@@ -148,7 +151,9 @@ public partial class DetailsPage : ContentPage
     // Jos k‰ytt‰j‰ muuttaa seuraavan huollon p‰‰ttymisp‰iv‰‰, tyhjennet‰‰n huoltov‰lin valinta
     private void NextMaintenancePickerChanged(object sender, DateChangedEventArgs e)
     {
-        if (_isLoading || _isCalculating)
+        // ƒl‰ tyhjenn‰ huoltov‰li‰, kun tietoja ladataan
+        // tai seuraavaa huoltop‰iv‰‰ lasketaan automaattisesti.
+        if (_isInitializing || _isCalculating)
             return;
 
         IntervalPicker.SelectedIndex = -1;
@@ -163,7 +168,7 @@ public partial class DetailsPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(TitleEntry.Text))
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Tieto puuttuu",
                 "Anna huoltokohteen nimi.",
                 "OK");
@@ -171,8 +176,8 @@ public partial class DetailsPage : ContentPage
         }
 
         _item.Title = TitleEntry.Text.Trim();
-        _item.LastMaintenance = LastMaintenancePicker.Date;
-        _item.NextMaintenance = NextMaintenancePicker.Date;
+        _item.LastMaintenance = LastMaintenancePicker.Date ?? DateTime.Today;
+        _item.NextMaintenance = NextMaintenancePicker.Date ?? DateTime.Today;
         _item.Notes = NotesEditor.Text ?? "";
         _item.MaintenanceIntervalMonths =
             GetMaintenanceIntervalMonths();
@@ -186,7 +191,7 @@ public partial class DetailsPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert(
+            await DisplayAlertAsync(
                 "Virhe",
                 $"Tallennus ep‰onnistui: {ex.Message}",
                 "OK");

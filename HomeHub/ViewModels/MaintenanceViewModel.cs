@@ -65,7 +65,7 @@ namespace HomeHub.ViewModels
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     "Virhe", 
                     $"Huollon poistaminen epäonnistui: {ex.Message}", 
                     "OK");
