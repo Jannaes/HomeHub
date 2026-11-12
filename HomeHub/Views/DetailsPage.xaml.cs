@@ -188,6 +188,37 @@ public partial class DetailsPage : ContentPage
         {
             await _db.UpdateMaintenanceItemAsync(_item);
 
+            // Androidissa ajastetaan ilmoitus, jos käyttäjä on valinnut muistutuksen
+#if ANDROID
+            int notificationId =
+                HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                    "Maintenance", _item.Id);
+
+            // Peruutetaan mahdollinen aikaisempi ajastus
+            HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                notificationId);
+
+            if (_item.ShowReminder)
+            {
+                // Ilmoitus 14 päivää ennen seuraavaa huoltoa klo 9.00
+                DateTime notificationDate =
+                    _item.NextMaintenance.Date.AddDays(-14).AddHours(9);
+
+                // VÄLIAIKAINEN TESTI: ilmoitus noin minuutin kuluttua
+                //DateTime notificationDate = DateTime.Now.AddMinutes(1);
+
+                // Ajastetaan vain tulevaisuudessa oleva ilmoitus
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub – huoltomuistutus",
+                        $"{_item.Title}: seuraava huolto {_item.NextMaintenance:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
+
             // Palataan huoltolistaan
             await Shell.Current.GoToAsync("..");
         }

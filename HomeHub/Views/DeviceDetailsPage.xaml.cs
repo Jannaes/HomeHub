@@ -128,6 +128,37 @@ public partial class DeviceDetailsPage : ContentPage
         {
             await _db.UpdateDeviceItemAsync(_item);
 
+            // Androidissa ajastetaan mahdollinen ilmoitus
+#if ANDROID
+            int notificationId =
+                HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                    "Device", _item.Id);
+
+            // Peruutetaan mahdollinen aikaisempi ilmoitus
+            HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                notificationId);
+
+            // Ajastetaan ilmoitus, jos muistutus on k‰ytˆss‰
+            if (_item.ShowReminder)
+            {
+                // 14 p‰iv‰‰ ennen takuun p‰‰ttymist‰ klo 9.00
+                DateTime notificationDate =
+                    _item.WarrantyEndDate.Date.AddDays(-14).AddHours(9);
+
+                // VƒLIAIKAINEN TESTI
+                //DateTime notificationDate = DateTime.Now.AddMinutes(1);
+
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub ñ takuumuistutus",
+                        $"{_item.Name}: takuu p‰‰ttyy {_item.WarrantyEndDate:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
+
             // Palataan laitelistaan
             await Shell.Current.GoToAsync("..");
         }
@@ -168,6 +199,16 @@ public partial class DeviceDetailsPage : ContentPage
 
             // Poistetaan laite tietokannasta
             await _db.DeleteDeviceItemAsync(_item);
+
+            // Androidissa peruutetaan mahdollinen ajastettu ilmoitus
+#if ANDROID
+            int notificationId =
+                HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                    "Device", _item.Id);
+
+            HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                notificationId);
+#endif
 
             // Palataan laitelistaan
             await Shell.Current.GoToAsync("..");

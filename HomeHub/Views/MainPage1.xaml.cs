@@ -1,9 +1,28 @@
 using HomeHub.Services;
+using Microsoft.Maui.ApplicationModel;
 
 namespace HomeHub;
 
 public partial class MainPage1 : ContentPage
 {
+    // Pyydet‰‰n k‰ytt‰j‰lt‰ lupa l‰hett‰‰ ilmoituksia
+    private async Task RequestNotificationPermissionAsync()
+    {
+#if ANDROID
+        if (OperatingSystem.IsAndroidVersionAtLeast(33))
+        {
+            var status = await Permissions.CheckStatusAsync<
+                HomeHub.Platforms.Android.NotificationPermission>();
+
+            if (status != PermissionStatus.Granted)
+            {
+                await Permissions.RequestAsync<
+                    HomeHub.Platforms.Android.NotificationPermission>();
+            }
+        }
+#endif
+    }
+
 
     private readonly DatabaseService _db;
 
@@ -16,6 +35,11 @@ public partial class MainPage1 : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        // Pyydet‰‰n k‰ytt‰j‰lt‰ lupa l‰hett‰‰ ilmoituksia
+        await RequestNotificationPermissionAsync();
+
+
 
         try
         {

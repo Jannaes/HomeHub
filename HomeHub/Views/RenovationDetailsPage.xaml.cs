@@ -147,6 +147,38 @@ public partial class RenovationDetailsPage : ContentPage
         {
             await _db.UpdateRenovationItemAsync(_item);
 
+            // Androidissa ajastetaan ilmoitus, jos muistutus on käytössä
+#if ANDROID
+            int notificationId =
+                HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                    "Renovation", _item.Id);
+
+            // Peruutetaan mahdollinen aikaisempi ajastus
+            HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                notificationId);
+
+            // Ajastetaan uusi ilmoitus vain, jos muistutus on käytössä
+            if (_item.ShowReminder && _item.ReminderDate.HasValue)
+            {
+                // Ilmoitus valittuna muistutuspäivänä klo 9.00
+                DateTime notificationDate =
+                    _item.ReminderDate.Value.Date.AddHours(9);
+
+                // VÄLIAIKAINEN TESTI
+                //DateTime notificationDate = DateTime.Now.AddMinutes(1);
+
+                // Ajastetaan vain tulevaisuudessa oleva ilmoitus
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub – remonttimuistutus",
+                        $"{_item.Title}: remontin muistutuspäivä {_item.ReminderDate.Value:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
+
             // Palataan remonttilistaan
             await Shell.Current.GoToAsync("..");
         }
@@ -188,6 +220,16 @@ public partial class RenovationDetailsPage : ContentPage
 
             // Poistetaan remontti tietokannasta
             await _db.DeleteRenovationItemAsync(_item);
+
+            // Androidissa peruutetaan mahdollinen ajastettu ilmoitus
+#if ANDROID
+            int notificationId =
+                HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                    "Renovation", _item.Id);
+
+            HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                notificationId);
+#endif
 
             // Palataan remonttilistaan
             await Shell.Current.GoToAsync("..");
