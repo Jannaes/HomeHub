@@ -19,9 +19,64 @@ public partial class RemindersPage : ContentPage
 
         try
         {
-            var reminders = await _db.GetMaintenanceRemindersAsync();
+            // Haetaan huoltojen muistutukset
+            var maintenanceReminders = await _db.GetMaintenanceRemindersAsync();
 
-            RemindersCollectionView.ItemsSource = reminders;
+            // Haetaan remonttien muistutukset
+            var renovationReminders = await _db.GetRenovationRemindersAsync();
+
+            //Haetaan laitteiden muistutukset
+            var deviceReminders = await _db.GetDeviceRemindersAsync();
+
+
+            // Muodostetaan yhteinen muistutuslista
+            var reminders = new List<ReminderItem>();
+
+            // Lisätään huoltojen muistutukset
+            foreach (var item in maintenanceReminders)
+            {
+                reminders.Add(new ReminderItem
+                {
+                    ItemId = item.Id,
+                    ItemType = "Maintenance",
+                    Title = item.Title,
+                    ReminderDate = item.NextMaintenance,
+                    TypeText = "Huolto"
+                });
+            }
+
+            // Lisätään remonttien muistutukset
+            foreach (var item in renovationReminders)
+            {
+                if (item.ReminderDate.HasValue)
+                {
+                    reminders.Add(new ReminderItem
+                    {
+                        ItemId = item.Id,
+                        ItemType = "Renovation",
+                        Title = item.Title,
+                        ReminderDate = item.ReminderDate.Value,
+                        TypeText = "Remontti"
+                    });
+                }
+            }
+
+            foreach (var item in deviceReminders)
+            {
+                    reminders.Add(new ReminderItem
+                    {
+                        ItemId = item.Id,
+                        ItemType = "Device",
+                        Title = item.Name,
+                        ReminderDate = item.WarrantyEndDate,
+                        TypeText = "Laite"
+                    });
+            }
+
+            // Järjestetään muistutukset ensin myöhässä olevien mukaan ja sitten päivämäärän mukaan
+            RemindersCollectionView.ItemsSource = reminders.OrderByDescending(item => item.IsOverdue)
+                .ThenBy(item => item.ReminderDate).ToList();
+
         }
         catch (Exception ex)
         {
@@ -32,14 +87,28 @@ public partial class RemindersPage : ContentPage
         }
     }
 
-    // Avataan muistutukseen liittyvän huollon tiedot
+    // Avataan muistutukseen liittyvän kohteen tiedot
     private async void Reminder_Tapped(object sender, TappedEventArgs e)
     {
         if (sender is Border border &&
-            border.BindingContext is MaintenanceItem item)
+            border.BindingContext is ReminderItem item)
         {
-            await Shell.Current.GoToAsync(
-                $"{nameof(DetailsPage)}?itemId={item.Id}");
+            // Navigoidaan oikealle sivulle muistutuksen tyypin mukaan
+            if (item.ItemType == "Maintenance")
+            {
+                await Shell.Current.GoToAsync(
+                    $"{nameof(DetailsPage)}?itemId={item.ItemId}");
+            }
+            else if (item.ItemType == "Renovation")
+            {
+                await Shell.Current.GoToAsync(
+                    $"{nameof(RenovationDetailsPage)}?itemId={item.ItemId}");
+            }
+            else if (item.ItemType == "Device")
+            {
+                await Shell.Current.GoToAsync(
+                    $"{nameof(DeviceDetailsPage)}?itemId={item.ItemId}");
+            }
         }
     }
 }

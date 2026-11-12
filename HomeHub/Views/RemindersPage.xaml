@@ -44,12 +44,30 @@
                                    FontAttributes="Bold"
                                    TextColor="Black" />
 
-                            <Label Text="{Binding NextMaintenance, StringFormat='Seuraava huolto: {0:dd.MM.yyyy}'}"
+                            <Label Text="{Binding TypeText}"
+                                   FontSize="13"
+                                   TextColor="Gray" />
+
+                            <Label Text="{Binding StatusText}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="DarkOrange">
+                                
+                            <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsOverdue}"
+                                             Value="True">
+                                        <Setter Property="TextColor"
+                                            Value="DarkRed" />
+                                    </DataTrigger>
+                            </Label.Triggers>
+                                </Label>
+
+                            <Label Text="{Binding ReminderDate, StringFormat='Muistutuspäivä: {0:dd.MM.yyyy}'}"
                                    FontSize="14"
                                    TextColor="Black" />
 
                         </VerticalStackLayout>
-
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

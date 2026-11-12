@@ -40,6 +40,25 @@
                    Placeholder="Esim. 1500,50"
                    Keyboard="Numeric" />
 
+            <HorizontalStackLayout Spacing="10"
+           VerticalOptions="Center">
+
+                <CheckBox x:Name="ShowReminderCheckBox"
+                          VerticalOptions="Center" />
+
+                <Label Text="Näytä muistutus etusivulla"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       VerticalTextAlignment="Center" />
+
+            </HorizontalStackLayout>
+
+            <Label Text="Muistutuspäivä" 
+                   FontAttributes="Bold" />
+
+            <DatePicker x:Name="ReminderDatePicker" 
+                            Format="dd.MM.yyyy" />
+
             <Label Text="Remontin asiakirjat"
                    FontSize="20"
                    FontAttributes="Bold"

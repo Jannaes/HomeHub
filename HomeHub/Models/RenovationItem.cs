@@ -17,4 +17,7 @@ public class RenovationItem
 
     // Näytetäänkö muistutus vai ei
     public bool ShowReminder { get; set; } = false;
+
+    // Päivämäärä, jota ennen muistutus näytetään
+    public DateTime? ReminderDate { get; set; }
 }

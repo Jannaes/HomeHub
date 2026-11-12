@@ -82,6 +82,7 @@ public partial class DeviceDetailsPage : ContentPage
                     };
 
                 NotesEditor.Text = _item.Notes;
+                ShowReminderCheckBox.IsChecked = _item.ShowReminder;
             }
             finally
             {
@@ -120,6 +121,8 @@ public partial class DeviceDetailsPage : ContentPage
         _item.WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today;
         _item.WarrantyIntervalMonths = GetWarrantyMonths();
         _item.Notes = NotesEditor.Text?.Trim() ?? "";
+        _item.ShowReminder = ShowReminderCheckBox.IsChecked;
+
 
         try
         {

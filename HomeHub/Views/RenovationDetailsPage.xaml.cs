@@ -56,6 +56,8 @@ public partial class RenovationDetailsPage : ContentPage
             CompletionDatePicker.Date = _item.CompletionDate;
 
             CostEntry.Text = _item.Cost.ToString("F2", CultureInfo.CurrentCulture);
+            ShowReminderCheckBox.IsChecked = _item.ShowReminder;
+            ReminderDatePicker.Date = _item.ReminderDate ?? DateTime.Today;
 
             // Ladataan remonttiin liittyvät asiakirjat, jos niitä on
             var documents = await _db.GetDocumentsForItemAsync(
@@ -136,6 +138,10 @@ public partial class RenovationDetailsPage : ContentPage
         _item.Description = DescriptionEditor.Text?.Trim() ?? "";
         _item.CompletionDate = CompletionDatePicker.Date ?? DateTime.Today;
         _item.Cost = cost;
+        _item.ShowReminder = ShowReminderCheckBox.IsChecked;
+        _item.ReminderDate = _item.ShowReminder
+              ? ReminderDatePicker.Date
+              : null;
 
         try
         {

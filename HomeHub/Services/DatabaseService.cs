@@ -122,6 +122,23 @@ namespace HomeHub.Services
             return _db.UpdateAsync(item);
         }
 
+        // Hae remontit, joissa on muistutus on päällä ja joiden muistutuspäivä on 14 päivän sisällä
+        public async Task<List<RenovationItem>> GetRenovationRemindersAsync()
+        {
+            var reminderLimit = DateTime.Today.AddDays(14);
+
+            var renovations = await _db.Table<RenovationItem>()
+                .Where(item => item.ShowReminder)
+                .ToListAsync();
+
+            return renovations
+                .Where(item =>
+                    item.ReminderDate.HasValue &&
+                    item.ReminderDate.Value.Date <= reminderLimit)
+                .OrderBy(item => item.ReminderDate)
+                .ToList();
+        }
+
 
 
         // LAITTEIDEN TIETOKANTAMETODIT
@@ -156,6 +173,21 @@ namespace HomeHub.Services
         public Task<int> UpdateDeviceItemAsync(DeviceItem item)
         {
             return _db.UpdateAsync(item);
+        }
+
+
+        // Hae laitteet, joissa on muistutus on päällä ja joiden seuraava huolto on 14 päivän sisällä
+        public async Task<List<DeviceItem>> GetDeviceRemindersAsync()
+        { 
+            var reminderLimit = DateTime.Today.AddDays(14);
+
+            var devices = await _db.Table<DeviceItem>()
+                .Where(item => item.ShowReminder)
+                .ToListAsync();
+            return devices
+                .Where(item => item.WarrantyEndDate.Date <= reminderLimit)
+                .OrderBy(item => item.WarrantyEndDate)
+                .ToList();
         }
 
 

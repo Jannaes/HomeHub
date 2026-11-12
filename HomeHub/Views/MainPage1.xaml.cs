@@ -19,14 +19,25 @@ public partial class MainPage1 : ContentPage
 
         try
         {
-            var reminders = await _db.GetMaintenanceRemindersAsync();
+            // Haetaan huoltojen muistutukset
+            var maintenancereminders = await _db.GetMaintenanceRemindersAsync();
 
-            RemindersBorder.IsVisible = reminders.Count > 0;
+            // Haetaan remonttien muistutukset
+            var renovationreminders = await _db.GetRenovationRemindersAsync();
 
-            RemindersCountLabel.Text =
-                reminders.Count == 1
-                    ? "1 ajankohtainen huolto"
-                    : $"{reminders.Count} ajankohtaista huoltoa";
+            //Haetaan laitteiden muistutukset
+            var devicereminders = await _db.GetDeviceRemindersAsync();
+
+            // Lasketaan muistutusten kokonaismäärä
+            int reminderCount = maintenancereminders.Count + renovationreminders.Count + devicereminders.Count;
+
+            // Näytetään kortti vain, jos muistutuksia on
+            RemindersBorder.IsVisible = reminderCount > 0;
+
+            RemindersCountLabel.Text = reminderCount == 1
+                    ? "1 ajankohtainen muistutus"
+                    : $"{reminderCount} ajankohtaista muistutusta";
+
         }
         catch (Exception ex)
         {
