@@ -38,13 +38,40 @@ public partial class AddingDevicePage : ContentPage
             PurchaseDate = PurchaseDatePicker.Date ?? DateTime.Today,
             WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today,
             WarrantyIntervalMonths = GetWarrantyMonths(),
-            Notes = NotesEditor.Text?.Trim() ?? ""
+            Notes = NotesEditor.Text?.Trim() ?? "",
+            // Tallennetaan k‰ytt‰j‰n muistutusvalinta
+            ShowReminder = ShowReminderCheckBox.IsChecked
         };
 
         try
         {
             // Tallennetaan laite SQLite-tietokantaan
             await _db.AddDeviceItemAsync(newDevice);
+
+            // Androidissa ajastetaan ilmoitus, jos muistutus on k‰ytˆss‰
+#if ANDROID
+            // Ajastetaan ilmoitus vain, jos muistutus on valittu
+            if (newDevice.ShowReminder)
+            {
+                int notificationId =
+                    HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                        "Device", newDevice.Id);
+
+                // Ilmoitus 14 p‰iv‰‰ ennen takuun p‰‰ttymist‰ klo 9.00
+                DateTime notificationDate =
+                    newDevice.WarrantyEndDate.Date.AddDays(-14).AddHours(9);
+
+                // Ajastetaan vain tulevaisuudessa oleva ilmoitus
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub ñ takuumuistutus",
+                        $"{newDevice.Name}: takuu p‰‰ttyy {newDevice.WarrantyEndDate:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
 
             // Palataan laitelistaan
             await Shell.Current.GoToAsync("..");

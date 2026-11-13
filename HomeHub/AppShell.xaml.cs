@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using HomeHub.Views;
 
 namespace HomeHub;
 
@@ -93,6 +94,11 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             nameof(RemindersPage),
             typeof(RemindersPage));
+
+        // ASETUKSET
+        Routing.RegisterRoute(
+            nameof(SettingsPage),
+            typeof(SettingsPage));
 
     }
 }

@@ -33,12 +33,35 @@ public partial class AddingPage : ContentPage
             LastMaintenance = Edellinen.Date ?? DateTime.Today,
             NextMaintenance = Seuraava.Date ?? DateTime.Today,
             Notes = Muistiinpano.Text ?? "",
-            MaintenanceIntervalMonths = months
+            MaintenanceIntervalMonths = months,
+            ShowReminder = ShowReminderCheckBox.IsChecked
         };
 
         try
         {
             await _db.AddMaintenanceItemAsync(newItem); //Tallennus
+
+            // Näytetään ilmoitus, jos käyttäjä on valinnut muistutuksen
+#if ANDROID
+            if (newItem.ShowReminder)
+            {
+                int notificationId =
+                    HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                        "Maintenance", newItem.Id);
+
+                DateTime notificationDate =
+                    newItem.NextMaintenance.Date.AddDays(-14).AddHours(9);
+
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub – huoltomuistutus",
+                        $"{newItem.Title}: seuraava huolto {newItem.NextMaintenance:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
 
             // Palataan huoltolistaan
             await Shell.Current.GoToAsync("..");

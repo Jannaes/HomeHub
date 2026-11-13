@@ -1,5 +1,6 @@
 using HomeHub.Services;
 using Microsoft.Maui.ApplicationModel;
+using HomeHub.Views;
 
 namespace HomeHub;
 
@@ -40,6 +41,11 @@ public partial class MainPage1 : ContentPage
         await RequestNotificationPermissionAsync();
 
 
+        // Huoltojen, remonttien ja laitteiden muistutusten ajastaminen
+#if ANDROID
+        await HomeHub.Platforms.Android.ReminderScheduler
+            .RescheduleAllAsync(_db);
+#endif
 
         try
         {
@@ -76,50 +82,44 @@ public partial class MainPage1 : ContentPage
 
 
     // Siirryt‰‰n huoltoihin
-    private async void OpenMaintenance_Tapped(
-        object sender,
-        TappedEventArgs e)
+    private async void OpenMaintenance_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(MaintenancePage));
     }
 
     // Siirryt‰‰n remontteihin
-    private async void OpenRenovations_Tapped(
-    object sender,
-    TappedEventArgs e)
+    private async void OpenRenovations_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(RenovationPage));
     }
 
     // Siirryt‰‰n laitteisiin
-    private async void OpenDevices_Tapped(
-        object sender,
-        TappedEventArgs e)
+    private async void OpenDevices_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(DevicePage));
     }
 
     // Siirryt‰‰n asiakirjoihin
-    private async void OpenDocuments_Tapped(
-        object sender,
-        TappedEventArgs e)
+    private async void OpenDocuments_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(DocumentPage));
     }
 
     // Siirryt‰‰n kodin tietoihin
-    private async void OpenHomeDetails_Tapped(
-        object sender,
-        TappedEventArgs e)
+    private async void OpenHomeDetails_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(HomeDetailsPage));
     }
 
     // Siirryt‰‰n muistutuksiin
-    private async void OpenReminders_Tapped(
-        object sender,
-        TappedEventArgs e)
+    private async void OpenReminders_Tapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(RemindersPage));
+    }
+
+    // Siirryt‰‰n asetuksiin
+    private async void OpenSettings_Tapped(object sender, TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SettingsPage));
     }
 }

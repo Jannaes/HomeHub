@@ -3,6 +3,7 @@ using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 using HomeHub.Services;
 using HomeHub.ViewModels;
+using HomeHub.Views;
 
 
 namespace HomeHub
@@ -29,6 +30,7 @@ namespace HomeHub
             builder.Services.AddTransient<RenovationViewModel>();
             builder.Services.AddTransient<DeviceViewModel>();
             builder.Services.AddTransient<DocumentViewModel>();
+            builder.Services.AddTransient<SettingsViewModel>();
 
             // SIVUT/VIEWS:
             //Etusivu
@@ -59,6 +61,9 @@ namespace HomeHub
 
             // Muistutussivu
             builder.Services.AddTransient<RemindersPage>();
+
+            // Asetussivu
+            builder.Services.AddTransient<SettingsPage>();
 
 
 

@@ -204,8 +204,6 @@ public partial class DetailsPage : ContentPage
                 DateTime notificationDate =
                     _item.NextMaintenance.Date.AddDays(-14).AddHours(9);
 
-                // VÄLIAIKAINEN TESTI: ilmoitus noin minuutin kuluttua
-                //DateTime notificationDate = DateTime.Now.AddMinutes(1);
 
                 // Ajastetaan vain tulevaisuudessa oleva ilmoitus
                 if (notificationDate > DateTime.Now)

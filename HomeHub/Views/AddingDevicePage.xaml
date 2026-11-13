@@ -70,6 +70,19 @@
                     AutoSize="TextChanges"
                     HeightRequest="120" />
 
+            <HorizontalStackLayout Spacing="10"
+                                   VerticalOptions="Center">
+
+                <CheckBox x:Name="ShowReminderCheckBox"
+                          VerticalOptions="Center" />
+
+                <Label Text="Näytä muistutus etusivulla"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       VerticalTextAlignment="Center" />
+
+            </HorizontalStackLayout>
+
 
             <Button Text="Tallenna laite"
                     Clicked="Save_Clicked"

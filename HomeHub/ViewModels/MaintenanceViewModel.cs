@@ -60,6 +60,17 @@ namespace HomeHub.ViewModels
                 // Poistetaan huoltokohde tietokannasta
                 await _db.DeleteMaintenanceItemAsync(item);
 
+                // Androidissa peruutetaan mahdollinen ajastettu ilmoitus
+#if ANDROID
+                // Peruutetaan huoltokohteen ajastettu puhelinilmoitus
+                int notificationId =
+                    HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
+                        "Maintenance", item.Id);
+
+                HomeHub.Platforms.Android.NotificationHelper.CancelNotification(
+                    notificationId);
+#endif
+
                 // Poistetaan huoltokohde MaintenanceItems-kokoelmasta/käyttöliittymän listalta
                 MaintenanceItems.Remove(item);
             }

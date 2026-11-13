@@ -145,8 +145,6 @@ public partial class DeviceDetailsPage : ContentPage
                 DateTime notificationDate =
                     _item.WarrantyEndDate.Date.AddDays(-14).AddHours(9);
 
-                // VÄLIAIKAINEN TESTI
-                //DateTime notificationDate = DateTime.Now.AddMinutes(1);
 
                 if (notificationDate > DateTime.Now)
                 {

@@ -58,13 +58,44 @@ public partial class AddingRenovationPage : ContentPage
             Title = title,
             Description = DescriptionEditor.Text?.Trim() ?? "",
             CompletionDate = CompletionDatePicker.Date ?? DateTime.Today,
-            Cost = cost
+            Cost = cost,
+
+            // Tallennetaan käyttäjän muistutusvalinta
+            ShowReminder = ShowReminderCheckBox.IsChecked,
+
+            // Muistutuspäivä tallennetaan vain, jos muistutus on valittu käyttöön
+            ReminderDate = ShowReminderCheckBox.IsChecked
+            ? ReminderDatePicker.Date
+            : null
         };
 
         try
         {
             // Tallennetaan SQLite-tietokantaan
             await _db.AddRenovationItemAsync(renovation);
+
+            // Androidissa ajastetaan ilmoitus, jos muistutus on käytössä
+#if ANDROID
+            if (renovation.ShowReminder && renovation.ReminderDate.HasValue)
+            {
+                int notificationId =
+                    HomeHub.Platforms.Android.NotificationHelper.GetNotificationId("Renovation", renovation.Id);
+
+                // Ilmoitus valittuna muistutuspäivänä klo 9.00
+                DateTime notificationDate =
+                    renovation.ReminderDate.Value.Date.AddHours(9);
+
+                // Ajastetaan vain tulevaisuudessa oleva ilmoitus
+                if (notificationDate > DateTime.Now)
+                {
+                    HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
+                        notificationId,
+                        "HomeHub – remonttimuistutus",
+                        $"{renovation.Title}: remontin muistutuspäivä {renovation.ReminderDate.Value:dd.MM.yyyy}.",
+                        notificationDate);
+                }
+            }
+#endif
 
             // Palataan remonttilistaan
             await Shell.Current.GoToAsync("..");

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HomeHub.Views.SettingsPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18">
+
+            <Label Text="Asetukset"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <!-- Ilmoitukset -->
+            <Border Stroke="#DDDDDD"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ilmoitukset ja muistutukset"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Label Text="Hallitse HomeHubin puhelinilmoituksia ja tutustu muistutusten toimintaan."
+                           FontSize="14" />
+
+                    <Button Text="Avaa puhelimen ilmoitusasetukset"
+                            Clicked="OpenNotificationSettings_Clicked"
+                            Margin="0,8,0,0" />
+
+                    <Label Text="Muistutusten ajankohdat"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           Margin="0,12,0,0" />
+
+                    <Label Text="• Huollot: 14 päivää ennen seuraavaa huoltoa."
+                           FontSize="14" />
+
+                    <Label Text="• Remontit: valittuna muistutuspäivänä."
+                           FontSize="14" />
+
+                    <Label Text="• Laitteet: 14 päivää ennen takuun päättymistä."
+                           FontSize="14" />
+
+                    <Label Text="Puhelinilmoitukset ajastetaan klo 9.00. Android voi viivästyttää ilmoituksia hieman."
+                           FontSize="13"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tietojen hallinta -->
+            <Border Stroke="#DDDDDD"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Tietojen hallinta"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Label Text="Tietojen varmuuskopiointi ja palautus lisätään myöhemmin."
+                           FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Pilvipalvelu -->
+            <Border Stroke="#DDDDDD"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Pilvipalvelu"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Label Text="Tietojen synkronointi ja käyttäjätilit ovat suunnitteilla."
+                           FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sovelluksen tiedot -->
+            <Border Stroke="#DDDDDD"
+                    StrokeThickness="1"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Tietoja sovelluksesta"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Label Text="HomeHub – kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta."
+                           FontSize="14" />
+
+                    <Label Text="Tiedot tallennetaan tällä hetkellä paikallisesti puhelimeen."
+                           FontSize="14" />
+
+                    <Label x:Name="AppVersionLabel"
+                           FontSize="14"
+                           TextColor="Gray"
+                           Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

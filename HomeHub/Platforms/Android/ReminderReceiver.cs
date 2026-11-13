@@ -19,6 +19,7 @@ public class ReminderReceiver : BroadcastReceiver
 
         int notificationId = intent.GetIntExtra("notificationId", 1001);
 
+
         NotificationHelper.ShowNotification(
             title,
             message,
