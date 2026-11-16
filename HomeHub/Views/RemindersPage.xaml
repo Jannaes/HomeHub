@@ -3,77 +3,107 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.RemindersPage"
-             Title="Muistutukset">
+             Title="Muistutukset"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
-    <VerticalStackLayout Padding="20"
-                         Spacing="15">
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
 
-        <Label Text="🔔 Muistutukset"
+        <!-- Sivun otsikko -->
+        <Label Grid.Row="0"
+               Text="🔔 Muistutukset"
                FontSize="26"
-               FontAttributes="Bold" />
+               FontAttributes="Bold"
+               TextColor="{StaticResource HomeHubPrimary}" />
 
-        <Label Text="Täällä näkyvät valitsemasi ajankohtaiset muistutukset."
+        <!-- Sivun kuvaus -->
+        <Label Grid.Row="1"
+               Text="Täällä näkyvät valitsemasi ajankohtaiset muistutukset."
                FontSize="14"
-               TextColor="Gray" />
+               TextColor="{StaticResource HomeHubText}" />
 
-        <CollectionView x:Name="RemindersCollectionView"
+        <!-- Muistutusten lista -->
+        <CollectionView Grid.Row="2"
+                        x:Name="RemindersCollectionView"
                         SelectionMode="None">
 
             <CollectionView.EmptyView>
-                <Label Text="Ei ajankohtaisia muistutuksia."
-                       TextColor="Gray"
-                       Margin="0,20,0,0" />
+                <VerticalStackLayout Padding="10,24"
+                                     Spacing="8">
+
+                    <Label Text="Ei ajankohtaisia muistutuksia."
+                           FontSize="15"
+                           TextColor="{StaticResource HomeHubText}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
+
+                    <!-- Muistutuskortti -->
                     <Border BackgroundColor="#FFF4DD"
                             Stroke="#E6C77A"
-                            Padding="15"
-                            Margin="0,0,0,10"
-                            StrokeShape="RoundRectangle 12">
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="16"
+                            Margin="0,0,0,10">
 
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="Reminder_Tapped" />
+                            <TapGestureRecognizer Tapped="Reminder_Tapped"
+                                                  CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
 
-                        <VerticalStackLayout Spacing="6">
+                        <VerticalStackLayout Spacing="8">
 
+                            <!-- Muistutuksen otsikko -->
                             <Label Text="{Binding Title}"
-                                   FontSize="18"
+                                   FontSize="20"
                                    FontAttributes="Bold"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubPrimary}" />
 
+                            <!-- Muistutuksen tyyppi -->
                             <Label Text="{Binding TypeText}"
-                                   FontSize="13"
-                                   TextColor="Gray" />
-
-                            <Label Text="{Binding StatusText}"
-                                   FontSize="13"
-                                   FontAttributes="Bold"
-                                   TextColor="DarkOrange">
-                                
-                            <Label.Triggers>
-                                    <DataTrigger TargetType="Label"
-                                             Binding="{Binding IsOverdue}"
-                                             Value="True">
-                                        <Setter Property="TextColor"
-                                            Value="DarkRed" />
-                                    </DataTrigger>
-                            </Label.Triggers>
-                                </Label>
-
-                            <Label Text="{Binding ReminderDate, StringFormat='Muistutuspäivä: {0:dd.MM.yyyy}'}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
+
+                            <!-- Muistutuksen tila -->
+                            <Label Text="{Binding StatusText}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#B7791F">
+
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding IsOverdue}"
+                                                 Value="True">
+
+                                        <Setter Property="TextColor"
+                                                Value="{StaticResource HomeHubDanger}" />
+
+                                    </DataTrigger>
+                                </Label.Triggers>
+
+                            </Label>
+
+                            <!-- Muistutuspäivämäärä -->
+                            <Label Text="{Binding ReminderDate,
+                                          StringFormat='Muistutuspäivä: {0:dd.MM.yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource HomeHubText}" />
 
                         </VerticalStackLayout>
+
                     </Border>
+
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
         </CollectionView>
 
-    </VerticalStackLayout>
+    </Grid>
 
 </ContentPage>

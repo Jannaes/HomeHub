@@ -2,17 +2,23 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.DevicePage">
+             x:Class="HomeHub.DevicePage"
+             Title="Laitteet"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,*"
-          RowSpacing="15">
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
 
-        <Button Grid.Row="0"
-                Text="+ Lisää laite" 
-                Clicked="AddDevice_Clicked"/>
 
-        <CollectionView Grid.Row="1"
+        <!-- Laitteen lisäyspainike -->
+        <Button Grid.Row="1"
+                Text="+ Lisää laite"
+                Style="{StaticResource HomeHubPrimaryButton}"
+                Clicked="AddDevice_Clicked" />
+
+        <!-- Laitelista -->
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding DeviceItems}"
                         SelectionMode="None">
 
@@ -22,7 +28,8 @@
 
                     <Label Text="Ei vielä tallennettuja laitteita."
                            HorizontalOptions="Center"
-                           HorizontalTextAlignment="Center" />
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource HomeHubText}" />
 
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
@@ -30,40 +37,48 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <Border BackgroundColor="#F2F2F2"
-                            Stroke="#DDDDDD"
-                            Padding="15"
+                    <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                            Stroke="{StaticResource HomeHubBorder}"
+                            StrokeThickness="1"
+                            Padding="16"
                             Margin="0,0,0,10"
                             StrokeShape="RoundRectangle 12">
 
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="Device_Tapped" />
+                            <TapGestureRecognizer
+                                Tapped="Device_Tapped"
+                                CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
+                            <!-- Laitteen nimi -->
                             <Label Text="{Binding Name}"
                                    FontSize="20"
                                    FontAttributes="Bold"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubPrimary}" />
 
+                            <!-- Merkki -->
                             <Label Text="{Binding Brand}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Malli -->
                             <Label Text="{Binding Model}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Ostopäivä -->
                             <Label Text="{Binding PurchaseDate,
                                                   StringFormat='Ostettu: {0:dd.MM.yyyy}'}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Takuun päättymispäivä -->
                             <Label Text="{Binding WarrantyEndDate,
                                                   StringFormat='Takuu päättyy: {0:dd.MM.yyyy}'}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
                         </VerticalStackLayout>
 

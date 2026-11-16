@@ -3,104 +3,204 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="HomeHub.HomeDetailsPage">
+    x:Class="HomeHub.HomeDetailsPage"
+    Title="Kodin tiedot"
+    BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="20"
-            Spacing="14">
+        <VerticalStackLayout Padding="20"
+                             Spacing="16">
 
-            <Label
-                Text="Kodin perustiedot"
-                FontSize="24"
-                FontAttributes="Bold" />
+            <!-- Sivun otsikko -->
+            <Label Text="Kodin tiedot"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource HomeHubPrimary}"
+                   Margin="0,0,0,4" />
 
-            <Label Text="Kodin nimi"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="NameEntry"
-                Placeholder="Esim. Koti"/>
+            <!-- KODIN PERUSTIEDOT -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Label Text="Katuosoite"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="StreetAddressEntry"
-                Placeholder="Esim. Kotikatu 12" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Postinumero"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="PostalCodeEntry"
-                Placeholder="Esim. 00100"
-                Keyboard="Numeric"
-                MaxLength="5" />
+                    <Label Text="Kodin perustiedot"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}"
+                           Margin="0,0,0,4" />
 
-            <Label Text="Postitoimipaikka"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="CityEntry"
-                Placeholder="Esim. Helsinki" />
+                    <Label Text="Kodin nimi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Rakennusvuosi" 
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="ConstructionYearEntry"
-                Placeholder="Esim. 1998"
-                Keyboard="Numeric"
-                MaxLength="4" />
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Esim. Koti"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Pinta-ala (m²)"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="AreaEntry"
-                Placeholder="Esim. 125,5"
-                Keyboard="Numeric" />
+                    <Label Text="Katuosoite"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Asuntotyyppi"
-                   FontAttributes="Bold"/>
-            <Picker
-                x:Name="HousingTypePicker"
-                Title="Valitse asuntotyyppi">
-                <Picker.Items>
-                    <x:String>Omakotitalo</x:String>
-                    <x:String>Paritalo</x:String>
-                    <x:String>Rivitalo</x:String>
-                    <x:String>Kerrostalo</x:String>
-                    <x:String>Erillistalo</x:String>
-                    <x:String>Vapaa-ajan asunto</x:String>
-                    <x:String>Muu</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Entry x:Name="StreetAddressEntry"
+                           Placeholder="Esim. Kotikatu 12"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Lämmitysmuoto"
-                   FontAttributes="Bold"/>
-            <Picker
-                x:Name="HeatingTypePicker"
-                Title="Valitse lämmitysmuoto">
-                <Picker.Items>
-                    <x:String>Kaukolämpö</x:String>
-                    <x:String>Maalämpö</x:String>
-                    <x:String>Ilma-vesilämpöpumppu</x:String>
-                    <x:String>Ilmalämpöpumppu</x:String>
-                    <x:String>Sähkölämmitys</x:String>
-                    <x:String>Öljylämmitys</x:String>
-                    <x:String>Puulämmitys</x:String>
-                    <x:String>Muu</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Label Text="Postinumero"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Lisätiedot"
-                   FontAttributes="Bold"/>
-            <Editor
-                x:Name="NotesEditor"
-                Placeholder="Muita kotiin liittyviä tietoja..."
-                AutoSize="TextChanges"
-                MinimumHeightRequest="100" />
+                    <Entry x:Name="PostalCodeEntry"
+                           Placeholder="Esim. 00100"
+                           Keyboard="Numeric"
+                           MaxLength="5"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Button
-                Text="Tallenna kodin tiedot"
-                Margin="0,15,0,20"
-                Clicked="Save_Clicked" />
+                    <Label Text="Postitoimipaikka"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="CityEntry"
+                           Placeholder="Esim. Helsinki"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- RAKENNUKSEN TIEDOT -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Rakennuksen tiedot"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}"
+                           Margin="0,0,0,4" />
+
+                    <Label Text="Rakennusvuosi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="ConstructionYearEntry"
+                           Placeholder="Esim. 1998"
+                           Keyboard="Numeric"
+                           MaxLength="4"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Pinta-ala (m²)"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="AreaEntry"
+                           Placeholder="Esim. 125,5"
+                           Keyboard="Numeric"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Asuntotyyppi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Picker x:Name="HousingTypePicker"
+                            Title="Valitse asuntotyyppi"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}">
+
+                        <Picker.Items>
+                            <x:String>Omakotitalo</x:String>
+                            <x:String>Paritalo</x:String>
+                            <x:String>Rivitalo</x:String>
+                            <x:String>Kerrostalo</x:String>
+                            <x:String>Erillistalo</x:String>
+                            <x:String>Vapaa-ajan asunto</x:String>
+                            <x:String>Muu</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <Label Text="Lämmitysmuoto"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Picker x:Name="HeatingTypePicker"
+                            Title="Valitse lämmitysmuoto"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}">
+
+                        <Picker.Items>
+                            <x:String>Kaukolämpö</x:String>
+                            <x:String>Maalämpö</x:String>
+                            <x:String>Ilma-vesilämpöpumppu</x:String>
+                            <x:String>Ilmalämpöpumppu</x:String>
+                            <x:String>Sähkölämmitys</x:String>
+                            <x:String>Öljylämmitys</x:String>
+                            <x:String>Puulämmitys</x:String>
+                            <x:String>Muu</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- LISÄTIEDOT -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Lisätiedot"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}" />
+
+                    <Editor x:Name="NotesEditor"
+                            Placeholder="Muita kotiin liittyviä tietoja..."
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="100"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TOIMINTOPAINIKKEET -->
+
+            <Button Text="Tallenna kodin tiedot"
+                    Style="{StaticResource HomeHubPrimaryButton}"
+                    Clicked="Save_Clicked"
+                    Margin="0,8,0,0" />
+
+            <Button Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="Cancel_Clicked" />
+
+            <Button Text="Poista kodin tiedot"
+                    Style="{StaticResource HomeHubDeleteButton}"
+                    Clicked="Delete_Clicked"
+                    Margin="0,0,0,20" />
+
 
         </VerticalStackLayout>
     </ScrollView>

@@ -1,4 +1,4 @@
-
+using HomeHub.ViewModels;
 using HomeHub.Models;
 using HomeHub.Services;
 
@@ -16,10 +16,12 @@ public partial class DetailsPage : ContentPage
     // Shell asettaa tämän navigoinnin yhteydessä
     public string ItemId { get; set; } = "";
 
-    public DetailsPage(DatabaseService db)
+    public DetailsPage(DatabaseService db, MaintenanceViewModel maintenanceViewModel)
     {
         InitializeComponent();
+
         _db = db;
+        BindingContext = maintenanceViewModel;
     }
 
     // TÄMÄ KUTSUTAAN, KUN SIVU AVAUTUU
@@ -51,6 +53,12 @@ public partial class DetailsPage : ContentPage
 
                 await Shell.Current.GoToAsync("..");
                 return;
+            }
+
+            // Asetetaan valittu huoltokohde ViewModeliin, jotta Delete-komento tietää, mitä poistaa
+            if (BindingContext is MaintenanceViewModel viewModel)
+            {
+                viewModel.SelectedMaintenance = _item;
             }
 
             _isInitializing = true;
@@ -230,15 +238,33 @@ public partial class DetailsPage : ContentPage
     }
 
     // Asiakirjan avaaminen, kun käyttäjä napauttaa sitä
+
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is Border border &&
-            border.BindingContext is DocumentItem document)
+        if (e.Parameter is not DocumentItem document)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Document_Tapped: Asiakirjan tietoja ei saatu.");
+            return;
+        }
+
+        System.Diagnostics.Debug.WriteLine(
+            $"Document_Tapped: Avataan asiakirja {document.Id}");
+
+        try
         {
             await Shell.Current.GoToAsync(
                 $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
         }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Asiakirjan tietosivun avaaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 
     // Kun käyttäjä klikkaa "Lisää asiakirja" -painiketta, avataan asiakirjan lisäyssivu
     private async void AddDocument_Clicked(object sender, EventArgs e)

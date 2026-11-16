@@ -2,7 +2,8 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.Views.SettingsPage">
+             x:Class="HomeHub.Views.SettingsPage"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
@@ -13,21 +14,18 @@
                    FontAttributes="Bold" />
 
             <!-- Ilmoitukset -->
-            <Border Stroke="#DDDDDD"
-                    StrokeThickness="1"
-                    Padding="16"
-                    StrokeShape="RoundRectangle 12">
+            <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Ilmoitukset ja muistutukset"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+                           Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="Hallitse HomeHubin puhelinilmoituksia ja tutustu muistutusten toimintaan."
                            FontSize="14" />
 
                     <Button Text="Avaa puhelimen ilmoitusasetukset"
                             Clicked="OpenNotificationSettings_Clicked"
+                            Style="{StaticResource HomeHubPrimaryButton}"
                             Margin="0,8,0,0" />
 
                     <Label Text="Muistutusten ajankohdat"
@@ -51,15 +49,11 @@
             </Border>
 
             <!-- Tietojen hallinta -->
-            <Border Stroke="#DDDDDD"
-                    StrokeThickness="1"
-                    Padding="16"
-                    StrokeShape="RoundRectangle 12">
+            <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Tietojen hallinta"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+                           Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="Tietojen varmuuskopiointi ja palautus lisätään myöhemmin."
                            FontSize="14" />
@@ -67,15 +61,11 @@
             </Border>
 
             <!-- Pilvipalvelu -->
-            <Border Stroke="#DDDDDD"
-                    StrokeThickness="1"
-                    Padding="16"
-                    StrokeShape="RoundRectangle 12">
+            <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Pilvipalvelu"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+                           Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="Tietojen synkronointi ja käyttäjätilit ovat suunnitteilla."
                            FontSize="14" />
@@ -83,15 +73,11 @@
             </Border>
 
             <!-- Sovelluksen tiedot -->
-            <Border Stroke="#DDDDDD"
-                    StrokeThickness="1"
-                    Padding="16"
-                    StrokeShape="RoundRectangle 12">
+            <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Tietoja sovelluksesta"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+                           Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="HomeHub – kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta."
                            FontSize="14" />

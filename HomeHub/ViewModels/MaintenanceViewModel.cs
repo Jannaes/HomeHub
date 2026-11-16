@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using HomeHub.Services;
 using HomeHub.Models;
+using HomeHub.ViewModels;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -14,6 +15,10 @@ namespace HomeHub.ViewModels
         // luokka, joka sisältää ObservableCollection-ominaisuuden MaintenanceItems, joka on tyhjä aluksi
         public ObservableCollection<MaintenanceItem> MaintenanceItems { get; }
             = new();
+
+        // Ominaisuus, joka pitää kirjaa valitusta huoltokohteesta
+        [ObservableProperty]
+        private MaintenanceItem? selectedMaintenance;
 
 
         // Konstruktorissa otetaan vastaan DatabaseService-olio ja DialogService-olio ja alustetaan kentät
@@ -39,10 +44,16 @@ namespace HomeHub.ViewModels
 
         //POISTA-toiminto
 
+        // Ominaisuus, joka kertoo, onnistuiko huoltokohteen poistaminen tietokannasta
+        public bool DeleteSucceeded { get; private set; }
+
         // RelayCommand-metodi, joka poistaa huoltokohteen tietokannasta ja MaintenanceItems-kokoelmasta
         [RelayCommand]
         private async Task DeleteMaintenanceAsync(MaintenanceItem? item)
         {
+            // Alustetaan DeleteSucceeded-ominaisuus falseksi ennen poistoa
+            DeleteSucceeded = false;
+
             if (item == null)
                 return;
 
@@ -73,6 +84,15 @@ namespace HomeHub.ViewModels
 
                 // Poistetaan huoltokohde MaintenanceItems-kokoelmasta/käyttöliittymän listalta
                 MaintenanceItems.Remove(item);
+
+                // Jos nykyinen sivu on DetailsPage, palataan huoltolistaan
+                if (Shell.Current.CurrentPage is DetailsPage)
+                {
+                    await Shell.Current.GoToAsync("..");
+                }
+
+                // Asetetaan DeleteSucceeded-ominaisuus trueksi, jos poisto onnistui
+                DeleteSucceeded = true;
             }
             catch (Exception ex)
             {

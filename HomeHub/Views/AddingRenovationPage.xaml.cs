@@ -109,4 +109,10 @@ public partial class AddingRenovationPage : ContentPage
         }
 
     }
+
+    // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ PAINAA "PERUUTA" -NAPPIA
+    private async void BackBtn_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
+    }
 }

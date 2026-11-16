@@ -11,4 +11,16 @@ public class DialogService
             "Poista",
             "Peruuta");
     }
+
+    // Varmistaa kodin tietojen poistamisen
+    public async Task<bool> ConfirmDeleteHomeAsync()
+    {
+        return await Shell.Current.DisplayAlertAsync(
+            "Poista kodin tiedot",
+            "Haluatko varmasti poistaa kodin perustiedot? " +
+            "Huollot, remontit, laitteet ja asiakirjat säilyvät.",
+            "Poista",
+            "Peruuta");
+    }
 }
+

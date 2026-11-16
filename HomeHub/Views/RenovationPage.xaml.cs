@@ -45,17 +45,30 @@ public partial class RenovationPage : ContentPage
 
 
     // Remontin valinta vie remontin yksityiskohtiin korttia klikkaamalla
-    private async void Renovation_Tapped(
-    object sender,
-    TappedEventArgs e)
+    private async void Renovation_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is not Border border)
+        if (e.Parameter is not RenovationItem item)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Renovation_Tapped: Remontin tietoja ei saatu.");
             return;
+        }
 
-        if (border.BindingContext is not RenovationItem item)
-            return;
+        System.Diagnostics.Debug.WriteLine(
+            $"Renovation_Tapped: Avataan remontti {item.Id}");
 
-        await Shell.Current.GoToAsync(
-            $"{nameof(RenovationDetailsPage)}?itemId={item.Id}");
+        try
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(RenovationDetailsPage)}?itemId={item.Id}");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Remontin tietosivun avaaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 }

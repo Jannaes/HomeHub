@@ -26,7 +26,7 @@ public partial class DeviceViewModel : ObservableObject
         DeviceItems.Clear();
 
         // Järjestetään laitteet nimen mukaan 
-        foreach (var device in devices.OrderBy(d => d.Name))
+        foreach (var device in devices.OrderByDescending(d => d.PurchaseDate))
         {
             DeviceItems.Add(device);
         }

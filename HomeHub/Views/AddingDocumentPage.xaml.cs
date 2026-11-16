@@ -39,6 +39,7 @@ public partial class AddingDocumentPage : ContentPage
             _ => 0
         };
 
+
         if (typeIndex == 0)
             return;
 
@@ -46,25 +47,34 @@ public partial class AddingDocumentPage : ContentPage
 
         try
         {
-            
+            //valitaan kohteen tyyppi
             RelatedTypePicker.SelectedIndex = typeIndex;
+
+            // Ladataan kyseisen tyypin kohteet
+            await LoadRelatedItemsAsync();
+
+            // Valitaan juuri se remontti, josta lisäys aloitettiin
+            if (RelatedItemPicker.ItemsSource is List<RelatedItemOption> items)
+            {
+                var selectedItem = items.FirstOrDefault(item => item.Id == relatedId);
+
+                RelatedItemPicker.SelectedItem = selectedItem;
+
+                if (selectedItem == null)
+                {
+                    System.Diagnostics.Debug.WriteLine(
+                        $"Kohdetta ei löytynyt: {RelatedType}, ID {relatedId}");
+                }
+            }
         }
+
         finally
         {
             _isSettingRelatedItem = false;
         }
-
-        // Odotetaan remonttilistan latautumista
-        await LoadRelatedItemsAsync();
-
-        // Valitaan juuri se remontti, josta lisäys aloitettiin
-        if (RelatedItemPicker.ItemsSource is List<RelatedItemOption> items)
-        {
-            RelatedItemPicker.SelectedItem = items
-                .FirstOrDefault(item => item.Id == relatedId);
-        }
     }
-
+        
+    
 
     // Tämä metodi kutsutaan, kun käyttäjä valitsee kohteen tyypin (Laite, Remontti, Huolto)
     private async void RelatedTypePicker_SelectedIndexChanged(object sender, EventArgs e)
@@ -307,7 +317,9 @@ public partial class AddingDocumentPage : ContentPage
                     ".pdf" => "application/pdf",
                     ".jpg" or ".jpeg" => "image/jpeg",
                     ".png" => "image/png",
-                    _ => ""
+                    ".docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    ".doc" => "application/msword",
+                    _ => "application/octet-stream"
                 },
                 AddedDate = DateTime.Now,
 

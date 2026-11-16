@@ -3,17 +3,22 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.RenovationPage"
-             Title="Remontit">
+             Title="Remontit"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,*"
-          RowSpacing="15">
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
 
-        <Button Grid.Row="0"
-        Text="+ Lisää remontti"
-        Clicked="AddRenovation_Clicked" />
 
-        <CollectionView Grid.Row="1"
+        <!-- Remontin lisäyspainike -->
+        <Button Grid.Row="1"
+                Text="+ Lisää remontti"
+                Style="{StaticResource HomeHubPrimaryButton}"
+                Clicked="AddRenovation_Clicked" />
+
+        <!-- Remonttilista -->
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding RenovationItems}"
                         SelectionMode="None">
 
@@ -23,8 +28,8 @@
 
                     <Label Text="Ei vielä tallennettuja remontteja."
                            HorizontalOptions="Center"
-                           HorizontalTextAlignment="Center" />
-
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource HomeHubText}" />
 
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
@@ -32,36 +37,44 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <Border BackgroundColor="#F2F2F2"
-                            Stroke="#DDDDDD"
-                            Padding="15"
+                    <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                            Stroke="{StaticResource HomeHubBorder}"
+                            StrokeThickness="1"
+                            Padding="16"
                             Margin="0,0,0,10"
                             StrokeShape="RoundRectangle 12">
-                        
+
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="Renovation_Tapped" />
+                            <TapGestureRecognizer
+                                Tapped="Renovation_Tapped"
+                                CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
+                            <!-- Remontin nimi -->
                             <Label Text="{Binding Title}"
                                    FontSize="20"
                                    FontAttributes="Bold"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubPrimary}" />
 
+                            <!-- Remontin kuvaus -->
                             <Label Text="{Binding Description}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Valmistumispäivä -->
                             <Label Text="{Binding CompletionDate,
                                                   StringFormat='Valmistunut: {0:dd.MM.yyyy}'}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Kustannukset -->
                             <Label Text="{Binding Cost,
                                                   StringFormat='Kustannukset: {0:F2} €'}"
                                    FontSize="14"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubText}"
+                                   FontAttributes="Bold" />
 
                         </VerticalStackLayout>
 

@@ -4,17 +4,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.MaintenancePage"
              x:Name="MaintenanceRoot"
-             Title="Huollot">
+             Title="Huollot"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <Grid Padding="20"
           RowDefinitions="Auto,*"
           RowSpacing="15">
 
+        <!-- Lisää uusi huolto -->
         <Button Grid.Row="0"
                 x:Name="addItemBtn"
                 Text="+ Lisää huolto"
+                Style="{StaticResource HomeHubPrimaryButton}"
                 Clicked="addItemBtn_Clicked" />
 
+        <!-- Huoltojen lista -->
         <CollectionView Grid.Row="1"
                         x:Name="maintenanceList"
                         ItemsSource="{Binding MaintenanceItems}"
@@ -25,6 +29,7 @@
                                      Spacing="10">
 
                     <Label Text="Ei vielä tallennettuja huoltoja."
+                           TextColor="{StaticResource HomeHubText}"
                            HorizontalOptions="Center"
                            HorizontalTextAlignment="Center" />
 
@@ -34,9 +39,10 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <Border BackgroundColor="#F2F2F2"
-                            Stroke="#DDDDDD"
-                            Padding="15"
+                    <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
+                            Stroke="{StaticResource MaintenanceCardBorder}"
+                            StrokeThickness="1"
+                            Padding="16"
                             Margin="0,0,0,10"
                             StrokeShape="RoundRectangle 12">
 
@@ -45,26 +51,25 @@
                                 Tapped="TapGestureRecognizer_Tapped" />
                         </Border.GestureRecognizers>
 
-                        <Grid ColumnDefinitions="*,Auto"
-                              ColumnSpacing="10">
+                        <Grid>
 
-                            <!-- Vasemman puolen sisältö -->
-                            <VerticalStackLayout Grid.Column="0"
-                                                 Spacing="8">
+                            <!-- Huollon tiedot -->
+                            <VerticalStackLayout Spacing="8">
+                                                 
 
                                 <Label Text="{Binding Title}"
                                        FontSize="20"
                                        FontAttributes="Bold"
-                                       TextColor="Black" />
+                                       TextColor="{StaticResource HomeHubPrimary}" />
 
                                 <Label Text="{Binding Notes}"
                                        FontSize="14"
-                                       TextColor="Black" />
+                                       TextColor="{StaticResource HomeHubText}" />
 
                                 <Label Text="{Binding NextMaintenance,
                                               StringFormat='Seuraava: {0:dd.MM.yyyy}'}"
                                        FontSize="14"
-                                       TextColor="Black" />
+                                       TextColor="{StaticResource HomeHubText}" />
 
                                 <Label Text="{Binding StatusText}"
                                        TextColor="{Binding StatusColor}"
@@ -72,21 +77,6 @@
                                        FontSize="14" />
 
                             </VerticalStackLayout>
-
-                            <!-- Oikean puolen poistopainike -->
-                            <Button Grid.Column="1"
-                                    Text="🗑️"
-                                    FontSize="26"
-                                    WidthRequest="50"
-                                    HeightRequest="50"
-                                    CornerRadius="12"
-                                    Padding="5"
-                                    HorizontalOptions="End"
-                                    VerticalOptions="Start"
-                                    SemanticProperties.Description="Poista huolto"
-                                    Command="{Binding Source={x:Reference MaintenanceRoot},
-                                                      Path=BindingContext.DeleteMaintenanceCommand}"
-                                    CommandParameter="{Binding .}" />
 
                         </Grid>
 
@@ -100,100 +90,3 @@
     </Grid>
 
 </ContentPage>
-
-
-<!--<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.MaintenancePage"
-             x:Name="MaintenanceRoot">
-
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-
-
-            --><!--<Label Text="Kodin huollot" Style="{StaticResource Headline}" / tämä ei jostain syystä toimi, joten teen manuaalisesti-->
-            <!--<Label Text="Kodin huollot" 
-                   FontSize="32" 
-                   TextColor="MidnightBlue" />--><!--
-
-
-            <Button x:Name="addItemBtn" 
-                    Clicked="addItemBtn_Clicked" 
-                    IsVisible="True" 
-                    Text="Lisää huolto" 
-                    Padding="20" FontSize="26" Margin="40,10,40,10" />
-
-            --><!-- BindingContext on asetettu MaintenancePage.xaml.cs:ssä --><!--
-            <CollectionView x:Name="maintenanceList"
-                            ItemsSource="{Binding MaintenanceItems}"  
-                            SelectionMode="Single"
-                            Margin="0,10,0,10"
-                            IsVisible="True">
-
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame BorderColor="{StaticResource Primary}" 
-                               CornerRadius="10" 
-                               Padding="10" 
-                               Margin="0,5">
-                            --><!-- Jos haluaa korttien reunat Statusvärillä: "{Binding StatusColor}"--><!--
-
-                            <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
-                                --><!--Klikattava kortti, joka avaa muokkausnäkymän--><!--
-                            </Frame.GestureRecognizers>
-                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto">
-
-                                --><!-- Vasemman puolen sisältö --><!--
-                                <VerticalStackLayout Grid.Column="0" Spacing="2">
-
-                                    <Label Text="{Binding Title}" 
-                                           FontSize="20" 
-                                           FontAttributes="Bold" />
-                                    <Label Text="{Binding Notes}" 
-                                           FontSize="16" />
-
-                                    <Label Text="{Binding NextMaintenance, StringFormat='Seuraava: {0:dd.MM.yyyy}'}"
-                                   FontSize="14"
-                                   TextColor="Gray"/>
-
-                                    <Label Text="{Binding StatusText}"
-                                   TextColor="{Binding StatusColor}"
-                                   FontAttributes="Bold"
-                                   FontSize="14"/>
-                                </VerticalStackLayout>
-
-                                --><!-- oikean puolen sisältö --><!--
-                                <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="End">
-                                    --><!--<Button x:Name="updateItemBtn"
-                                Clicked="updateItemBtn_Clicked"
-                                Text="Muokkaa"
-                                WidthRequest="80"/>--><!--
-                                    <Button
-                                            Text="🗑️"
-                                            FontSize="30"
-                                            WidthRequest="50"
-                                            HeightRequest="50"
-                                            CornerRadius="12"
-                                            Padding="5"
-                                            HorizontalOptions="End"
-                                            Command="{Binding Source={x:Reference MaintenanceRoot},
-                                            Path=BindingContext.DeleteMaintenanceCommand}"
-                                            CommandParameter="{Binding .}" />
-                                            
-                                </VerticalStackLayout>
-
-                            </Grid>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-
-
-        </VerticalStackLayout>
-    </ScrollView>
-
-</ContentPage>-->

@@ -43,4 +43,43 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- HomeHubin oma väripaletti -->
+    <Color x:Key="HomeHubPrimary">#0F4C5C</Color>
+    <Color x:Key="HomeHubAccent">#D4A017</Color>
+    <Color x:Key="HomeHubBackground">#F6F7F8</Color>
+    <Color x:Key="HomeHubCardBackground">#FFFFFF</Color>
+    <Color x:Key="HomeHubText">#1E293B</Color>
+    <Color x:Key="HomeHubBorder">#DDE3E8</Color>
+    <Color x:Key="HomeHubDanger">#8B1E2D</Color>
+
+    
+    <!-- Etusivun toimintokorttien värit -->
+
+    <!-- Huollot -->
+    <Color x:Key="MaintenanceCardBackground">#E5F1F3</Color>
+    <Color x:Key="MaintenanceCardBorder">#9FC6CD</Color>
+
+    <!-- Remontit -->
+    <Color x:Key="RenovationCardBackground">#F7EDE4</Color>
+    <Color x:Key="RenovationCardBorder">#D9BCA5</Color>
+
+    <!-- Laitteet -->
+    <Color x:Key="DeviceCardBackground">#FFF3D6</Color>
+    <Color x:Key="DeviceCardBorder">#E5C578</Color>
+
+    <!-- Asiakirjat -->
+    <Color x:Key="DocumentCardBackground">#EAEAF5</Color>
+    <Color x:Key="DocumentCardBorder">#C8C8E0</Color>
+
+    <!-- Kodin tiedot -->
+    <Color x:Key="HomeCardBackground">#E8F0EC</Color>
+    <Color x:Key="HomeCardBorder">#B5CEC0</Color>
+
+    
+    <!-- Muistutuskortin värit -->
+    <Color x:Key="ReminderCardBackground">#FFF4DD</Color>
+    <Color x:Key="ReminderCardBorder">#D4A017</Color>
+
+
 </ResourceDictionary>

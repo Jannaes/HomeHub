@@ -1,22 +1,27 @@
-﻿namespace HomeHub
+﻿using Microsoft.Extensions.DependencyInjection;
 
+namespace HomeHub
 {
     public partial class App : Application
     {
-        private readonly AppShell _appShell;
+        private readonly IServiceProvider _services;
 
-        public App(AppShell appShell)
+        public App(IServiceProvider services)
         {
+            // Ladataan ensin App.xaml:n värit ja tyylit.
             InitializeComponent();
 
-            // Tallennetaan DI:n kautta saatu AppShell.
-            _appShell = appShell;
+            // Tallennetaan palveluntarjoaja myöhempää käyttöä varten.
+            _services = services;
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(
+            IActivationState? activationState)
         {
-            // AppShell sisältää sovelluksen navigoinnin ja välilehdet.
-            return new Window(_appShell);
+            // Luodaan AppShell vasta resurssien lataamisen jälkeen.
+            var appShell = _services.GetRequiredService<AppShell>();
+
+            return new Window(appShell);
         }
     }
 }

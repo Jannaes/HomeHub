@@ -64,9 +64,16 @@ public partial class RenovationDetailsPage : ContentPage
                 "Renovation",
                 _item.Id);
 
-            DocumentsCollectionView.ItemsSource = documents
+            var documentList = documents
                 .OrderByDescending(d => d.AddedDate)
                 .ToList();
+
+            DocumentsCollectionView.ItemsSource = documentList;
+
+            bool hasDocuments = documentList.Count > 0;
+
+            NoDocumentsLabel.IsVisible = !hasDocuments;
+            DocumentsCollectionView.IsVisible = hasDocuments;
         }
         catch (Exception ex)
         {
@@ -80,13 +87,27 @@ public partial class RenovationDetailsPage : ContentPage
     // Valitaan/avataan asiakirja
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is Border border &&
-            border.BindingContext is DocumentItem document)
+        if (e.Parameter is not DocumentItem document)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Document_Tapped: Asiakirjan tietoja ei saatu.");
+            return;
+        }
+
+        try
         {
             await Shell.Current.GoToAsync(
                 $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
         }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Asiakirjan tietosivun avaaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 
     // Asiakirjan lisäys-toiminto
     private async void AddDocument_Clicked(object sender, EventArgs e)

@@ -2,17 +2,22 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.DocumentPage">
+             x:Class="HomeHub.DocumentPage"
+             Title="Asiakirjat"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <Grid Padding="20"
-          RowDefinitions="Auto,*"
-          RowSpacing="15">
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
 
-        <Button Grid.Row="0"
-                Text="+ Lisää asiakirja" 
-                Clicked="AddDocument_Clicked"/>
+        <!-- Asiakirjan lisäyspainike -->
+        <Button Grid.Row="1"
+                Text="+ Lisää asiakirja"
+                Style="{StaticResource HomeHubPrimaryButton}"
+                Clicked="AddDocument_Clicked" />
 
-        <CollectionView Grid.Row="1"
+        <!-- Asiakirjalista -->
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding DocumentItems}"
                         SelectionMode="None">
 
@@ -23,7 +28,7 @@
 
                     <Label Text="Ei vielä tallennettuja asiakirjoja."
                            HorizontalTextAlignment="Center"
-                           TextColor="Gray" />
+                           TextColor="{StaticResource HomeHubText}" />
 
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
@@ -31,35 +36,44 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <Border BackgroundColor="#F2F2F2"
-                            Stroke="#DDDDDD"
-                            Padding="15"
+                    <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                            Stroke="{StaticResource HomeHubBorder}"
+                            StrokeThickness="1"
+                            Padding="16"
                             Margin="0,0,0,10"
                             StrokeShape="RoundRectangle 12">
 
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="Document_Tapped" />
+                            <TapGestureRecognizer
+                                Tapped="Document_Tapped"
+                                CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
+                            <!-- Asiakirjan nimi -->
                             <Label Text="{Binding Title}"
                                    FontSize="20"
                                    FontAttributes="Bold"
-                                   TextColor="Black" />
+                                   TextColor="{StaticResource HomeHubPrimary}" />
 
+                            <!-- Asiakirjan kuvaus -->
                             <Label Text="{Binding Description}"
                                    FontSize="14"
-                                   TextColor="Gray" />
+                                   TextColor="{StaticResource HomeHubText}" />
 
+                            <!-- Tiedoston nimi -->
                             <Label Text="{Binding FileName}"
                                    FontSize="13"
-                                   TextColor="Gray" />
+                                   TextColor="{StaticResource HomeHubText}"
+                                   Opacity="0.8" />
 
+                            <!-- Lisäyspäivämäärä -->
                             <Label Text="{Binding AddedDate,
                                                   StringFormat='Lisätty: {0:dd.MM.yyyy}'}"
                                    FontSize="13"
-                                   TextColor="Gray" />
+                                   TextColor="{StaticResource HomeHubText}"
+                                   Opacity="0.8" />
 
                         </VerticalStackLayout>
 

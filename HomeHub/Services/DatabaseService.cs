@@ -276,10 +276,10 @@ namespace HomeHub.Services
         }
 
         // Poista koti
-        //public Task<int> DeleteHomeItemAsync(HomeItem item)
-        //{
-        //    return _db.DeleteAsync(item);
-        //}
+        public Task<int> DeleteHomeItemAsync(HomeItem item)
+        {
+            return _db.DeleteAsync(item);
+        }
 
 
     }

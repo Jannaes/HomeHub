@@ -2,131 +2,209 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.DetailsPage">
+             x:Class="HomeHub.DetailsPage"
+             x:Name="DetailsRoot"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
-                             Spacing="15">
+                             Spacing="16">
 
+            <!-- Sivun otsikko -->
             <Label Text="Huollon tiedot"
                    FontSize="26"
-                   FontAttributes="Bold" />
-
-            <Label Text="Huoltokohde"
-                   FontAttributes="Bold" />
-
-            <Entry x:Name="TitleEntry"
-                   Placeholder="Esim. Ilmanvaihtokone" />
-
-            <Label Text="Edellinen huolto"
-                   FontAttributes="Bold" />
-
-            <DatePicker x:Name="LastMaintenancePicker"
-                        Format="dd.MM.yyyy"
-                        DateSelected="LastMaintenancePickerChanged" />
-
-            <Label Text="Huoltoväli"
-                   FontAttributes="Bold" />
-
-            <Picker x:Name="IntervalPicker"
-                    Title="Valitse huoltoväli (valinnainen)"
-                    SelectedIndexChanged="IntervalChanged">
-
-                <Picker.Items>
-                    <x:String>3 kk</x:String>
-                    <x:String>6 kk</x:String>
-                    <x:String>12 kk</x:String>
-                    <x:String>2 v</x:String>
-                    <x:String>3 v</x:String>
-                    <x:String>4 v</x:String>
-                </Picker.Items>
-
-            </Picker>
-
-            <Label Text="Seuraava huolto"
-                   FontAttributes="Bold" />
-
-            <DatePicker x:Name="NextMaintenancePicker"
-                        Format="dd.MM.yyyy" 
-                        DateSelected="NextMaintenancePickerChanged"/>
-
-            <HorizontalStackLayout Spacing="10"
-                       VerticalOptions="Center">
-
-                <CheckBox x:Name="ShowReminderCheckBox"
-                          VerticalOptions="Center" />
-
-                <Label Text="Näytä muistutus etusivulla"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
-                       VerticalTextAlignment="Center" />    
-
-            </HorizontalStackLayout>
-
-            <Label Text="Muistiinpanot"
-                   FontAttributes="Bold" />
-
-            <Editor x:Name="NotesEditor"
-                    Placeholder="Lisätietoja huollosta"
-                    AutoSize="TextChanges"
-                    HeightRequest="80" />
-
-            <Label Text="Huollon asiakirjat"
-                   FontSize="20"
                    FontAttributes="Bold"
-                   Margin="0,15,0,0" />
+                   TextColor="{StaticResource HomeHubPrimary}"
+                   Margin="0,0,0,4" />
 
-            <CollectionView x:Name="DocumentsCollectionView"
-                SelectionMode="None"
-                HeightRequest="180">
+            <!-- Huollon perustiedot -->
+            <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
+                    Stroke="{StaticResource MaintenanceCardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-                <CollectionView.EmptyView>
-                    <Label Text="Tähän huoltoon ei ole vielä liitetty asiakirjoja."
-                           TextColor="Gray"
-                           Margin="0,10,0,0" />
-                </CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="12">
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BackgroundColor="#F2F2F2"
-                                Stroke="#DDDDDD"
-                                Padding="12"
-                                Margin="0,0,0,8"
-                                StrokeShape="RoundRectangle 10">
+                    <Label Text="Huoltokohde"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="Document_Tapped" />
-                            </Border.GestureRecognizers>
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Esim. Ilmanvaihtokone"
+                           BackgroundColor="{StaticResource HomeHubCardBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                            <VerticalStackLayout Spacing="4">
+                    <Label Text="Edellinen huolto"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                                <Label Text="{Binding Title}"
-                                       FontAttributes="Bold"
-                                       TextColor="Black" />
+                    <DatePicker x:Name="LastMaintenancePicker"
+                                Format="dd.MM.yyyy"
+                                BackgroundColor="{StaticResource HomeHubCardBackground}"
+                                TextColor="{StaticResource HomeHubText}"
+                                DateSelected="LastMaintenancePickerChanged" />
 
-                                <Label Text="{Binding FileName}"
-                                       FontSize="13"
-                                       TextColor="Gray" />
+                    <Label Text="Huoltoväli"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                            </VerticalStackLayout>
+                    <Picker x:Name="IntervalPicker"
+                            Title="Valitse huoltoväli (valinnainen)"
+                            BackgroundColor="{StaticResource HomeHubCardBackground}"
+                            TextColor="{StaticResource HomeHubText}"
+                            SelectedIndexChanged="IntervalChanged">
 
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                        <Picker.Items>
+                            <x:String>3 kk</x:String>
+                            <x:String>6 kk</x:String>
+                            <x:String>12 kk</x:String>
+                            <x:String>2 v</x:String>
+                            <x:String>3 v</x:String>
+                            <x:String>4 v</x:String>
+                        </Picker.Items>
 
-            <Button Text="+ Lisää asiakirja"
-                            Clicked="AddDocument_Clicked"
-                            Margin="0,10,0,15" />
+                    </Picker>
 
+                    <Label Text="Seuraava huolto"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <DatePicker x:Name="NextMaintenancePicker"
+                                Format="dd.MM.yyyy"
+                                BackgroundColor="{StaticResource HomeHubCardBackground}"
+                                TextColor="{StaticResource HomeHubText}"
+                                DateSelected="NextMaintenancePickerChanged" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Muistutus ja muistiinpanot -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <HorizontalStackLayout Spacing="10"
+                                           VerticalOptions="Center">
+
+                        <CheckBox x:Name="ShowReminderCheckBox"
+                                  Color="{StaticResource HomeHubPrimary}"
+                                  VerticalOptions="Center" />
+
+                        <Label Text="Näytä muistutus etusivulla"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource HomeHubText}"
+                               VerticalOptions="Center"
+                               VerticalTextAlignment="Center" />
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Muistiinpanot"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Editor x:Name="NotesEditor"
+                            Placeholder="Lisätietoja huollosta"
+                            AutoSize="TextChanges"
+                            HeightRequest="100"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Huollon asiakirjat -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Huollon asiakirjat"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}" />
+
+                    <CollectionView x:Name="DocumentsCollectionView"
+                                    SelectionMode="None"
+                                    HeightRequest="180">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Tähän huoltoon ei ole vielä liitetty asiakirjoja."
+                                   TextColor="{StaticResource HomeHubText}"
+                                   Margin="0,10,0,0" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
+                                        Stroke="{StaticResource MaintenanceCardBorder}"
+                                        StrokeThickness="1"
+                                        Padding="12"
+                                        Margin="0,0,0,8"
+                                        StrokeShape="RoundRectangle 10">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                                Tapped="Document_Tapped"
+                                                CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="{Binding Title}"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource HomeHubPrimary}" />
+
+                                        <Label Text="{Binding FileName}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource HomeHubText}" />
+
+                                    </VerticalStackLayout>
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Text="+ Lisää asiakirja"
+                            Style="{StaticResource HomeHubPrimaryButton}"
+                            Clicked="AddDocument_Clicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Toimintopainikkeet -->
             <Button Text="Tallenna muutokset"
+                    Style="{StaticResource HomeHubPrimaryButton}"
                     Clicked="Save_Clicked"
-                    Margin="0,20,0,0" />
+                    Margin="0,8,0,0" />
 
             <Button Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
                     Clicked="Cancel_Clicked" />
+
+            <Button Text="Poista huolto"
+                    Style="{StaticResource HomeHubDeleteButton}"
+                    SemanticProperties.Description="Poista huolto"
+                    Command="{Binding Source={x:Reference DetailsRoot},
+                          Path=BindingContext.DeleteMaintenanceCommand}"
+                    CommandParameter="{Binding Source={x:Reference DetailsRoot},
+                                   Path=BindingContext.SelectedMaintenance}" />
 
         </VerticalStackLayout>
     </ScrollView>
 
 </ContentPage>
+

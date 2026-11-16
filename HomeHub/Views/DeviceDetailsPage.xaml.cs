@@ -53,8 +53,12 @@ public partial class DeviceDetailsPage : ContentPage
             // Ladataan laitteeseen liittyv‰t asiakirjat
             var documents = await _db.GetDocumentsForItemAsync("Device",_item.Id);
 
-            DocumentsCollectionView.ItemsSource = documents
-                .OrderByDescending(d => d.AddedDate).ToList();
+            DocumentsCollectionView.ItemsSource = documents;
+
+            bool hasDocuments = documents.Count > 0;
+
+            NoDocumentsLabel.IsVisible = !hasDocuments;
+            DocumentsCollectionView.IsVisible = hasDocuments;
 
 
             // T‰ytet‰‰n lomake tallennetuilla tiedoilla
@@ -285,11 +289,20 @@ public partial class DeviceDetailsPage : ContentPage
     // Kun k‰ytt‰j‰ klikkaa asiakirjaa, avataan sen tietosivu
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is Border border &&
-            border.BindingContext is DocumentItem document)
+        if (e.Parameter is not DocumentItem document)
+            return;
+
+        try
         {
             await Shell.Current.GoToAsync(
                 $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Asiakirjan tietosivun avaaminen ep‰onnistui: {ex.Message}",
+                "OK");
         }
     }
 

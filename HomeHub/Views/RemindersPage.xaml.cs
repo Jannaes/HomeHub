@@ -87,13 +87,16 @@ public partial class RemindersPage : ContentPage
         }
     }
 
+
     // Avataan muistutukseen liittyvän kohteen tiedot
     private async void Reminder_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is Border border &&
-            border.BindingContext is ReminderItem item)
+        if (e.Parameter is not ReminderItem item)
+            return;
+
+        try
         {
-            // Navigoidaan oikealle sivulle muistutuksen tyypin mukaan
+            // Navigoidaan oikealle tietosivulle muistutuksen tyypin mukaan
             if (item.ItemType == "Maintenance")
             {
                 await Shell.Current.GoToAsync(
@@ -110,5 +113,13 @@ public partial class RemindersPage : ContentPage
                     $"{nameof(DeviceDetailsPage)}?itemId={item.ItemId}");
             }
         }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Muistutuksen tietosivun avaaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 }

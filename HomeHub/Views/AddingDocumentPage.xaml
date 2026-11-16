@@ -2,67 +2,133 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.AddingDocumentPage">
+             x:Class="HomeHub.AddingDocumentPage"
+             Title="Uusi asiakirja"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
-                             Spacing="15">
+                             Spacing="16">
 
+            <!-- Sivun otsikko -->
             <Label Text="Uusi asiakirja"
                    FontSize="26"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource HomeHubPrimary}"
+                   Margin="0,0,0,4" />
 
-            <Label Text="Asiakirjan nimi"
-                   FontAttributes="Bold" />
+            <!-- Asiakirjan perustiedot -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Entry x:Name="TitleEntry"
-                   Placeholder="Esim. Käyttöohje" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Kuvaus"
-                   FontAttributes="Bold" />
+                    <Label Text="Asiakirjan nimi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Editor x:Name="DescriptionEditor"
-                    Placeholder="Lisätietoja asiakirjasta"
-                    AutoSize="TextChanges"
-                    HeightRequest="50" />
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Esim. Käyttöohje"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Liitä kohteeseen (valinnainen)"
-                   FontAttributes="Bold" />
+                    <Label Text="Kuvaus"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Picker x:Name="RelatedTypePicker"
-                    Title="Valitse kohteen tyyppi"
-                    SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged">
+                    <Editor x:Name="DescriptionEditor"
+                            Placeholder="Lisätietoja asiakirjasta"
+                            AutoSize="TextChanges"
+                            HeightRequest="80"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
 
-                <Picker.Items>
-                    <x:String>Ei liitettyä kohdetta</x:String>
-                    <x:String>Laite</x:String>
-                    <x:String>Remontti</x:String>
-                    <x:String>Huolto</x:String>
-                </Picker.Items>
+                </VerticalStackLayout>
+            </Border>
 
-            </Picker>
+            <!-- Asiakirjan liittäminen kohteeseen -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Picker x:Name="RelatedItemPicker"
-                    Title="Valitse kohde"
-                    ItemDisplayBinding="{Binding Name}"
-                    IsVisible="False" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Tiedosto"
-                   FontAttributes="Bold" />
+                    <Label Text="Liitä kohteeseen (valinnainen)"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Button Text="Valitse tiedosto (PDF, JPG tai PNG)"
-                    Clicked="SelectFile_Clicked" />
+                    <Picker x:Name="RelatedTypePicker"
+                            Title="Valitse kohteen tyyppi"
+                            SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}">
 
-            <Label x:Name="SelectedFileLabel"
-                   Text="Ei valittua tiedostoa"
-                   FontSize="13"
-                   TextColor="Gray" />
+                        <Picker.Items>
+                            <x:String>Ei liitettyä kohdetta</x:String>
+                            <x:String>Laite</x:String>
+                            <x:String>Remontti</x:String>
+                            <x:String>Huolto</x:String>
+                        </Picker.Items>
 
+                    </Picker>
+
+                    <Picker x:Name="RelatedItemPicker"
+                            Title="Valitse kohde"
+                            ItemDisplayBinding="{Binding Name}"
+                            IsVisible="False"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tiedoston valinta -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Tiedosto"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Button Text="Valitse tiedosto (PDF, JPG, PNG tai Word)"
+                            BackgroundColor="{StaticResource HomeHubCardBackground}"
+                            TextColor="{StaticResource HomeHubPrimary}"
+                            BorderColor="{StaticResource HomeHubPrimary}"
+                            BorderWidth="1"
+                            CornerRadius="12"
+                            Clicked="SelectFile_Clicked" />
+
+                    <Label x:Name="SelectedFileLabel"
+                           Text="Ei valittua tiedostoa"
+                           FontSize="13"
+                           TextColor="{StaticResource HomeHubText}"
+                           LineBreakMode="WordWrap" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Toimintopainikkeet -->
             <Button Text="Tallenna asiakirja"
+                    Style="{StaticResource HomeHubPrimaryButton}"
                     Clicked="Save_Clicked"
-                    Margin="0,20,0,0" />
+                    Margin="0,8,0,0" />
 
             <Button Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
                     Clicked="Cancel_Clicked" />
 
         </VerticalStackLayout>

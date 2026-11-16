@@ -2,65 +2,139 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.AddingRenovationPage">
+             x:Class="HomeHub.AddingRenovationPage"
+             Title="Uusi remontti"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20"
+                             Spacing="16">
 
+            <!-- Sivun otsikko -->
             <Label Text="Uusi remontti"
                    FontSize="26"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource HomeHubPrimary}"
+                   Margin="0,0,0,4" />
 
-            <Label Text="Remontin nimi" />
+            <!-- Remontin perustiedot -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Entry x:Name="TitleEntry"
-                   Placeholder="Esim. Keittiöremontti" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Kuvaus" />
-
-            <Editor x:Name="DescriptionEditor"
-                    Placeholder="Mitä remontoitiin?"
-                    AutoSize="TextChanges"
-                    HeightRequest="120" />
-
-            <Label Text="Valmistumispäivä" />
-
-            <DatePicker x:Name="CompletionDatePicker"
-                        Format="dd.MM.yyyy" />
-
-
-            <Label Text="Kustannukset (€)" />
-
-            <Entry x:Name="CostEntry"
-                   Placeholder="Esim. 1500,50"
-                   Keyboard="Numeric" />
-
-            <VerticalStackLayout Spacing="10">
-
-                <HorizontalStackLayout Spacing="10"
-                           VerticalOptions="Center">
-
-                    <CheckBox x:Name="ShowReminderCheckBox"
-                              VerticalOptions="Center" />
-
-                    <Label Text="Näytä muistutus etusivulla"
+                    <Label Text="Remontin nimi"
                            FontAttributes="Bold"
-                           VerticalOptions="Center"
-                           VerticalTextAlignment="Center" />
+                           TextColor="{StaticResource HomeHubText}" />
 
-                </HorizontalStackLayout>
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Esim. Keittiöremontti"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                <Label Text="Muistutuspäivä"
-                       FontAttributes="Bold" />
+                    <Label Text="Kuvaus"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-                <DatePicker x:Name="ReminderDatePicker"
-                            Format="dd.MM.yyyy" />
+                    <Editor x:Name="DescriptionEditor"
+                            Placeholder="Mitä remontoitiin?"
+                            AutoSize="TextChanges"
+                            HeightRequest="120"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
 
-            </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
 
+            <!-- Valmistuminen ja kustannukset -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Valmistumispäivä"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <DatePicker x:Name="CompletionDatePicker"
+                                Format="dd.MM.yyyy"
+                                BackgroundColor="{StaticResource HomeHubBackground}"
+                                TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Kustannukset (€)"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="CostEntry"
+                           Placeholder="Esim. 1500,50"
+                           Keyboard="Numeric"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Muistutus -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Muistutus"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}" />
+
+                    <HorizontalStackLayout Spacing="10"
+                                           VerticalOptions="Center">
+
+                        <CheckBox x:Name="ShowReminderCheckBox"
+                                  Color="{StaticResource HomeHubPrimary}"
+                                  VerticalOptions="Center" />
+
+                        <Label Text="Näytä muistutus etusivulla"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource HomeHubText}"
+                               VerticalOptions="Center"
+                               VerticalTextAlignment="Center" />
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Muistutuspäivä"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <DatePicker x:Name="ReminderDatePicker"
+                                Format="dd.MM.yyyy"
+                                BackgroundColor="{StaticResource HomeHubBackground}"
+                                TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Toimintopainikkeet -->
             <Button Text="Tallenna remontti"
+                    Style="{StaticResource HomeHubPrimaryButton}"
                     Clicked="SaveRenovation_Clicked"
-                    Margin="0,20,0,0" />
+                    Margin="0,8,0,0" />
+
+            <Button x:Name="BackBtn"
+                    Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
+                    Clicked="BackBtn_Clicked" />
 
         </VerticalStackLayout>
     </ScrollView>

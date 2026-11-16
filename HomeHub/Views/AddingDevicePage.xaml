@@ -2,93 +2,157 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.AddingDevicePage">
+             x:Class="HomeHub.AddingDevicePage"
+             Title="Uusi laite"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
-                             Spacing="15">
-
-            <Label Text="Uusi laite"
-                   FontSize="26"
-                   FontAttributes="Bold" />
-
-            <Label Text="Laitteen nimi"
-                   FontAttributes="Bold" />
-
-            <Entry x:Name="NameEntry"
-                   Placeholder="Esim. Pesukone" />
-
-            <Label Text="Merkki"
-                   FontAttributes="Bold" />
-
-            <Entry x:Name="BrandEntry"
-                   Placeholder="Esim. Bosch" />
-
-            <Label Text="Malli"
-                   FontAttributes="Bold" />
-
-            <Entry x:Name="ModelEntry"
-                   Placeholder="Esim. Serie 6" />
-
-            <Label Text="Ostopäivä"
-                   FontAttributes="Bold" />
-
-            <DatePicker x:Name="PurchaseDatePicker"
-                        Format="dd.MM.yyyy" 
-                        DateSelected="PurchaseDateChanged" />
-
-            <Label Text="Takuun pituus"
-                   FontAttributes="Bold" />
-
-            <Picker x:Name="WarrantyIntervalPicker"
-                    Title="Valitse takuun pituus (valinnainen)"
-                    SelectedIndexChanged="WarrantyIntervalChanged">
-
-                <Picker.Items>
-                    <x:String>6 kk</x:String>
-                    <x:String>1 vuosi</x:String>
-                    <x:String>2 vuotta</x:String>
-                    <x:String>3 vuotta</x:String>
-                    <x:String>5 vuotta</x:String>
-                    <x:String>10 vuotta</x:String>
-                </Picker.Items>
-
-            </Picker>
-
-            <Label Text="Takuun päättymispäivä"
-                   FontAttributes="Bold" />
-
-            <DatePicker x:Name="WarrantyEndDatePicker"
-                        Format="dd.MM.yyyy" 
-                        DateSelected="WarrantyEndDateChanged" />
-
-            <Label Text="Muistiinpanot"
-                   FontAttributes="Bold" />
-
-            <Editor x:Name="NotesEditor"
-                    Placeholder="Esim. sarjanumero tai muita lisätietoja"
-                    AutoSize="TextChanges"
-                    HeightRequest="120" />
-
-            <HorizontalStackLayout Spacing="10"
-                                   VerticalOptions="Center">
-
-                <CheckBox x:Name="ShowReminderCheckBox"
-                          VerticalOptions="Center" />
-
-                <Label Text="Näytä muistutus etusivulla"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
-                       VerticalTextAlignment="Center" />
-
-            </HorizontalStackLayout>
+                             Spacing="16">
 
 
+            <!-- Laitteen perustiedot -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Laitteen nimi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Esim. Pesukone"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Merkki"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="BrandEntry"
+                           Placeholder="Esim. Bosch"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Malli"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Entry x:Name="ModelEntry"
+                           Placeholder="Esim. Serie 6"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ostopäivä ja takuu -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Ostopäivä"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <DatePicker x:Name="PurchaseDatePicker"
+                                Format="dd.MM.yyyy"
+                                DateSelected="PurchaseDateChanged"
+                                BackgroundColor="{StaticResource HomeHubBackground}"
+                                TextColor="{StaticResource HomeHubText}" />
+
+                    <Label Text="Takuun pituus"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Picker x:Name="WarrantyIntervalPicker"
+                            Title="Valitse takuun pituus (valinnainen)"
+                            SelectedIndexChanged="WarrantyIntervalChanged"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}">
+
+                        <Picker.Items>
+                            <x:String>6 kk</x:String>
+                            <x:String>1 vuosi</x:String>
+                            <x:String>2 vuotta</x:String>
+                            <x:String>3 vuotta</x:String>
+                            <x:String>5 vuotta</x:String>
+                            <x:String>10 vuotta</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <Label Text="Takuun päättymispäivä"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <DatePicker x:Name="WarrantyEndDatePicker"
+                                Format="dd.MM.yyyy"
+                                DateSelected="WarrantyEndDateChanged"
+                                BackgroundColor="{StaticResource HomeHubBackground}"
+                                TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Muistiinpanot ja muistutus -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Muistiinpanot"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Editor x:Name="NotesEditor"
+                            Placeholder="Esim. sarjanumero tai muita lisätietoja"
+                            AutoSize="TextChanges"
+                            HeightRequest="120"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
+
+                    <HorizontalStackLayout Spacing="10"
+                                           VerticalOptions="Center">
+
+                        <CheckBox x:Name="ShowReminderCheckBox"
+                                  Color="{StaticResource HomeHubPrimary}"
+                                  VerticalOptions="Center" />
+
+                        <Label Text="Näytä muistutus etusivulla"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource HomeHubText}"
+                               VerticalOptions="Center"
+                               VerticalTextAlignment="Center" />
+
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Toimintopainikkeet -->
             <Button Text="Tallenna laite"
+                    Style="{StaticResource HomeHubPrimaryButton}"
                     Clicked="Save_Clicked"
-                    Margin="0,20,0,0" />
+                    Margin="0,8,0,0" />
 
             <Button Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
                     Clicked="Cancel_Clicked" />
 
         </VerticalStackLayout>

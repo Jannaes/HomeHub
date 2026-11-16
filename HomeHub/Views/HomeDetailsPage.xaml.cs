@@ -1,4 +1,3 @@
-
 using System.Globalization;
 using HomeHub.Models;
 using HomeHub.Services;
@@ -8,12 +7,15 @@ namespace HomeHub;
 public partial class HomeDetailsPage : ContentPage
 {
     private readonly DatabaseService _db;
+
+    private readonly DialogService _dialogService;
     private HomeItem? _home;
 
-    public HomeDetailsPage(DatabaseService db)
+    public HomeDetailsPage(DatabaseService db, DialogService dialogService)
     {
         InitializeComponent();
         _db = db;
+        _dialogService = dialogService;
     }
 
     // Ladataan kodin tiedot sivun avautuessa
@@ -161,5 +163,53 @@ public partial class HomeDetailsPage : ContentPage
                 $"Kodin tietojen tallentaminen epäonnistui: {ex.Message}",
                 "OK");
         }
+
+        // Palataan edelliselle sivulle
+        await Shell.Current.GoToAsync("..");
+
+    }
+
+    // Poistetaan kodin tiedot
+    private async void Delete_Clicked(object sender, EventArgs e)
+    {
+        if (_home == null)
+        {
+            await DisplayAlertAsync(
+                "Ei poistettavia tietoja",
+                "Kodin tietoja ei ole vielä tallennettu.",
+                "OK");
+            return;
+        }
+
+        bool confirmed =
+            await _dialogService.ConfirmDeleteHomeAsync();
+
+        if (!confirmed)
+            return;
+
+        try
+        {
+            // Poistetaan vain kodin perustiedot.
+            await _db.DeleteHomeItemAsync(_home);
+
+            _home = null;
+
+            // Palataan edelliselle sivulle.
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Kodin tietojen poistaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
+    }
+
+
+    // Peruuta muutokset ja palaa edelliselle sivulle
+    private async void Cancel_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }

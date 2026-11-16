@@ -2,71 +2,137 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HomeHub.DocumentDetailsPage">
+             x:Class="HomeHub.DocumentDetailsPage"
+             Title="Asiakirjan tiedot"
+             BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
-                             Spacing="15">
+                             Spacing="16">
 
+            <!-- Sivun otsikko -->
             <Label Text="Asiakirjan tiedot"
                    FontSize="26"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource HomeHubPrimary}"
+                   Margin="0,0,0,4" />
 
-            <Label Text="Asiakirjan nimi"
-                   FontAttributes="Bold" />
+            <!-- Asiakirjan perustiedot -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Entry x:Name="TitleEntry"
-                   Placeholder="Asiakirjan nimi" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Kuvaus"
-                   FontAttributes="Bold" />
+                    <Label Text="Asiakirjan nimi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Editor x:Name="DescriptionEditor"
-                    AutoSize="TextChanges"
-                    HeightRequest="50" />
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Asiakirjan nimi"
+                           BackgroundColor="{StaticResource HomeHubBackground}"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label Text="Liitetty kohteeseen"
-                   FontAttributes="Bold" />
+                    <Label Text="Kuvaus"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Picker x:Name="RelatedTypePicker"
-                    Title="Valitse kohteen tyyppi"
-                    SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged">
+                    <Editor x:Name="DescriptionEditor"
+                            AutoSize="TextChanges"
+                            HeightRequest="80"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
 
-                <Picker.Items>
-                    <x:String>Ei liitettyä kohdetta</x:String>
-                    <x:String>Laite</x:String>
-                    <x:String>Remontti</x:String>
-                    <x:String>Huolto</x:String>
-                </Picker.Items>
+                </VerticalStackLayout>
+            </Border>
 
-            </Picker>
+            <!-- Asiakirjaan liitetty kohde -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
 
-            <Picker x:Name="RelatedItemPicker"
-        Title="Valitse kohde"
-        ItemDisplayBinding="{Binding Name}"
-        IsVisible="False" />
+                <VerticalStackLayout Spacing="12">
 
-            <Label Text="Tiedoston nimi"
-                   FontAttributes="Bold" />
+                    <Label Text="Liitetty kohteeseen"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
 
-            <Label x:Name="FileNameLabel"
-                   TextColor="Gray" />
+                    <Picker x:Name="RelatedTypePicker"
+                            Title="Valitse kohteen tyyppi"
+                            SelectedIndexChanged="RelatedTypePicker_SelectedIndexChanged"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}">
 
+                        <Picker.Items>
+                            <x:String>Ei liitettyä kohdetta</x:String>
+                            <x:String>Laite</x:String>
+                            <x:String>Remontti</x:String>
+                            <x:String>Huolto</x:String>
+                        </Picker.Items>
 
-            <Button Text="Avaa tiedosto"
-                    Clicked="OpenFile_Clicked" />
+                    </Picker>
 
+                    <Picker x:Name="RelatedItemPicker"
+                            Title="Valitse kohde"
+                            ItemDisplayBinding="{Binding Name}"
+                            IsVisible="False"
+                            BackgroundColor="{StaticResource HomeHubBackground}"
+                            TextColor="{StaticResource HomeHubText}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tiedoston tiedot ja avaaminen -->
+            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    Stroke="{StaticResource HomeHubBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Tiedosto"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}" />
+
+                    <Label Text="Tiedoston nimi"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubText}" />
+
+                    <Label x:Name="FileNameLabel"
+                           FontSize="14"
+                           TextColor="{StaticResource HomeHubText}"
+                           LineBreakMode="WordWrap" />
+
+                    <Button Text="Avaa tiedosto"
+                            Style="{StaticResource HomeHubPrimaryButton}"
+                            Clicked="OpenFile_Clicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Toimintopainikkeet -->
             <Button Text="Tallenna muutokset"
+                    Style="{StaticResource HomeHubPrimaryButton}"
                     Clicked="Save_Clicked"
-                    Margin="0,20,0,0" />
-
-            <Button Text="Poista asiakirja"
-                    Clicked="Delete_Clicked"
-                    BackgroundColor="DarkRed"
-                    TextColor="White" />
+                    Margin="0,8,0,0" />
 
             <Button Text="Peruuta"
+                    BackgroundColor="{StaticResource HomeHubCardBackground}"
+                    TextColor="{StaticResource HomeHubPrimary}"
+                    BorderColor="{StaticResource HomeHubPrimary}"
+                    BorderWidth="1"
+                    CornerRadius="12"
                     Clicked="Cancel_Clicked" />
+
+            <Button Text="Poista asiakirja"
+                    Style="{StaticResource HomeHubDeleteButton}"
+                    Clicked="Delete_Clicked" />
 
         </VerticalStackLayout>
     </ScrollView>

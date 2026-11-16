@@ -35,17 +35,32 @@ public partial class DocumentPage : ContentPage
 
 
     // Asiakirjan tietosivun avaaminen
+
     private async void Document_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is not Border border ||
-            border.BindingContext is not DocumentItem document)
+        if (e.Parameter is not DocumentItem document)
         {
+            System.Diagnostics.Debug.WriteLine(
+                "Document_Tapped: Asiakirjan tietoja ei saatu.");
             return;
         }
 
-        await Shell.Current.GoToAsync(
-            $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
+        System.Diagnostics.Debug.WriteLine(
+            $"Document_Tapped: Avataan asiakirja {document.Id}");
 
+        try
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(DocumentDetailsPage)}?itemId={document.Id}");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Asiakirjan tietosivun avaaminen epäonnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 
 }

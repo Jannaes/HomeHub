@@ -132,12 +132,12 @@
         </Setter>
     </Style>
 
-    <Style TargetType="Frame">
+    <!--<Style TargetType="Frame">
         <Setter Property="HasShadow" Value="False" />
         <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}" />
-    </Style>
+    </Style>-->
 
     <Style TargetType="ImageButton">
         <Setter Property="Opacity" Value="1" />
@@ -198,10 +198,6 @@
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
-    <Style TargetType="ListView">
-        <Setter Property="SeparatorColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}" />
-        <Setter Property="RefreshControlColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray200}}" />
-    </Style>
 
     <Style TargetType="Picker">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
@@ -422,6 +418,94 @@
         <Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Magenta}, Dark={StaticResource White}}" />
         <Setter Property="UnselectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
+    </Style>
+
+    <!-- HomeHubin ensisijainen painike -->
+    <Style x:Key="HomeHubPrimaryButton"
+       TargetType="Button">
+
+        <Setter Property="BackgroundColor"
+            Value="{StaticResource HomeHubPrimary}" />
+
+        <Setter Property="TextColor"
+            Value="{StaticResource White}" />
+
+        <Setter Property="CornerRadius"
+            Value="8" />
+
+        <Setter Property="FontSize"
+            Value="14" />
+
+        <Setter Property="Padding"
+            Value="14,10" />
+
+        <Setter Property="MinimumHeightRequest"
+            Value="44" />
+
+    </Style>
+
+
+    <!-- HomeHubin poista-painike -->
+    <Style x:Key="HomeHubDeleteButton"
+       TargetType="Button">
+
+        <Setter Property="BackgroundColor"
+            Value="{StaticResource HomeHubDanger}" />
+
+        <Setter Property="TextColor"
+            Value="White" />
+
+        <Setter Property="FontAttributes"
+            Value="Bold" />
+
+        <Setter Property="FontSize"
+            Value="16" />
+
+        <Setter Property="CornerRadius"
+            Value="12" />
+
+        <Setter Property="HeightRequest"
+            Value="50" />
+
+        <Setter Property="Padding"
+            Value="16,10" />
+
+    </Style>
+
+    <!-- HomeHubin yhteinen korttityyli -->
+    <Style x:Key="HomeHubCard"
+       TargetType="Border">
+
+        <Setter Property="BackgroundColor"
+            Value="{StaticResource HomeHubCardBackground}" />
+
+        <Setter Property="Stroke"
+            Value="{StaticResource HomeHubBorder}" />
+
+        <Setter Property="StrokeThickness"
+            Value="1" />
+
+        <Setter Property="StrokeShape"
+            Value="RoundRectangle 12" />
+
+        <Setter Property="Padding"
+            Value="16" />
+
+    </Style>
+
+    <!-- HomeHubin korttien otsikkotyyli -->
+    <Style x:Key="HomeHubSectionTitle"
+       TargetType="Label">
+
+        <Setter Property="TextColor"
+            Value="{StaticResource HomeHubPrimary}" />
+
+        <Setter Property="FontSize"
+            Value="18" />
+
+        <Setter Property="FontAttributes"
+            Value="Bold" />
+
     </Style>
 
 </ResourceDictionary>

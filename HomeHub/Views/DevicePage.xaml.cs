@@ -17,13 +17,12 @@ public partial class DevicePage : ContentPage
         BindingContext = _viewModel;
     }
 
-    // Ladataan remontit, kun sivu tulee n‰kyviin
+    // Ladataan laitteet, kun sivu tulee n‰kyviin
     protected override async void OnAppearing()
     {
         base.OnAppearing();
 
             await _viewModel.LoadDevicesAsync();
-
     }
 
     // Nappi, joka vie uuden laitteen lis‰‰miseen
@@ -36,17 +35,31 @@ public partial class DevicePage : ContentPage
 
 
     // Laitteen valinta vie laitteen yksityiskohtiin korttia klikkaamalla
-    private async void Device_Tapped(
-    object sender,
-    TappedEventArgs e)
+
+    private async void Device_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is not Border border)
+        if (e.Parameter is not DeviceItem device)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Device_Tapped: Laitteen tietoja ei saatu.");
             return;
+        }
 
-        if (border.BindingContext is not DeviceItem item)
-            return;
+        System.Diagnostics.Debug.WriteLine(
+            $"Device_Tapped: Avataan laite {device.Id}");
 
-        await Shell.Current.GoToAsync(
-            $"{nameof(DeviceDetailsPage)}?itemId={item.Id}");
+        try
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(DeviceDetailsPage)}?itemId={device.Id}");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Virhe",
+                $"Laitteen tietosivun avaaminen ep‰onnistui: {ex.Message}",
+                "OK");
+        }
     }
+
 }
