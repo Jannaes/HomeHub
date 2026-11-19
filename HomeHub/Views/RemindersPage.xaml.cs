@@ -121,5 +121,4 @@ public partial class RemindersPage : ContentPage
                 "OK");
         }
     }
-
 }

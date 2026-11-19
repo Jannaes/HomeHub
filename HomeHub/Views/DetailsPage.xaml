@@ -18,8 +18,8 @@
                    Margin="0,0,0,4" />
 
             <!-- Huollon perustiedot -->
-            <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
-                    Stroke="{StaticResource MaintenanceCardBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
@@ -80,8 +80,8 @@
             </Border>
 
             <!-- Muistutus ja muistiinpanot -->
-            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
-                    Stroke="{StaticResource HomeHubBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
@@ -118,8 +118,8 @@
             </Border>
 
             <!-- Huollon asiakirjat -->
-            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
-                    Stroke="{StaticResource HomeHubBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
@@ -144,8 +144,8 @@
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
 
-                                <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
-                                        Stroke="{StaticResource MaintenanceCardBorder}"
+                                <Border BackgroundColor="{StaticResource HomeHubBackground}"
+                                        Stroke="{StaticResource HomeHubBorder}"
                                         StrokeThickness="1"
                                         Padding="12"
                                         Margin="0,0,0,8"

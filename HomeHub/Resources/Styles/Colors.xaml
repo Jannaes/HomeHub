@@ -50,7 +50,7 @@
     <Color x:Key="HomeHubBackground">#F6F7F8</Color>
     <Color x:Key="HomeHubCardBackground">#FFFFFF</Color>
     <Color x:Key="HomeHubText">#1E293B</Color>
-    <Color x:Key="HomeHubBorder">#DDE3E8</Color>
+    <Color x:Key="HomeHubBorder">#C5D0D8</Color>
     <Color x:Key="HomeHubDanger">#8B1E2D</Color>
 
     
@@ -76,7 +76,11 @@
     <Color x:Key="HomeCardBackground">#E8F0EC</Color>
     <Color x:Key="HomeCardBorder">#B5CEC0</Color>
 
-    
+    <!-- Tietosivujen perustietokortit -->
+    <Color x:Key="HomeHubDetailsBackground">#E5F1F3</Color>
+    <Color x:Key="HomeHubDetailsBorder">#9FC6CD</Color>
+
+
     <!-- Muistutuskortin värit -->
     <Color x:Key="ReminderCardBackground">#FFF4DD</Color>
     <Color x:Key="ReminderCardBorder">#D4A017</Color>

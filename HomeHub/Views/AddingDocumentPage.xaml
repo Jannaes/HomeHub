@@ -3,12 +3,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.AddingDocumentPage"
-             Title="Uusi asiakirja"
              BackgroundColor="{StaticResource HomeHubBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20"
                              Spacing="16">
+            
 
             <!-- Sivun otsikko -->
             <Label Text="Uusi asiakirja"
@@ -17,9 +17,10 @@
                    TextColor="{StaticResource HomeHubPrimary}"
                    Margin="0,0,0,4" />
 
+
             <!-- Asiakirjan perustiedot -->
-            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
-                    Stroke="{StaticResource HomeHubBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
@@ -42,7 +43,7 @@
                     <Editor x:Name="DescriptionEditor"
                             Placeholder="Lisätietoja asiakirjasta"
                             AutoSize="TextChanges"
-                            HeightRequest="80"
+                            HeightRequest="60"
                             BackgroundColor="{StaticResource HomeHubBackground}"
                             TextColor="{StaticResource HomeHubText}" />
 
@@ -50,8 +51,8 @@
             </Border>
 
             <!-- Asiakirjan liittäminen kohteeseen -->
-            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
-                    Stroke="{StaticResource HomeHubBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">
@@ -88,8 +89,8 @@
             </Border>
 
             <!-- Tiedoston valinta -->
-            <Border BackgroundColor="{StaticResource HomeHubCardBackground}"
-                    Stroke="{StaticResource HomeHubBorder}"
+            <Border BackgroundColor="{StaticResource HomeHubDetailsBackground}"
+                    Stroke="{StaticResource HomeHubDetailsBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="16">

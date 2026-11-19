@@ -3,23 +3,31 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HomeHub.MaintenancePage"
-             x:Name="MaintenanceRoot"
-             Title="Huollot"
              BackgroundColor="{StaticResource HomeHubBackground}">
 
+
     <Grid Padding="20"
-          RowDefinitions="Auto,*"
-          RowSpacing="15">
+      RowDefinitions="Auto,Auto,*"
+      RowSpacing="16">
+
+
+        <!-- Sivun otsikko -->
+        <Label Grid.Row="0"
+           Text="Huollot"
+           FontSize="26"
+           FontAttributes="Bold"
+           TextColor="{StaticResource HomeHubPrimary}" />
+
 
         <!-- Lisää uusi huolto -->
-        <Button Grid.Row="0"
+        <Button Grid.Row="1"
                 x:Name="addItemBtn"
                 Text="+ Lisää huolto"
                 Style="{StaticResource HomeHubPrimaryButton}"
                 Clicked="addItemBtn_Clicked" />
 
         <!-- Huoltojen lista -->
-        <CollectionView Grid.Row="1"
+        <CollectionView Grid.Row="2"
                         x:Name="maintenanceList"
                         ItemsSource="{Binding MaintenanceItems}"
                         SelectionMode="None">
@@ -39,12 +47,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <Border BackgroundColor="{StaticResource MaintenanceCardBackground}"
-                            Stroke="{StaticResource MaintenanceCardBorder}"
-                            StrokeThickness="1"
-                            Padding="16"
-                            Margin="0,0,0,10"
-                            StrokeShape="RoundRectangle 12">
+                    <Border Style="{StaticResource HomeHubCard}">
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer
