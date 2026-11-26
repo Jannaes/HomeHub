@@ -48,8 +48,7 @@ public static class NotificationHelper
     OperatingSystem.IsAndroidVersionAtLeast(26);
 
     // Luodaan ilmoituskanava, jos laite tukee sitä
-    private static void CreateNotificationChannel(
-    Context context)
+    private static void CreateNotificationChannel(Context context)
     {
         if (!SupportsNotificationChannels())
             return;

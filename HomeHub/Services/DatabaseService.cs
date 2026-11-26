@@ -10,13 +10,54 @@ namespace HomeHub.Services
 {
     public class DatabaseService
     {
-        private readonly SQLiteAsyncConnection _db;
+        // SQLiteAsyncConnection-olio tietokantayhteyttä varten
+        private SQLiteAsyncConnection _db;
 
 
-        public DatabaseService()  // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, RenovationItem jne. jos sitä ei vielä ole olemassa.
+        // Varmistaa, ettei kahta palautustoimintoa voida aloittaa samanaikaisesti (varmuuskopion palautus),
+        // eli eräänlainen lukko, joka estää useamman säikeen pääsyn tiettyyn koodilohkoon samanaikaisesti
+        private readonly SemaphoreSlim _restoreLock = new SemaphoreSlim(1, 1);
+
+        // Kertoo, onko palautustoiminto käynnissä
+        public bool IsRestoreInProgress { get; private set; }
+
+        // Aloittaa palautustoiminnon ja yrittää saada palautuslukon heti. Jos lukko on jo varattu, palautetaan false.
+        public async Task<bool> BeginRestoreAsync()
         {
-            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "app.dbKoti"); // Määritellään tietokantatiedoston polku sovelluksen data-kansioon
-            _db = new SQLiteAsyncConnection(dbPath); // Luodaan SQLite-yhteys tietokantatiedostoon
+            bool lockAcquired = await _restoreLock.WaitAsync(0);
+
+            if (!lockAcquired)
+                return false;
+
+            IsRestoreInProgress = true;
+
+            return true;
+        }
+
+        // Vapauttaa palautustoiminnon varauksen
+        public void EndRestore()
+        {
+            // Varmistaa, onko palautustoiminto käynnissä ennen vapauttamista
+            if (!IsRestoreInProgress)
+                throw new InvalidOperationException(
+                    "Palautustoiminto ei ole käynnissä.");
+
+            IsRestoreInProgress = false;
+            _restoreLock.Release();
+        }
+
+
+        // Tietokantatiedoston sijainti
+        public string DatabasePath { get; }
+
+        // Konstruktori luo yhteyden SQLite-tietokantaan ja luo taulun MaintenanceItem, RenovationItem jne. jos sitä ei vielä ole olemassa.
+        public DatabaseService()  
+        {
+            // Määritellään tietokantatiedoston polku sovelluksen data-kansioon
+            DatabasePath = Path.Combine(FileSystem.AppDataDirectory, "app.dbKoti"); 
+
+            // Luodaan SQLite-yhteys tietokantatiedostoon
+            _db = new SQLiteAsyncConnection(DatabasePath); 
 
             // Luodaan huoltojen taulu
             _db.CreateTableAsync<MaintenanceItem>().Wait();
@@ -279,6 +320,58 @@ namespace HomeHub.Services
         public Task<int> DeleteHomeItemAsync(HomeItem item)
         {
             return _db.DeleteAsync(item);
+        }
+
+
+        // SQLite-tietokannan varmuuskopiointi:
+
+        // Varmuuskopioidaan tietokanta annettuun polkuun
+        public async Task CreateDatabaseBackupAsync(string backupPath)
+        {
+            if (string.IsNullOrWhiteSpace(backupPath))
+                throw new ArgumentException("Varmuuskopion tiedostopolku puuttuu.",
+                    nameof(backupPath));
+
+            // Tarkistetaan SQLite-version tuki
+            var version = await _db.ExecuteScalarAsync<string>("SELECT sqlite_version()");
+
+            if (!Version.TryParse(version, out var sqliteVersion) ||
+                sqliteVersion < new Version(3, 27, 0))
+            {
+                throw new NotSupportedException(
+                    $"SQLite-versio {version} ei tue VACUUM INTO -komentoa.");
+            }
+
+            // VACUUM INTO edellyttää, ettei kohdetiedostoa ole olemassa
+            if (File.Exists(backupPath))
+                throw new IOException(
+                    "Varmuuskopion kohdetiedosto on jo olemassa.");
+
+            // SQLite-merkkijonoliteraalin heittomerkit täytyy suojata
+            string escapedPath = backupPath.Replace("'", "''");
+
+            await _db.ExecuteAsync(
+                $"VACUUM INTO '{escapedPath}'");
+        }
+
+
+        // Suljetaan tietokantayhteys palautusta varten
+        public async Task CloseDatabaseAsync()
+        {
+            await _db.CloseAsync();
+        }
+
+        // Avataan SQLite-yhteys uudelleen
+        public async Task ReopenDatabaseAsync()
+        {
+            _db = new SQLiteAsyncConnection(DatabasePath);
+
+            // Varmistetaan, että tarvittavat taulut ovat olemassa.
+            await _db.CreateTableAsync<MaintenanceItem>();
+            await _db.CreateTableAsync<RenovationItem>();
+            await _db.CreateTableAsync<DeviceItem>();
+            await _db.CreateTableAsync<DocumentItem>();
+            await _db.CreateTableAsync<HomeItem>();
         }
 
 

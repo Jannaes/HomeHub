@@ -12,6 +12,7 @@ public partial class DocumentViewModel : ObservableObject
     // Asiakirjat, jotka näytetään käyttöliittymässä
     public ObservableCollection<DocumentItem> DocumentItems { get; } = new();
 
+    // Konstruktorissa otetaan vastaan DatabaseService-olio ja alustetaan kenttä
     public DocumentViewModel(DatabaseService db)
     {
         _db = db;

@@ -30,10 +30,10 @@
 
             <CollectionView.EmptyView>
                 <VerticalStackLayout Padding="20"
-                                     Spacing="10"
-                                     VerticalOptions="Center">
+                                     Spacing="10">
 
                     <Label Text="Ei vielä tallennettuja asiakirjoja."
+                           HorizontalOptions="Center"
                            HorizontalTextAlignment="Center"
                            TextColor="{StaticResource HomeHubText}" />
 

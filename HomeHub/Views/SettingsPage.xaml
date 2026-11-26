@@ -52,11 +52,33 @@
             <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Tietojen hallinta"
-                           Style="{StaticResource HomeHubSectionTitle}" />
 
-                    <Label Text="Tietojen varmuuskopiointi ja palautus lisätään myöhemmin."
-                           FontSize="14" />
+                    <Label
+                         Text="Varmuuskopiointi"
+                         Style="{StaticResource HomeHubSectionTitle}" />
+
+                    <Label
+                        Text="Tallenna kodin tiedot ja asiakirjat varmuuskopioon. Säilytä varmuuskopio muualla kuin tässä puhelimessa."
+                        TextColor="{StaticResource HomeHubText}"
+                        FontSize="14" />
+
+                    <Button
+                        Text="Luo varmuuskopio"
+                        Style="{StaticResource HomeHubPrimaryButton}"
+                        Clicked="CreateBackup_Clicked" />
+
+                    <Button
+                        Text="Tarkista varmuuskopio"
+                        Style="{StaticResource HomeHubPrimaryButton}"
+                        Clicked="ValidateBackup_Clicked" />
+
+
+                    <Button
+                        Text="Palauta varmuuskopio"
+                        Style="{StaticResource HomeHubPrimaryButton}"
+                        Clicked="RestoreBackup_Clicked" />
+
+
                 </VerticalStackLayout>
             </Border>
 

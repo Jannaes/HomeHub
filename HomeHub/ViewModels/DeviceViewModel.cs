@@ -13,6 +13,7 @@ public partial class DeviceViewModel : ObservableObject
     public ObservableCollection<DeviceItem> DeviceItems { get; }
         = new();
 
+    // Konstruktorissa otetaan vastaan DatabaseService-olio ja alustetaan kenttä
     public DeviceViewModel(DatabaseService db)
     {
         _db = db;

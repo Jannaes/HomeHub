@@ -24,6 +24,7 @@ namespace HomeHub
             // PALVELUT/SERVICES:
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<DialogService>();
+            builder.Services.AddSingleton<BackupService>();
 
             // VIEWMODELIT:
             builder.Services.AddTransient<MaintenanceViewModel>();
