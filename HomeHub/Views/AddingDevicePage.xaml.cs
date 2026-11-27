@@ -91,8 +91,8 @@ public partial class AddingDevicePage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
-    
 
+    // Metodi, joka palauttaa valitun takuuajan kuukausina
     private int GetWarrantyMonths()
     {
         return WarrantyIntervalPicker.SelectedIndex switch
@@ -109,6 +109,7 @@ public partial class AddingDevicePage : ContentPage
 
     private bool _isCalculatingWarranty;
 
+    // Metodi, joka laskee takuun p‰‰ttymisp‰iv‰n ostop‰iv‰n ja valitun takuuajan perusteella
     private void WarrantyIntervalChanged(object sender, EventArgs e)
     {
         int months = GetWarrantyMonths();
@@ -129,6 +130,7 @@ public partial class AddingDevicePage : ContentPage
         }
     }
 
+    // Metodi, joka nollaa takuuajan valinnan, jos k‰ytt‰j‰ muuttaa takuun p‰‰ttymisp‰iv‰‰ manuaalisesti
     private void WarrantyEndDateChanged(object sender, DateChangedEventArgs e)
     {
         if (_isCalculatingWarranty)
@@ -137,7 +139,7 @@ public partial class AddingDevicePage : ContentPage
         WarrantyIntervalPicker.SelectedIndex = -1;
     }
 
-
+    // Metodi, joka laskee takuun p‰‰ttymisp‰iv‰n ostop‰iv‰n perusteella, kun k‰ytt‰j‰ muuttaa ostop‰iv‰‰
     private void PurchaseDateChanged(object sender, DateChangedEventArgs e)
     {
         WarrantyIntervalChanged(sender, EventArgs.Empty);

@@ -61,5 +61,4 @@ public partial class DevicePage : ContentPage
                 "OK");
         }
     }
-
 }

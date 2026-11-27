@@ -266,6 +266,9 @@ namespace HomeHub
             // Palautetaan vanha tietokanta
             databaseEntry.ExtractToFile(databasePath, overwrite: true);
 
+            //// TESTI: Simuloidaan palautuksen keskeytyminen.
+            //throw new IOException("Palautuksen keskeytystesti.");
+
             // Palautetaan vanhat asiakirjat
             if (Directory.Exists(documentsPath))
                 Directory.Delete(documentsPath, recursive: true);
@@ -352,57 +355,3 @@ namespace HomeHub
         }
     }
 }
-
-
-
-
-
-
-
-//using Microsoft.Extensions.DependencyInjection;
-//using System.IO.Compression;
-
-//namespace HomeHub
-//{
-//    public partial class App : Application
-//    {
-//        private readonly IServiceProvider _services;
-
-//        public App(IServiceProvider services)
-//        {
-//            // Ladataan ensin App.xaml:n värit ja tyylit
-//            InitializeComponent();
-
-//            // Tallennetaan palveluntarjoaja myöhempää käyttöä varten
-//            _services = services;
-//        }
-
-//        // Luodaan ikkuna, joka sisältää AppShellin
-//        protected override Window CreateWindow(IActivationState? activationState)
-//        {
-//            // Tarkistetaan, onko palautus odottamassa
-//            string pendingFolder = Path.Combine(FileSystem.AppDataDirectory, "PendingRestore");
-
-//            if (Directory.Exists(pendingFolder))
-//            {
-//                string restoreStartedFile = Path.Combine(pendingFolder, "restore-started.txt");
-
-//                if (File.Exists(restoreStartedFile))
-//                {
-//                    // Palautus on aloitettu aiemmin. Se on voinut keskeytyä.
-//                    System.Diagnostics.Debug.WriteLine("HomeHub: Aiempi palautus on kesken.");
-//                }
-//                else
-//                {
-//                    // Palautus on valmisteltu, mutta tiedostojen vaihtamista ei ole aloitettu.
-//                    System.Diagnostics.Debug.WriteLine("HomeHub: Palautus odottaa käyttöönottoa.");
-//                }
-//            }
-
-//            // Luodaan AppShell vasta resurssien lataamisen jälkeen
-//            var appShell = _services.GetRequiredService<AppShell>();
-
-//            return new Window(appShell);
-//        }
-//    }
-//}

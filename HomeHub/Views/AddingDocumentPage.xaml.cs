@@ -53,7 +53,7 @@ public partial class AddingDocumentPage : ContentPage
             // Ladataan kyseisen tyypin kohteet
             await LoadRelatedItemsAsync();
 
-            // Valitaan juuri se remontti, josta lisäys aloitettiin
+            // Valitaan juuri se kohde, josta käyttäjä tuli sivulle
             if (RelatedItemPicker.ItemsSource is List<RelatedItemOption> items)
             {
                 var selectedItem = items.FirstOrDefault(item => item.Id == relatedId);

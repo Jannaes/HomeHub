@@ -77,10 +77,10 @@ namespace HomeHub.Models
                 if (target == today)
                     return "📅 Huolto tänään";
 
+                // Lasketaan ero nykyhetken ja seuraavan huollon välillä
                 bool isOverdue = target < today;
 
-                var (years, months, days) =
-                    GetDateDifference(today, target);
+                var (years, months, days) = GetDateDifference(today, target);
 
                 string timeText = "";
 
@@ -91,7 +91,7 @@ namespace HomeHub.Models
                     timeText += $"{months} {(months == 1 ? "kuukausi" : "kuukautta")} ";
 
                 if (days > 0)
-                    timeText += $"{days} päivää";
+                    timeText += $"{days} {(days == 1 ? "päivä" : "päivää")}";
 
                 timeText = timeText.Trim();
 
@@ -105,7 +105,8 @@ namespace HomeHub.Models
             }
         }
 
-        [Ignore]
+        // PALAUTETAAN VÄRI, JOKA KERTOO HUOLLON TILAN
+        [Ignore] // tietoa ei tallenneta tietokantaan
         public Color StatusColor
         {
             get

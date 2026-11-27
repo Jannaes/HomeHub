@@ -26,7 +26,7 @@ public class BackupService
     {
         // Luodaan väliaikainen kansio varmuuskopiointia varten
         string workFolder = Path.Combine(FileSystem.CacheDirectory,
-            "HomeHubBackup_" + Guid.NewGuid().ToString("N"));
+                        "HomeHubBackup_" + Guid.NewGuid().ToString("N"));
 
         // Luodaan kansio, jos sitä ei ole olemassa
         Directory.CreateDirectory(workFolder);
@@ -60,10 +60,10 @@ public class BackupService
             // Kirjoitetaan manifest.json-tiedosto
             await File.WriteAllTextAsync(manifestPath, manifestJson);
 
-            // Luodaan ZIP-varmuuskopio
+            // Luodaan ZIP-varmuuskopiotiedoston nimi
             string backupFileName = $"HomeHub-varmuuskopio-{DateTime.Now:yyyy-MM-dd-HHmmss}.zip";
 
-            // Määritellään varmuuskopion polku
+            // Määritellään varmuuskopion polku sovelluksen välimuistikansioon
             string backupPath = Path.Combine(FileSystem.CacheDirectory, backupFileName);
 
             // Luodaan ZIP-tiedosto
@@ -106,7 +106,6 @@ public class BackupService
                 Directory.Delete(workFolder, recursive: true);
             }
         }
-
     }
 
 
@@ -126,15 +125,13 @@ public class BackupService
         var zipInfo = new FileInfo(backupPath);
 
         if (zipInfo.Length > maxZipSize)
-            throw new InvalidDataException(
-                "Varmuuskopiotiedosto on liian suuri.");
+            throw new InvalidDataException("Varmuuskopiotiedosto on liian suuri.");
 
         // Avataan ZIP-tiedosto varmuuskopion tarkistusta varten
         using var archive = ZipFile.OpenRead(backupPath);
 
         if (archive.Entries.Count > maxEntryCount)
-            throw new InvalidDataException(
-                "Varmuuskopio sisältää liian monta tiedostoa.");
+            throw new InvalidDataException("Varmuuskopio sisältää liian monta tiedostoa.");
 
         var entryNames = new HashSet<string>(
             StringComparer.OrdinalIgnoreCase);
@@ -300,15 +297,12 @@ public class BackupService
 
                     // Tarkistetaan, että asiakirjan tiedosto löytyy varmuuskopiosta
                     if (string.IsNullOrWhiteSpace(fileName))
-                        throw new InvalidDataException(
-                            $"Asiakirjan '{document.Title}' tiedostopolku puuttuu.");
-
-                    var documentEntry =
-                    archive.GetEntry("Documents/" + fileName);
+                        throw new InvalidDataException($"Asiakirjan '{document.Title}' tiedostopolku puuttuu.");
+ 
+                    var documentEntry = archive.GetEntry("Documents/" + fileName);
 
                     if (documentEntry == null)
-                        throw new InvalidDataException(
-                            $"Asiakirjan '{document.Title}' tiedosto puuttuu.");
+                        throw new InvalidDataException($"Asiakirjan '{document.Title}' tiedosto puuttuu.");
 
                     // Luetaan tiedoston sisältö, jotta myös vioittunut ZIP-merkintä havaitaan
                     using var stream = documentEntry.Open();

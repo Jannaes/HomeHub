@@ -4,6 +4,7 @@ using HomeHub.Services;
 
 namespace HomeHub;
 
+// Navigoinnin yhteydess‰ Shell asettaa ItemId:n, jotta tiedet‰‰n, mink‰ laitteen tietoja n‰ytet‰‰n
 [QueryProperty(nameof(ItemId), "itemId")]
 public partial class DeviceDetailsPage : ContentPage
 {
@@ -57,6 +58,7 @@ public partial class DeviceDetailsPage : ContentPage
 
             bool hasDocuments = documents.Count > 0;
 
+            // N‰ytet‰‰n tai piilotetaan asiakirjojen lista ja "Ei asiakirjoja" -teksti
             NoDocumentsLabel.IsVisible = !hasDocuments;
             DocumentsCollectionView.IsVisible = hasDocuments;
 
