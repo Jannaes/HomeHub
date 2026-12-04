@@ -51,7 +51,7 @@
             <!-- Tietojen hallinta -->
             <Border Style="{StaticResource HomeHubCard}">
 
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="12">
 
                     <Label
                          Text="Varmuuskopiointi"
@@ -67,12 +67,12 @@
                         Style="{StaticResource HomeHubPrimaryButton}"
                         Clicked="CreateBackup_Clicked" />
 
-                    <Button
-                        Text="Tarkista varmuuskopio"
-                        Style="{StaticResource HomeHubPrimaryButton}"
-                        Clicked="ValidateBackup_Clicked" />
-
-
+                    <Label
+                        Text="Varmuuskopion palauttaminen korvaa sovelluksen nykyiset tiedot."
+                        TextColor="{StaticResource HomeHubText}"
+                        FontSize="14" />
+                    
+                    
                     <Button
                         Text="Palauta varmuuskopio"
                         Style="{StaticResource HomeHubPrimaryButton}"
