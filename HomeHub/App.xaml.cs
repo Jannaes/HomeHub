@@ -28,11 +28,9 @@ namespace HomeHub
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(
-                    $"HomeHub: Palautus epäonnistui: {ex}");
+                System.Diagnostics.Debug.WriteLine($"HomeHub: Palautus epäonnistui: {ex}");
 
-                // Tietokantaa ei avata, jos palautus jäi epävarmaan tilaan.
-                // Luodaan sivu avaamatta AppShelliä tai tietokantaa.
+                // Tietokantaa ei avata, jos palautus jäi epävarmaan tilaan. Luodaan sivu avaamatta AppShelliä tai tietokantaa.
                 var errorPage = new ContentPage();
 
                 // Näytetään virheilmoitus sivun latauduttua

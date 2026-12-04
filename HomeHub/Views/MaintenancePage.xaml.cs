@@ -5,8 +5,8 @@ namespace HomeHub
 {
     public partial class MaintenancePage : ContentPage
     {
+        
         private readonly MaintenanceViewModel _viewModel;
-
 
 
         // Konstruktorissa otetaan vastaan MaintenanceViewModel-olio ja alustetaan BindingContext

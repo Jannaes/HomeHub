@@ -101,6 +101,7 @@ public static class NotificationHelper
             flags |= PendingIntentFlags.Immutable;
         }
 
+        // Luodaan PendingIntent ilmoituksen ajastamista varten
         var pendingIntent = PendingIntent.GetBroadcast(
             context,
             notificationId,

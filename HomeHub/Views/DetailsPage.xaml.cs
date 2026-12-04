@@ -154,14 +154,12 @@ public partial class DetailsPage : ContentPage
     private void LastMaintenancePickerChanged(object sender, DateChangedEventArgs e)
     {
         IntervalChanged(sender, EventArgs.Empty);
-
     }
 
-    // Jos k‰ytt‰j‰ muuttaa seuraavan huollon p‰‰ttymisp‰iv‰‰, tyhjennet‰‰n huoltov‰lin valinta
+    // // Jos k‰ytt‰j‰ muuttaa seuraavaa huoltop‰iv‰‰ k‰sin, tyhjennet‰‰n huoltov‰lin valinta
     private void NextMaintenancePickerChanged(object sender, DateChangedEventArgs e)
     {
-        // ƒl‰ tyhjenn‰ huoltov‰li‰, kun tietoja ladataan
-        // tai seuraavaa huoltop‰iv‰‰ lasketaan automaattisesti.
+        // ƒl‰ tyhjenn‰ huoltov‰li‰, kun tietoja ladataan tai seuraavaa huoltop‰iv‰‰ lasketaan automaattisesti
         if (_isInitializing || _isCalculating)
             return;
 

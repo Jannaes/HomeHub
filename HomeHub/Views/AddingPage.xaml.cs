@@ -1,4 +1,3 @@
-
 using HomeHub.Models;
 using HomeHub.Services;
 
@@ -6,13 +5,21 @@ namespace HomeHub;
 
 public partial class AddingPage : ContentPage
 {
+    // Tietokantapalvelu
     private readonly DatabaseService _db;
+
+    // Estää tapahtumien käsittelyn sivun alustamisen aikana
+    private bool _isInitializing = true;
+
+    // Estää huoltovälin tyhjentymisen automaattisen laskennan aikana
+    private bool _isCalculating;
 
     // Alustus
     public AddingPage(DatabaseService db)
     {
         InitializeComponent();
         _db = db;
+        _isInitializing = false;
     }
 
     // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ PAINAA "LISÄÄ HUOLTO" -NAPPIA
@@ -20,12 +27,15 @@ public partial class AddingPage : ContentPage
     {
         if (string.IsNullOrWhiteSpace(Kohde.Text))
         {
-            await DisplayAlertAsync("Tieto puuttuu", "Lisää kohde", "Ok");
+            await DisplayAlertAsync(
+                "Tieto puuttuu",
+                "Lisää kohde",
+                "OK");
+
             return;
         }
 
         int months = GetMaintenanceIntervalMonths();
-
 
         MaintenanceItem newItem = new MaintenanceItem
         {
@@ -39,9 +49,10 @@ public partial class AddingPage : ContentPage
 
         try
         {
-            await _db.AddMaintenanceItemAsync(newItem); //Tallennus
+            // Tallennetaan huolto tietokantaan
+            await _db.AddMaintenanceItemAsync(newItem);
 
-            // Näytetään ilmoitus, jos käyttäjä on valinnut muistutuksen
+            // Ajastetaan ilmoitus, jos käyttäjä on valinnut muistutuksen
 #if ANDROID
             if (newItem.ShowReminder)
             {
@@ -49,9 +60,11 @@ public partial class AddingPage : ContentPage
                     HomeHub.Platforms.Android.NotificationHelper.GetNotificationId(
                         "Maintenance", newItem.Id);
 
+                // Ilmoitus 14 päivää ennen seuraavaa huoltoa klo 9.00
                 DateTime notificationDate =
                     newItem.NextMaintenance.Date.AddDays(-14).AddHours(9);
 
+                // Ajastetaan vain tulevaisuudessa oleva ilmoitus
                 if (notificationDate > DateTime.Now)
                 {
                     HomeHub.Platforms.Android.NotificationHelper.ScheduleNotification(
@@ -75,12 +88,13 @@ public partial class AddingPage : ContentPage
         }
     }
 
-    // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ PAINAA "PERUUTA" -NAPPIA
+    // Peruuta-painike
     private async void BackBtn_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
     }
 
+    // Muuntaa Pickerin valinnan kuukausiksi
     private int GetMaintenanceIntervalMonths()
     {
         return IntervalPicker.SelectedIndex switch
@@ -95,10 +109,10 @@ public partial class AddingPage : ContentPage
         };
     }
 
-    // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ MUUTTAA HUOLTOVÄLIÄ
+    // Kun käyttäjä muuttaa huoltoväliä
     private void IntervalChanged(object sender, EventArgs e)
     {
-        if (Edellinen == null)
+        if (_isInitializing || Edellinen == null)
             return;
 
         int months = GetMaintenanceIntervalMonths();
@@ -106,12 +120,33 @@ public partial class AddingPage : ContentPage
         if (months == 0)
             return;
 
-        Seuraava.Date = (Edellinen.Date ?? DateTime.Today).AddMonths(months);
+        // Estetään huoltovälin tyhjentäminen automaattisen laskennan aikana
+        _isCalculating = true;
+
+        try
+        {
+            Seuraava.Date = (Edellinen.Date ?? DateTime.Today).AddMonths(months);
+        }
+        finally
+        {
+            // Palautetaan laskennan estäminen pois päältä
+            _isCalculating = false;
+        }
     }
 
-    // TÄMÄ KUTSUTAAN, KUN KÄYTTÄJÄ MUUTTAA VIIMEISINTÄ HUOLTOPVM:Ä
+    // Kun käyttäjä muuttaa edellistä huoltopäivää, lasketaan seuraava huoltopäivä uudelleen
     private void EdellinenChanged(object sender, DateChangedEventArgs e)
     {
         IntervalChanged(sender, EventArgs.Empty);
+    }
+
+    // Jos käyttäjä muuttaa seuraavaa huoltopäivää käsin, tyhjennetään huoltovälin valinta
+    private void SeuraavaChanged(object sender, DateChangedEventArgs e)
+    {
+        // Ei tyhjennetä valintaa alustamisen tai automaattisen päivämäärälaskennan aikana
+        if (_isInitializing || _isCalculating)
+            return;
+
+        IntervalPicker.SelectedIndex = -1;
     }
 }

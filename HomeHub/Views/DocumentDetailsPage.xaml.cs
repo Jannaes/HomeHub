@@ -3,13 +3,17 @@ using HomeHub.Services;
 
 namespace HomeHub;
 
+// Navigoinnin yhteydessä Shell asettaa ItemId:n, jotta tiedetään, minkä asiakirjan tietoja näytetään
 [QueryProperty(nameof(ItemId), "itemId")]
 public partial class DocumentDetailsPage : ContentPage
 {
     private readonly DatabaseService _db;
     private DocumentItem? _document;
+
+    // Estää RelatedItemPickerin tyhjentymisen, kun tietoja ladataan
     private bool _isLoadingRelatedSelection;
 
+    // Shell asettaa tämän navigoinnin yhteydessä
     public string ItemId { get; set; } = "";
 
     public DocumentDetailsPage(DatabaseService db)
@@ -39,6 +43,7 @@ public partial class DocumentDetailsPage : ContentPage
 
         try
         {
+            // Asetetaan RelatedTypePickerin valinta asiakirjan tietojen perusteella
             RelatedTypePicker.SelectedIndex = _document.RelatedItemType switch
             {
                 "Device" => 1,

@@ -43,8 +43,8 @@ public partial class MainPage1 : ContentPage
 
         // Huoltojen, remonttien ja laitteiden muistutusten ajastaminen
 #if ANDROID
-        await HomeHub.Platforms.Android.ReminderScheduler
-            .RescheduleAllAsync(_db);
+        // Ajastetaan kaikki muistutukset uudelleen, jotta ne näkyvät ilmoituksina
+        await HomeHub.Platforms.Android.ReminderScheduler.RescheduleAllAsync(_db);
 #endif
 
         try

@@ -3,15 +3,18 @@ using HomeHub.Services;
 
 namespace HomeHub;
 
+// T‰m‰ attribuutti mahdollistaa parametrien v‰litt‰misen sivulle, kun navigoidaan Shellin kautta
 [QueryProperty(nameof(RelatedType), "relatedType")]
 [QueryProperty(nameof(RelatedId), "relatedId")]
 
 public partial class AddingDocumentPage : ContentPage
 {
 
+    // Shell asettaa n‰m‰ navigoinnin yhteydess‰, jotta tiedet‰‰n, mihin kohteeseen asiakirja liitet‰‰n (laite, remontti, huolto)
     public string RelatedType { get; set; } = "";
     public string RelatedId { get; set; } = "";
 
+    // Est‰‰ RelatedItemPickerin tyhjentymisen, kun tietoja ladataan
     private bool _isSettingRelatedItem;
 
     private readonly DatabaseService _db;
@@ -149,7 +152,6 @@ public partial class AddingDocumentPage : ContentPage
         }
         catch (Exception ex)
         {
-
             await DisplayAlertAsync(
                 "Virhe",
                 $"Kohteiden lataus ep‰onnistui: {ex.Message}",
@@ -292,8 +294,7 @@ public partial class AddingDocumentPage : ContentPage
             Directory.CreateDirectory(documentsFolder);
 
             // Annetaan tiedostolle yksilˆllinen nimi 
-            string uniqueFileName =
-                $"{Guid.NewGuid()}{extension}";
+            string uniqueFileName = $"{Guid.NewGuid()}{extension}";
 
             // M‰‰ritet‰‰n polku, johon tiedosto tallennetaan
             savedFilePath = Path.Combine(documentsFolder, uniqueFileName);

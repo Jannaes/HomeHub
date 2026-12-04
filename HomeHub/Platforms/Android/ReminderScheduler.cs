@@ -41,6 +41,8 @@ public static class ReminderScheduler
 
 
     // Ajastaa kaikki huoltojen, remonttien ja laitteiden muistutukset
+
+
     public static async Task RescheduleAllAsync(DatabaseService db)
     {
         // Haetaan kaikki tallennetut huollot

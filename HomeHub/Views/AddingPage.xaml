@@ -73,6 +73,7 @@
 
                     <DatePicker x:Name="Seuraava"
                                 Format="dd.MM.yyyy"
+                                DateSelected="SeuraavaChanged"
                                 BackgroundColor="{StaticResource HomeHubCardBackground}"
                                 TextColor="{StaticResource HomeHubText}" />
 

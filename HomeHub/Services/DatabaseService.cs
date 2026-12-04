@@ -217,7 +217,7 @@ namespace HomeHub.Services
         }
 
 
-        // Hae laitteet, joissa on muistutus on päällä ja joiden seuraava huolto on 14 päivän sisällä
+        // Hae laitteet, joissa on muistutus on päällä ja joiden takuupäivä on 14 päivän sisällä
         public async Task<List<DeviceItem>> GetDeviceRemindersAsync()
         { 
             var reminderLimit = DateTime.Today.AddDays(14);

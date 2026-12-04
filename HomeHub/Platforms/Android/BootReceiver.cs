@@ -28,6 +28,7 @@ public class BootReceiver : BroadcastReceiver
                 // Tarkistetaan, onko palautus odottamassa tai kesken
                 string appDataFolder = FileSystem.AppDataDirectory;
 
+                // Tarkistetaan, onko "PendingRestore" tai "PendingRestore.tmp" -kansio olemassa
                 bool restorePending = Directory.Exists(Path.Combine(appDataFolder, "PendingRestore")) ||
                                     Directory.Exists(Path.Combine(appDataFolder, "PendingRestore.tmp"));
 

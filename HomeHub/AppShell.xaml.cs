@@ -9,7 +9,8 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
-        FlyoutBehavior = FlyoutBehavior.Disabled;
+        // Poistetaan sivupalkki, jotta sovellus avautuu suoraan etusivulle
+        //FlyoutBehavior = FlyoutBehavior.Disabled;
 
         // Etusivu on sovelluksen ainoa pääsivu
         Items.Add(new ShellContent

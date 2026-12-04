@@ -20,7 +20,7 @@
                     <Label Text="Ilmoitukset ja muistutukset"
                            Style="{StaticResource HomeHubSectionTitle}" />
 
-                    <Label Text="Hallitse HomeHubin puhelinilmoituksia ja tutustu muistutusten toimintaan."
+                    <Label Text="Hallitse puhelinilmoituksia ja tutustu muistutusten toimintaan."
                            FontSize="14" />
 
                     <Button Text="Avaa puhelimen ilmoitusasetukset"
@@ -101,7 +101,7 @@
                     <Label Text="Tietoja sovelluksesta"
                            Style="{StaticResource HomeHubSectionTitle}" />
 
-                    <Label Text="HomeHub – kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta."
+                    <Label Text='"HomeHub" eli Kodin kansio – kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta.'
                            FontSize="14" />
 
                     <Label Text="Tiedot tallennetaan tällä hetkellä paikallisesti puhelimeen."
