@@ -11,16 +11,19 @@
 
             <Label Text="Asetukset"
                    FontSize="28"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource HomeHubPrimary}" />
 
             <!-- Ilmoitukset -->
             <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
+
                     <Label Text="Ilmoitukset ja muistutukset"
                            Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="Hallitse puhelinilmoituksia ja tutustu muistutusten toimintaan."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Button Text="Avaa puhelimen ilmoitusasetukset"
@@ -31,20 +34,25 @@
                     <Label Text="Muistutusten ajankohdat"
                            FontSize="16"
                            FontAttributes="Bold"
+                           TextColor="{StaticResource HomeHubPrimary}"
                            Margin="0,12,0,0" />
 
                     <Label Text="• Huollot: 14 päivää ennen seuraavaa huoltoa."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Label Text="• Remontit: valittuna muistutuspäivänä."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Label Text="• Laitteet: 14 päivää ennen takuun päättymistä."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Label Text="Puhelinilmoitukset ajastetaan klo 9.00. Android voi viivästyttää ilmoituksia hieman."
                            FontSize="13"
-                           TextColor="Gray" />
+                           TextColor="{StaticResource HomeHubText}" />
+
                 </VerticalStackLayout>
             </Border>
 
@@ -53,31 +61,24 @@
 
                 <VerticalStackLayout Spacing="12">
 
-                    <Label
-                         Text="Varmuuskopiointi"
-                         Style="{StaticResource HomeHubSectionTitle}" />
+                    <Label Text="Varmuuskopiointi"
+                           Style="{StaticResource HomeHubSectionTitle}" />
 
-                    <Label
-                        Text="Tallenna kodin tiedot ja asiakirjat varmuuskopioon. Säilytä varmuuskopio muualla kuin tässä puhelimessa."
-                        TextColor="{StaticResource HomeHubText}"
-                        FontSize="14" />
+                    <Label Text="Tallenna kodin tiedot ja asiakirjat varmuuskopioon. Säilytä varmuuskopio muualla kuin tässä puhelimessa."
+                           TextColor="{StaticResource HomeHubText}"
+                           FontSize="14" />
 
-                    <Button
-                        Text="Luo varmuuskopio"
-                        Style="{StaticResource HomeHubPrimaryButton}"
-                        Clicked="CreateBackup_Clicked" />
+                    <Button Text="Luo varmuuskopio"
+                            Style="{StaticResource HomeHubPrimaryButton}"
+                            Clicked="CreateBackup_Clicked" />
 
-                    <Label
-                        Text="Varmuuskopion palauttaminen korvaa sovelluksen nykyiset tiedot."
-                        TextColor="{StaticResource HomeHubText}"
-                        FontSize="14" />
-                    
-                    
-                    <Button
-                        Text="Palauta varmuuskopio"
-                        Style="{StaticResource HomeHubPrimaryButton}"
-                        Clicked="RestoreBackup_Clicked" />
+                    <Label Text="Varmuuskopion palauttaminen korvaa sovelluksen nykyiset tiedot."
+                           TextColor="{StaticResource HomeHubText}"
+                           FontSize="14" />
 
+                    <Button Text="Palauta varmuuskopio"
+                            Style="{StaticResource HomeHubPrimaryButton}"
+                            Clicked="RestoreBackup_Clicked" />
 
                 </VerticalStackLayout>
             </Border>
@@ -86,11 +87,14 @@
             <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
+
                     <Label Text="Pilvipalvelu"
                            Style="{StaticResource HomeHubSectionTitle}" />
 
                     <Label Text="Tietojen synkronointi ja käyttäjätilit ovat suunnitteilla."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
+
                 </VerticalStackLayout>
             </Border>
 
@@ -98,19 +102,23 @@
             <Border Style="{StaticResource HomeHubCard}">
 
                 <VerticalStackLayout Spacing="8">
+
                     <Label Text="Tietoja sovelluksesta"
                            Style="{StaticResource HomeHubSectionTitle}" />
 
-                    <Label Text='"HomeHub" eli Kodin kansio – kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta.'
+                    <Label Text="HomeHub – Kodin kansio: kodin huoltojen, remonttien, laitteiden ja asiakirjojen hallinta."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Label Text="Tiedot tallennetaan tällä hetkellä paikallisesti puhelimeen."
+                           TextColor="{StaticResource HomeHubText}"
                            FontSize="14" />
 
                     <Label x:Name="AppVersionLabel"
                            FontSize="14"
-                           TextColor="Gray"
+                           TextColor="{StaticResource HomeHubText}"
                            Margin="0,8,0,0" />
+
                 </VerticalStackLayout>
             </Border>
 
