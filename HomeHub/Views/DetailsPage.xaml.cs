@@ -70,8 +70,7 @@ public partial class DetailsPage : ContentPage
             ShowReminderCheckBox.IsChecked = _item.ShowReminder;
 
             IntervalPicker.SelectedIndex =
-                GetIntervalSelectedIndex(
-                    _item.MaintenanceIntervalMonths);
+                GetIntervalSelectedIndex(_item.MaintenanceIntervalMonths);
 
             // Ladataan tähän huoltoon liitetyt asiakirjat.
             var documents = await _db.GetDocumentsForItemAsync(

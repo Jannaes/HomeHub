@@ -9,6 +9,7 @@ namespace HomeHub.Platforms.Android;
 
 public static class NotificationHelper
 {
+    // Ilmoituskanavan tunnus 
     private const string ChannelId = "homehub_reminders";
 
     // Näytetään ilmoitus puhelimessa
@@ -19,8 +20,10 @@ public static class NotificationHelper
         if (context == null)
             return;
 
+        // Luodaan ilmoituskanava, jos laite tukee sitä
         CreateNotificationChannel(context);
 
+        // Luodaan ilmoitus
         var builder = new NotificationCompat.Builder(context, ChannelId);
 
         builder.SetContentTitle(title);
@@ -28,13 +31,14 @@ public static class NotificationHelper
         builder.SetSmallIcon(global::Android.Resource.Drawable.IcDialogInfo);
         builder.SetAutoCancel(true);
 
+        // Rakennetaan ilmoitus
         var notification = builder.Build();
 
         if (notification == null)
             return;
 
-        var notificationManager =
-            NotificationManagerCompat.From(context);
+        // Näytetään ilmoitus
+        var notificationManager = NotificationManagerCompat.From(context);
 
         if (notificationManager != null && notificationManager.AreNotificationsEnabled())
         {
@@ -170,7 +174,7 @@ public static class NotificationHelper
 
         alarmManager?.Cancel(pendingIntent);
 
-        // Vapautetaan PendingIntent
+        // Vapautetaan PendingIntent, jotta sitä ei voi käyttää uudelleen
         pendingIntent.Cancel();
     }
 }

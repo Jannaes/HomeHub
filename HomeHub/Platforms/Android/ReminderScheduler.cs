@@ -4,7 +4,7 @@ namespace HomeHub.Platforms.Android;
 
 public static class ReminderScheduler
 {
-    // Peruuttaa kaikkien nykyisten huoltojen, remonttien ja laitteiden muistutukset (varmuuskopion palautuksen yhteydessä)
+    // Peruuttaa kaikkien nykyisten huoltojen, remonttien ja laitteiden muistutukset (varmuuskopion palautuksen yhteydessä, jottei ole päällekkäisiä)
     public static async Task CancelAllAsync(DatabaseService db)
     {
         // Peruutetaan huoltomuistutukset
@@ -40,8 +40,7 @@ public static class ReminderScheduler
     }
 
 
-    // Ajastaa kaikki huoltojen, remonttien ja laitteiden muistutukset
-
+    // Ajastaa uudelleen kaikki huoltojen, remonttien ja laitteiden muistutukset
 
     public static async Task RescheduleAllAsync(DatabaseService db)
     {
@@ -107,6 +106,7 @@ public static class ReminderScheduler
         // Haetaan kaikki tallennetut laitteet
         var deviceItems = await db.GetDeviceItemsAsync();
 
+        // Käydään läpi kaikki laitteet ja ajastetaan muistutukset
         foreach (var item in deviceItems)
         {
             int notificationId = NotificationHelper.GetNotificationId("Device", item.Id);

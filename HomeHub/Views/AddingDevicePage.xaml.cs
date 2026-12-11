@@ -5,7 +5,6 @@ namespace HomeHub;
 
 public partial class AddingDevicePage : ContentPage
 {
-
     private readonly DatabaseService _db;
 
     // Alustus
@@ -26,21 +25,21 @@ public partial class AddingDevicePage : ContentPage
                 "Tieto puuttuu",
                 "Anna laitteen nimi.",
                 "OK");
+            // Lopetetaan tallennus, jos nimi puuttuu
             return;
         }
 
-        // Luodaan uusi laite lomakkeen tiedoista
+        // Luodaan uusi laite (olio) lomakkeen tiedoista
         DeviceItem newDevice = new DeviceItem
         {
             Name = NameEntry.Text.Trim(),
-            Brand = BrandEntry.Text?.Trim() ?? "",
-            Model = ModelEntry.Text?.Trim() ?? "",
-            PurchaseDate = PurchaseDatePicker.Date ?? DateTime.Today,
-            WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today,
-            WarrantyIntervalMonths = GetWarrantyMonths(),
+            Brand = BrandEntry.Text?.Trim() ?? "", // Jos merkint‰ on tyhj‰, asetetaan tyhj‰ merkkijono 
+            Model = ModelEntry.Text?.Trim() ?? "", 
+            PurchaseDate = PurchaseDatePicker.Date ?? DateTime.Today, // Jos ostop‰iv‰ on tyhj‰, asetetaan nykyinen p‰iv‰m‰‰r‰
+            WarrantyEndDate = WarrantyEndDatePicker.Date ?? DateTime.Today, 
+            WarrantyIntervalMonths = GetWarrantyMonths(), // Haetaan valittu takuuajan kuukausim‰‰r‰
             Notes = NotesEditor.Text?.Trim() ?? "",
-            // Tallennetaan k‰ytt‰j‰n muistutusvalinta
-            ShowReminder = ShowReminderCheckBox.IsChecked
+            ShowReminder = ShowReminderCheckBox.IsChecked // Tallennetaan k‰ytt‰j‰n muistutusvalinta
         };
 
         try
@@ -107,13 +106,14 @@ public partial class AddingDevicePage : ContentPage
         };
     }
 
-    private bool _isCalculatingWarranty;
+    private bool _isCalculatingWarranty; 
 
     // Metodi, joka laskee takuun p‰‰ttymisp‰iv‰n ostop‰iv‰n ja valitun takuuajan perusteella
     private void WarrantyIntervalChanged(object sender, EventArgs e)
     {
         int months = GetWarrantyMonths();
 
+        // Jos takuuajan valinta on tyhj‰, ei tehd‰ mit‰‰n
         if (months == 0)
             return;
 
@@ -122,7 +122,7 @@ public partial class AddingDevicePage : ContentPage
         try
         {
             // Lasketaan takuun p‰‰ttymisp‰iv‰ ostop‰iv‰n perusteella
-            WarrantyEndDatePicker.Date = (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months);
+            WarrantyEndDatePicker.Date = (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months); // Jos ostop‰iv‰ on tyhj‰, k‰ytet‰‰n nykyist‰ p‰iv‰m‰‰r‰‰
         }
         finally
         {
@@ -136,7 +136,7 @@ public partial class AddingDevicePage : ContentPage
         if (_isCalculatingWarranty)
             return;
 
-        WarrantyIntervalPicker.SelectedIndex = -1;
+        WarrantyIntervalPicker.SelectedIndex = -1; 
     }
 
     // Metodi, joka laskee takuun p‰‰ttymisp‰iv‰n ostop‰iv‰n perusteella, kun k‰ytt‰j‰ muuttaa ostop‰iv‰‰
@@ -144,6 +144,4 @@ public partial class AddingDevicePage : ContentPage
     {
         WarrantyIntervalChanged(sender, EventArgs.Empty);
     }
-
-
 }

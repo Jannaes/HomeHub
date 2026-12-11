@@ -5,8 +5,7 @@ using HomeHub.Services;
 namespace HomeHub.Platforms.Android;
 
 
-[BroadcastReceiver(
-    Enabled = true, Exported = true)]
+[BroadcastReceiver(Enabled = true, Exported = true)]
 
 // Tämä vastaanottaja käynnistyy, kun laite käynnistyy uudelleen, ja se varmistaa, että kaikki ajastetut muistutukset palautetaan
 [IntentFilter(new[] { Intent.ActionBootCompleted })]

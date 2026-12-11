@@ -29,7 +29,7 @@ public partial class RemindersPage : ContentPage
             var deviceReminders = await _db.GetDeviceRemindersAsync();
 
 
-            // Muodostetaan yhteinen muistutuslista
+            // Muodostetaan yhteinen muistutuslista, ReminderItem
             var reminders = new List<ReminderItem>();
 
             // Lisätään huoltojen muistutukset
@@ -61,6 +61,7 @@ public partial class RemindersPage : ContentPage
                 }
             }
 
+            // Lisätään laitteiden muistutukset
             foreach (var item in deviceReminders)
             {
                     reminders.Add(new ReminderItem

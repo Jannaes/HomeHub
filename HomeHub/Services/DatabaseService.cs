@@ -323,7 +323,7 @@ namespace HomeHub.Services
         }
 
 
-        // SQLite-tietokannan varmuuskopiointi:
+        // SQLITE-TIETOKANNAN VARMUUSKOPIOINTI:
 
         // Varmuuskopioidaan tietokanta annettuun polkuun
         public async Task CreateDatabaseBackupAsync(string backupPath)

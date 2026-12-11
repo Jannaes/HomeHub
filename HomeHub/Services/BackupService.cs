@@ -21,7 +21,7 @@ public class BackupService
         public string Name { get; set; } = "";
     }
 
-    // Luodaan varmuuskopio, joka sisältää tietokannan ja asiakirjat ZIP-tiedostona
+    // LUODAAN VARMUUSKOPIO (ZIP-TIEDOSTO) SOVELLUKSEN TIETOKANNASTA JA ASIAKIRJOISTA
     public async Task<string> CreateBackupAsync()
     {
         // Luodaan väliaikainen kansio varmuuskopiointia varten
@@ -109,7 +109,7 @@ public class BackupService
     }
 
 
-    // Tarkistetaan varmuuskopion eheys ja sisältö
+    // TARKISTETAAN VARMUUSKOPIOIN EHEYS JA SISÄLTÖ
     public async Task ValidateBackupAsync(string backupPath)
     {
         // Tarkistetaan onko varmuuskopiotiedosto olemassa
@@ -120,7 +120,7 @@ public class BackupService
         const long maxZipSize = 1024L * 1024 * 1024; // 1 Gt
         const long maxTotalSize = 2L * 1024 * 1024 * 1024; // 2 Gt
         const long maxSingleFileSize = 512L * 1024 * 1024; // 512 Mt
-        const int maxEntryCount = 10000;
+        const int maxEntryCount = 10000; // Maksimi määrä tiedostoja ZIP-tiedostossa
 
         var zipInfo = new FileInfo(backupPath);
 
@@ -287,7 +287,8 @@ public class BackupService
                 }
 
 
-                // Tarkistetaan, että kaikki asiakirjat, jotka on tallennettu tietokantaan, ovat mukana varmuuskopiossa
+                // Tarkistetaan, että tietokantaan merkityt asiakirjat löytyvät varmuuskopiosta ja niiden sisältö voidaan lukea
+
                 var documents = await connection.Table<HomeHub.Models.DocumentItem>().ToListAsync();
 
                 // Käydään läpi kaikki asiakirjat ja tarkistetaan, että ne löytyvät varmuuskopiosta
@@ -330,7 +331,9 @@ public class BackupService
     }
 
 
-    // Puretaan varmuuskopio ja palautetaan sen sisältö väliaikaiseen kansioon
+    // PURETAAN VARMUUSKOPIO JA PALAUTETAAN SEN SISÄLTÖ VÄLIAIKAISEEN KANSIOON
+
+    // Tarkistetaan varmuuskopio ennen purkamista
     public async Task<string> ExtractBackupAsync(string backupPath, bool pendingRestore = false)
     {
         // Tarkistetaan varmuuskopio ennen purkamista
@@ -372,8 +375,7 @@ public class BackupService
             foreach (var entry in archive.Entries)
             {
                 // Käytetään vain ValidateBackupAsync-metodin hyväksymiä tiedostopolkuja
-                string relativePath =
-                    entry.FullName.Replace('\\', '/');
+                string relativePath = entry.FullName.Replace('\\', '/');
 
                 // Määritellään kohdetiedoston polku väliaikaisessa kansiossa
                 string destinationPath = Path.GetFullPath(Path.Combine(extractFolder, relativePath.Replace('/', 
@@ -520,14 +522,15 @@ public class BackupService
     }
 
 
-    // Puretaan ja valmistellaan varmuuskopio (ZIP-tiedosto) palauttamista varten
+    // VALMISTELLAAN VARMUUSKOPIO PALAUTTAMISTA VARTEN JA TARVITTAESSA MERKITÄÄN PALAUTUS ODOTTAMAAN KÄYNNISTYSTÄ
     public async Task<string> PrepareRestoreAsync(string backupPath, bool pendingRestore = false, string? safetyBackupPath = null)
     {
         string? extractFolder = null;
 
         try
         {
-            // Puretaan ZIP joko välimuistiin (backupPath) tai pysyvään palautuksen valmistelukansioon (pendingRestore)
+            // Puretaan ZIP välimuistikansioon, jos pendingRestore on false,
+            // tai AppData-hakemiston PendingRestore.tmp-kansioon, jos pendingRestore on true
             extractFolder = await ExtractBackupAsync(backupPath, pendingRestore);
 
             // Päivitetään asiakirjojen polut nykyiselle puhelimelle
@@ -543,20 +546,20 @@ public class BackupService
                         "Palautuksen turvakopio puuttuu.");
                 }
 
-                // Tallennetaan turvakopion nimi ennen kuin palautus merkitään valmiiksi.
+                // Tallennetaan turvakopion nimi ennen kuin palautus merkitään valmiiksi
                 await File.WriteAllTextAsync(Path.Combine(extractFolder, "safety-backup.txt"),
                       Path.GetFileName(safetyBackupPath));
 
                 // Merkitään valmistelu valmiiksi vasta, kun myös tietokanta on käsitelty
                 string pendingFolder = Path.Combine(FileSystem.AppDataDirectory, "PendingRestore");
 
-                // Nimetään valmis palautuskansio PendingRestore-nimiseksi
+                // Siirretään valmisteltu kansio pysyvään paikkaan, jotta se voidaan palauttaa myöhemmin
                 Directory.Move(extractFolder, pendingFolder);
 
                 return pendingFolder;
             }
 
-            // Palautetaan valmistellun varmuuskopion kansio
+            // Palautetaan valmistellun varmuuskopion polku
             return extractFolder;
         }
         catch
@@ -573,7 +576,7 @@ public class BackupService
     }
 
 
-    // Luodaan nykyisistä tiedoista turvakopio ennen palautusta
+    // LUODAAN NYKYISISTÄ TIEDOISTA TURVAKOPIO ENNEN PALAUTUSTA (jos palautus epäonnistuu, voidaan palauttaa nykyiset tiedot)
     public async Task<string> CreatePreRestoreBackupAsync()
     {
         // Luodaan tavallinen ZIP-varmuuskopio

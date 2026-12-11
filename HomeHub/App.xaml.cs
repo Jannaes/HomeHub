@@ -46,7 +46,7 @@ namespace HomeHub
                 return new Window(errorPage);
             }
 
-            // Luodaan AppShell vasta resurssien lataamisen jälkeen
+            // Haetaan AppShell vasta palautuksen käsittelyn ja turvakopioiden siivouksen jälkeen
             var appShell = _services.GetRequiredService<AppShell>();
             return new Window(appShell);
         }
@@ -59,10 +59,11 @@ namespace HomeHub
 
             // Hakemisto, johon palautus on valmisteltu
             string pendingFolder = Path.Combine(appData, "PendingRestore");
+
             // Tiedosto, joka merkitsee onnistuneen palautuksen
             string completedFile = Path.Combine(appData, "restore-completed.txt");
 
-            // Poistetaan mahdollisesti kesken jäänyt palautuksen valmistelu
+            // Keskeneräisen palautusvalmistelun kansio
             string tempPendingFolder = Path.Combine(appData, "PendingRestore.tmp");
 
             if (Directory.Exists(tempPendingFolder))
@@ -122,24 +123,24 @@ namespace HomeHub
             // Tarkistetaan, onko palautus jo aloitettu
             if (File.Exists(startedFile))
             {
-                // Edellinen yritys saattoi keskeytyä. Palautetaan vanhat tiedot turvallisesti uudelleen.
+                // Edellinen yritys saattoi keskeytyä. Palautetaan vanhat tiedot turvallisesti takaisin turvakopiosta
                 RestoreOldData(safetyBackupPath, appData);
 
-                // Merkitään vanhojen tietojen palauttaminen valmistuneeksi.
+                // Merkitään vanhojen tietojen palauttaminen valmistuneeksi
                 File.WriteAllText(completedFile, "");
 
                 // Poistetaan väliaikaiset tiedostot
                 Directory.Delete(pendingFolder, recursive: true);
 
-                // Ajastetaan käyttöön otetun tietokannan muistutukset
+                // Ajastetaan käyttöönotetun tietokannan muistutukset
                 RescheduleRestoredReminders();
-                // Poistetaan valmistumismerkintä vasta siivouksen jälkeen.
+                // Poistetaan valmistumismerkintä vasta siivouksen jälkeen
                 File.Delete(completedFile);
 
                 return;
             }
 
-            // Palautetaan turvakopiosta vanhat tiedot ennen uuden palautuksen aloittamista
+            // Määritellään palautettavan tietokannan tiedostopolku
             string newDatabase = Path.Combine(pendingFolder, "app.dbKoti");
 
             // Tarkistetaan, että palautettava tietokanta on olemassa
@@ -169,17 +170,18 @@ namespace HomeHub
             }
 #endif
 
-            // Merkitään palautus aloitetuksi ennen ensimmäistä muutosta
+            // Merkitään palautus aloitetuksi ennen tietokannan ja asiakirjatiedostojen vaihtamista
             File.WriteAllText(startedFile, "");
 
             try
             {
-                // Vaihdetaan tietokanta ja asiakirjat
+                // Määritellään käytössä olevan tietokannan ja asiakirjakansion polut
                 string databasePath = Path.Combine(appData, "app.dbKoti");
                 string documentsPath = Path.Combine(appData, "Documents");
 
                 // Poistetaan vanhat SQLite-lisätiedostot
                 DeleteSqliteSidecars(databasePath);
+
 
                 // Vaihdetaan tietokanta
                 File.Copy(newDatabase, databasePath, overwrite: true);
@@ -211,7 +213,8 @@ namespace HomeHub
             }
             catch
             {
-                // Jätetään PendingRestore ja aloitusmerkintä paikalleen. Seuraava käynnistys palauttaa vanhat tiedot.
+                // Välitetään virhe CreateWindow-metodille. Seuraavassa käynnistyksessä palautusta käsitellään
+                // jäljellä olevien merkintätiedostojen perusteella.
                 throw;
             }
         }
@@ -227,7 +230,7 @@ namespace HomeHub
 
                 try
                 {
-                    // Palautetaan kaikki muistutukset tietokannasta ja asetetaan ne uudelleen
+                    // Ajastetaan Android-ilmoitukset uudelleen käyttöönotetun tietokannan tietojen perusteella
                     await ReminderScheduler.RescheduleAllAsync(db);
                 }
                 finally
@@ -293,7 +296,7 @@ namespace HomeHub
                 // Palautetaan asiakirja
                 string destinationPath = Path.Combine(documentsPath, relativeName);
 
-                // Varmistetaan, että kohdekansio on olemassa
+                // Puretaan asiakirja turvakopiosta Documents-kansioon
                 entry.ExtractToFile(destinationPath, overwrite: true);
             }
         }

@@ -11,6 +11,7 @@ public partial class DevicePage : ContentPage
     // Konstruktorissa otetaan vastaan DeviceViewModel ja asetetaan BindingContext
     public DevicePage(DeviceViewModel viewModel)
     {
+        // Alustetaan komponentit (XAML)
         InitializeComponent();
 
         _viewModel = viewModel;
@@ -26,16 +27,13 @@ public partial class DevicePage : ContentPage
     }
 
     // Nappi, joka vie uuden laitteen lis‰‰miseen
-    private async void AddDevice_Clicked(
-    object sender,
-    EventArgs e)
+    private async void AddDevice_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(AddingDevicePage));
     }
 
 
     // Laitteen valinta vie laitteen yksityiskohtiin korttia klikkaamalla
-
     private async void Device_Tapped(object sender, TappedEventArgs e)
     {
         if (e.Parameter is not DeviceItem device)
@@ -50,6 +48,7 @@ public partial class DevicePage : ContentPage
 
         try
         {
+            // Navigoidaan laitteen tietosivulle, v‰litet‰‰n laitteen Id
             await Shell.Current.GoToAsync(
                 $"{nameof(DeviceDetailsPage)}?itemId={device.Id}");
         }

@@ -8,12 +8,13 @@ namespace HomeHub;
 [QueryProperty(nameof(ItemId), "itemId")]
 public partial class DeviceDetailsPage : ContentPage
 {
-    private readonly DatabaseService _db;
-    private DeviceItem? _item;
+    private readonly DatabaseService _db; // DatabaseService-olio, jota k‰ytet‰‰n tietojen hakemiseen ja tallentamiseen
+    private DeviceItem? _item; // Laitteen tiedot, jotka n‰ytet‰‰n sivulla
 
     // Shell asettaa t‰m‰n navigoinnin yhteydess‰
     public string ItemId { get; set; } = "";
 
+    // Konstruktori ottaa vastaan DatabaseService-olion, jota k‰ytet‰‰n tietojen hakemiseen ja tallentamiseen
     public DeviceDetailsPage(DatabaseService db)
     {
         InitializeComponent();
@@ -25,6 +26,7 @@ public partial class DeviceDetailsPage : ContentPage
     {
         base.OnAppearing();
 
+        // Tarkistetaan, ett‰ ItemId on kelvollinen kokonaisluku
         if (!int.TryParse(ItemId, out int id))
         {
             await DisplayAlertAsync(
@@ -38,6 +40,7 @@ public partial class DeviceDetailsPage : ContentPage
 
         try
         {
+            // Haetaan laitteen tiedot tietokannasta id:n perusteella
             _item = await _db.GetDeviceItemAsync(id);
 
             if (_item == null)
@@ -54,6 +57,7 @@ public partial class DeviceDetailsPage : ContentPage
             // Ladataan laitteeseen liittyv‰t asiakirjat
             var documents = await _db.GetDocumentsForItemAsync("Device",_item.Id);
 
+            // Asetetaan asiakirjat CollectionView:iin
             DocumentsCollectionView.ItemsSource = documents;
 
             bool hasDocuments = documents.Count > 0;
@@ -63,8 +67,7 @@ public partial class DeviceDetailsPage : ContentPage
             DocumentsCollectionView.IsVisible = hasDocuments;
 
 
-            // T‰ytet‰‰n lomake tallennetuilla tiedoilla
-            _isLoading = true;
+            _isLoading = true; // Estet‰‰n tapahtumien ketjuttuminen (esim. p‰iv‰m‰‰rien tai picker-valinnan muuttuminen, kun asetetaan kenttien arvot
 
             try
             {
@@ -120,6 +123,7 @@ public partial class DeviceDetailsPage : ContentPage
             return;
         }
 
+        // P‰ivitet‰‰n olemassa olevan laitteen tiedot k‰ytt‰j‰n syˆtt‰mill‰ arvoilla
         _item.Name = NameEntry.Text.Trim();
         _item.Brand = BrandEntry.Text?.Trim() ?? "";
         _item.Model = ModelEntry.Text?.Trim() ?? "";
@@ -181,6 +185,7 @@ public partial class DeviceDetailsPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
+
     // Poistetaan laite vahvistuksen j‰lkeen
     private async void Delete_Clicked(object sender, EventArgs e)
     {
@@ -227,8 +232,8 @@ public partial class DeviceDetailsPage : ContentPage
     }
 
     // Muuttujat, jotka est‰v‰t tapahtumien ketjuttumisen
-    private bool _isLoading;
-    private bool _isCalculatingWarranty;
+    private bool _isLoading; // Est‰‰ tarpeettomat laskennat lomakkeen tietojen lataamisen aikana
+    private bool _isCalculatingWarranty; // Est‰‰ automaattisen p‰iv‰m‰‰r‰laskennan tulkitsemisen k‰ytt‰j‰n tekem‰ksi muutokseksi
 
 
     // Apumetodi, joka palauttaa valitun takuuajan kuukausina
@@ -261,8 +266,7 @@ public partial class DeviceDetailsPage : ContentPage
 
         try
         {
-            WarrantyEndDatePicker.Date =
-                (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months);
+            WarrantyEndDatePicker.Date = (PurchaseDatePicker.Date ?? DateTime.Today).AddMonths(months);
         }
         finally
         {
